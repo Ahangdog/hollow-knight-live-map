@@ -1,0 +1,3015 @@
+{
+  "game": "hk1",
+  "title": "空洞骑士 112% 零遗漏 & 全 47 Boss 超级新手指引",
+  "subtitle": "110 步零越级严格先后门禁指引 · 先拿技能/先打Boss再开门领奖 · 112% 全要素 & 47 官方 Boss 100% 零遗漏",
+  "phases": [
+    {
+      "id": "p1",
+      "name": "阶段 1 · 遗忘十字路与苍绿之径（5大Boss · 白波 + 冲刺）",
+      "desc": "零邪道跳刺要求的新手开荒线：每个 Boss 独立单步导航，拿齐地图、指南针、白波、冲刺与早期护符。",
+      "steps": [
+        {
+          "id": "s01",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "德特茅斯广场长椅 & 跳入古井",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [],
+          "provides": [],
+          "routeHint": "出生在国王山道一路向右破门走出山洞，跳下悬崖进入德特茅斯小镇",
+          "goal": "先在小镇中央坐【德特茅斯长椅】存档并与长者对话，认识右侧【德特茅斯鹿角虫站】位置，随后从长椅右侧的古井跳下进入遗忘十字路。",
+          "tip": "国王山道尖刺后的亡者之怒护符先不用硬跳，等拿到超级冲刺后回来直接飞过去白捡！",
+          "pinIds": [
+            "Bench_Town",
+            "Dirtmouth_Stag"
+          ],
+          "unlocks": [
+            "存档点：德特茅斯"
+          ],
+          "order": 1
+        },
+        {
+          "id": "s02",
+          "scene": "Crossroads_33",
+          "zone": "遗忘十字路",
+          "title": "找柯尼法买【遗忘十字路地图】& 顺路救3只幼虫",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [],
+          "provides": [
+            "十字路地图"
+          ],
+          "routeHint": "下井后往左走一个房间再往下落到底层（听哼歌声、找地上散落的纸张）",
+          "goal": "花 30 吉欧向柯尼法买【遗忘十字路地图】；顺路救下十字路无技能即可拿到的 3 只【幼虫】并泡一下【十字路温泉长椅】回血。",
+          "tip": "买完首张地图后小镇上的伊塞尔达地图店就会开门；沿途多砍小怪攒够 340 吉欧。",
+          "pinIds": [
+            "Crossroads_Map",
+            "Grub-Crossroads_Guarded",
+            "Grub-Crossroads_Center",
+            "Grub-Crossroads_Stag",
+            "Bench_Crossroads_Spa"
+          ],
+          "unlocks": [
+            "遗忘十字路地图"
+          ],
+          "order": 2
+        },
+        {
+          "id": "s03",
+          "scene": "Crossroads_47",
+          "zone": "遗忘十字路",
+          "title": "开十字路鹿角虫站 & 回镇买【任性指南针】",
+          "benchId": "Bench_Crossroads_Stag",
+          "benchName": "遗忘十字路 · 鹿角虫站长椅",
+          "requires": [
+            "十字路地图"
+          ],
+          "provides": [
+            "指南针"
+          ],
+          "routeHint": "从地图商往右穿过大厅到右下角鹿角虫站，花50吉欧开站坐车回德特茅斯进地图店",
+          "goal": "坐【十字路鹿角虫站长椅】，解锁【十字路鹿角虫站】回镇；进【伊塞尔达地图店】必买羽毛笔（120吉欧）与【护符 · 任性指南针】（220吉欧），坐长椅把指南针戴上。",
+          "tip": "新手全程常驻【任性指南针】，游戏内地图也会实时显示你的大头针位置。",
+          "pinIds": [
+            "Bench_Crossroads_Stag",
+            "Crossroads_Stag",
+            "Iselda",
+            "Wayward_Compass"
+          ],
+          "unlocks": [
+            "护符 #1：任性指南针 (+1%)"
+          ],
+          "order": 3
+        },
+        {
+          "id": "s04",
+          "scene": "Crossroads_10",
+          "zone": "遗忘十字路",
+          "title": "【Boss 1】假骑士（+1% · 拿城市纹章）",
+          "benchId": "Bench_Crossroads_Stag",
+          "benchName": "遗忘十字路 · 鹿角虫站长椅",
+          "requires": [],
+          "provides": [
+            "城市纹章"
+          ],
+          "routeHint": "坐鹿角虫回十字路驿站，往上走一个房间再往左进中央大殿",
+          "goal": "击败主线首个 Boss【假骑士】（+1%完成度），捡起【城市纹章】与楼上宝箱 200 吉欧，从左侧刚升起的闸门出去。",
+          "tip": "假骑士高跳砸地时直接从胯下走过去砍背后；锤地蓄力是发地面波，原地单跳躲开。打倒露白头时猛砍回魂！",
+          "pinIds": [
+            "Boss_False_Knight",
+            "City_Crest"
+          ],
+          "unlocks": [
+            "Boss：假骑士 (+1%)",
+            "钥匙：城市纹章"
+          ],
+          "order": 4
+        },
+        {
+          "id": "s05a",
+          "scene": "Crossroads_06",
+          "zone": "遗忘十字路",
+          "title": "先祖山丘 · 找蜗牛萨满学会远程法术【复仇之魂（白波 +1%）】",
+          "benchId": "Bench_Ancestral_Mound",
+          "benchName": "先祖山丘 · 长椅",
+          "requires": [
+            "城市纹章"
+          ],
+          "provides": [
+            "复仇之魂"
+          ],
+          "routeHint": "穿过假骑士刚打开的左门往上跳进先祖山丘洞口",
+          "goal": "先坐【先祖山丘长椅】，再与蜗牛萨满对话学会远程法术【复仇之魂（白波，+1%）】！",
+          "tip": "拿完法术醒来会被关在试炼小洞里，准备用刚学会的白波轰杀挡路大怪！",
+          "pinIds": [
+            "Bench_Ancestral_Mound",
+            "Vengeful_Spirit"
+          ],
+          "unlocks": [
+            "法术：复仇之魂 (+1%)"
+          ],
+          "order": 5
+        },
+        {
+          "id": "s05b",
+          "scene": "Crossroads_06",
+          "zone": "遗忘十字路",
+          "title": "用白波远程轰杀巴德尔长者 · 必拿身后【灵魂捕手（+1%）】",
+          "benchId": "Bench_Ancestral_Mound",
+          "benchName": "先祖山丘 · 长椅",
+          "requires": [
+            "复仇之魂"
+          ],
+          "provides": [],
+          "routeHint": "在试炼洞穴深处站远按施法键发射白波轰死巴德尔长者，打开通往后方高台的路",
+          "goal": "轰死巴德尔长者后继续往左走到尽头高台，拾取护符【灵魂捕手（+1%，平砍回魂量增加）】！",
+          "tip": "巴德尔长者吐出的小滚球砍死可以回魂，站远放 4 发白波即可无伤击杀。",
+          "pinIds": [
+            "Soul_Catcher"
+          ],
+          "unlocks": [
+            "护符 #2：灵魂捕手 (+1%)"
+          ],
+          "order": 6
+        },
+        {
+          "id": "s06a",
+          "scene": "Crossroads_04",
+          "zone": "遗忘十字路",
+          "title": "【Boss 2】击败格鲁兹之母（+1% · 开启右下铁闸门）",
+          "benchId": "Bench_Crossroads_Stag",
+          "benchName": "遗忘十字路 · 鹿角虫站长椅",
+          "requires": [],
+          "provides": [
+            "击败格鲁兹之母"
+          ],
+          "routeHint": "从十字路鹿角虫站往右下角一路走到底进入格鲁兹之母竞技场（打赢前右侧铁门紧闭）",
+          "goal": "击败【格鲁兹之母】（+1%完成度），打开通往斯莱木屋与萨鲁巴护符店的右侧铁门！",
+          "tip": "格鲁兹之母上下乱撞时站在地面看准空隙左右走位；打死肚子爆出一群小蝇时放一发白波全清。",
+          "pinIds": [
+            "Boss_Geo-Gruz_Mother"
+          ],
+          "unlocks": [
+            "Boss：格鲁兹之母 (+1%)"
+          ],
+          "order": 7
+        },
+        {
+          "id": "s06b",
+          "scene": "Crossroads_04",
+          "zone": "遗忘十字路",
+          "title": "格鲁兹右门已开 · 唤醒斯莱 & 萨鲁巴护符店买【萨满之石】",
+          "benchId": "Bench_Crossroads_Salubra",
+          "benchName": "遗忘十字路 · 萨鲁巴护符店长椅",
+          "requires": [
+            "击败格鲁兹之母"
+          ],
+          "provides": [
+            "救出斯莱"
+          ],
+          "routeHint": "穿过刚打开的格鲁兹之母右侧铁门：下层进木屋唤醒斯莱，跳上高台进萨鲁巴护符店",
+          "goal": "①进底层小木屋与神志不清的商人【斯莱】对话唤醒他（回德特茅斯开店）；②爬上右上高台坐【萨鲁巴长椅】，花 220 吉欧必买法术第一神符【萨满之石（+1%）】！",
+          "tip": "装上萨满之石后复仇之魂白波体积翻倍、伤害提高 33%，前期推图打 Boss 极强！",
+          "pinIds": [
+            "Bench_Crossroads_Salubra",
+            "Salubra",
+            "Shaman_Stone"
+          ],
+          "unlocks": [
+            "斯莱商店开启",
+            "护符 #3：萨满之石 (+1%)"
+          ],
+          "order": 8
+        },
+        {
+          "id": "s07",
+          "scene": "Fungus1_06",
+          "zone": "苍绿之径",
+          "title": "进入苍绿之径 · 买苍绿地图 & 领猎人日志",
+          "benchId": "Bench_Greenpath_Entrance",
+          "benchName": "苍绿之径入口 · 长椅",
+          "requires": [
+            "复仇之魂"
+          ],
+          "provides": [
+            "苍绿地图"
+          ],
+          "routeHint": "从先祖山丘所在竖井往左走进绿植通道，用【复仇之魂】远程轰死挡路大巴德尔进入苍绿之径",
+          "goal": "先往上坐【苍绿入口长椅】；往右下找柯尼法买【苍绿之径地图】，砍断藤蔓垫石块救附近 2 只【幼虫】，并在右侧隐蔽草丛向猎人领取【猎人日志】。",
+          "tip": "猎人伪装成草丛背景，走到发光眼睛前按上键对话即可领日志。",
+          "pinIds": [
+            "Bench_Greenpath_Entrance",
+            "Greenpath_Map",
+            "Grub-Greenpath_Cornifer",
+            "Grub-Greenpath_Journal",
+            "Hunter's_Journal"
+          ],
+          "unlocks": [
+            "苍绿之径地图",
+            "猎人日志"
+          ],
+          "order": 9
+        },
+        {
+          "id": "s08",
+          "scene": "Fungus1_20_v02",
+          "zone": "苍绿之径",
+          "title": "【Boss 3】复仇蝇之王（务必救下左特 #1！）",
+          "benchId": "Bench_Greenpath_Toll",
+          "benchName": "苍绿之径下部 · 收费长椅",
+          "requires": [
+            "复仇之魂"
+          ],
+          "provides": [
+            "救出左特1"
+          ],
+          "routeHint": "经过苍绿下部收费长椅继续往左上走，听到求救声进入露天竞技场",
+          "goal": "击败【复仇蝇之王】救下嘴硬骑士左特！（关键防漏：必须在拿螳螂爪之前救下他，否则他会死掉导致后期无法挑战灰王子左特！）",
+          "tip": "戴上萨满之石，在它张嘴吼叫招小蝇悬停时放白波，一发双判直接打残。",
+          "pinIds": [
+            "Bench_Greenpath_Toll",
+            "Boss_Geo-Vengefly_King"
+          ],
+          "unlocks": [
+            "Boss：复仇蝇之王",
+            "左特存活链 1/3"
+          ],
+          "order": 10
+        },
+        {
+          "id": "s09a",
+          "scene": "Fungus1_16_alt",
+          "zone": "苍绿之径",
+          "title": "开启【苍绿之径鹿角虫站 & 长椅】",
+          "benchId": "Bench_Greenpath_Stag",
+          "benchName": "苍绿之径 · 鹿角虫站长椅",
+          "requires": [
+            "复仇之魂"
+          ],
+          "provides": [
+            "苍绿驿站"
+          ],
+          "routeHint": "从复仇蝇之王往左下走到底部岔路，先往右进苍绿鹿角虫站开椅子存档",
+          "goal": "坐【苍绿之径鹿角虫站长椅】并花 140 吉欧解锁【苍绿鹿角虫站】（顺手救驿站下方竖井【幼虫】），作为挑战大黄蜂的复活存档点！",
+          "tip": "打大黄蜂前务必先开好这座长椅，万一战败跑图只需 15 秒。",
+          "pinIds": [
+            "Bench_Greenpath_Stag",
+            "Greenpath_Stag",
+            "Grub-Greenpath_Stag"
+          ],
+          "unlocks": [
+            "苍绿鹿角虫站 & 长椅"
+          ],
+          "order": 11
+        },
+        {
+          "id": "s09b",
+          "scene": "Fungus1_04",
+          "zone": "苍绿之径",
+          "title": "【Boss 4】守护者大黄蜂（+1% · 拿冲刺【蛾翼披风 +2%】）",
+          "benchId": "Bench_Greenpath_Stag",
+          "benchName": "苍绿之径 · 鹿角虫站长椅",
+          "requires": [
+            "苍绿驿站",
+            "复仇之魂"
+          ],
+          "provides": [
+            "冲刺"
+          ],
+          "routeHint": "从苍绿鹿角虫站往左上攀爬进入大黄蜂竞技场（打赢前左侧通往乌恩之湖的门紧闭）",
+          "goal": "击败【守护者大黄蜂】（+1%），调查地上斗篷获得核心能力【蛾翼披风（冲刺，+2%）】！",
+          "tip": "大黄蜂喊叫平刺过来时跳起下劈；半空绕丝线球时远离并用白波远程消耗。",
+          "pinIds": [
+            "Boss_Hornet_1",
+            "Mothwing_Cloak"
+          ],
+          "unlocks": [
+            "Boss：守护者大黄蜂 (+1%)",
+            "核心能力：蛾翼披风 (+2%)"
+          ],
+          "order": 12
+        },
+        {
+          "id": "s09c",
+          "scene": "Fungus1_26",
+          "zone": "苍绿之径",
+          "title": "大黄蜂左门开启 · 坐【乌恩之湖长椅】解锁存档点",
+          "benchId": "Bench_Greenpath_Lake",
+          "benchName": "乌恩之湖 · 长椅",
+          "requires": [
+            "冲刺"
+          ],
+          "provides": [],
+          "routeHint": "拿完冲刺往左上穿过刚打开的大门走进乌恩之湖木屋",
+          "goal": "坐下解锁【乌恩之湖长椅】（后期游过酸湖拿乌恩之形和找骨钉大师席奥的起点长椅）。",
+          "tip": "湖边看风景的奎若可以顺手对话。",
+          "pinIds": [
+            "Bench_Greenpath_Lake"
+          ],
+          "unlocks": [
+            "乌恩之湖长椅"
+          ],
+          "order": 13
+        },
+        {
+          "id": "s10",
+          "scene": "Fungus1_29",
+          "zone": "苍绿之径",
+          "title": "【Boss 5】大型苔藓冲锋者",
+          "benchId": "Bench_Greenpath_Stag",
+          "benchName": "苍绿之径 · 鹿角虫站长椅",
+          "requires": [
+            "冲刺"
+          ],
+          "provides": [],
+          "routeHint": "从苍绿鹿角虫站往右下（东南方向主通道）走进入长草平地竞技场",
+          "goal": "击败草丛合体怪【大型苔藓冲锋者】，拿走后面房间奖励并顺手救上方【幼虫】。",
+          "tip": "它从土里钻出平冲过来时，站定正面按节奏连续平砍可以把整团草一直击退到死；跳过来就从身下冲刺钻过。",
+          "pinIds": [
+            "Boss_Geo-Massive_Moss_Charger",
+            "Grub-Greenpath_MMC"
+          ],
+          "unlocks": [
+            "Boss：大型苔藓冲锋者"
+          ],
+          "order": 14
+        },
+        {
+          "id": "s11",
+          "scene": "Fungus1_14",
+          "zone": "苍绿之径",
+          "title": "苍绿双护符收集 · 【痛苦荆棘】&【巴德尔之壳】",
+          "benchId": "Bench_Greenpath_Stag",
+          "benchName": "苍绿之径 · 鹿角虫站长椅",
+          "requires": [
+            "冲刺",
+            "复仇之魂"
+          ],
+          "provides": [],
+          "routeHint": "先从苍绿鹿角虫站往右上进荆棘迷宫拿痛苦荆棘；再去苍绿东北角连接十字路的宝箱洞拿巴德尔之壳",
+          "goal": "用冲刺+白波拿齐苍绿两枚护符：①驿站右上方荆棘通道尽头捡【护符 · 痛苦荆棘（+1%）】；②苍绿东北角跳入巴德尔洞用白波远程轰死两只大巴德尔捡【护符 · 巴德尔之壳（+1%）】。",
+          "tip": "此时已救满 6 只无难度幼虫（超过虫爷爷领碎片所需的 5 只），十字路尖刺房幼虫留到拿完爬墙再轻松顺手救！",
+          "pinIds": [
+            "Thorns_of_Agony",
+            "Baldur_Shell"
+          ],
+          "unlocks": [
+            "护符 #4：痛苦荆棘 (+1%)",
+            "护符 #5：巴德尔之壳 (+1%)"
+          ],
+          "order": 15
+        },
+        {
+          "id": "s12",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "虫爷爷领第1块面具碎片 & 斯莱首轮买护符与碎片",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "救出斯莱",
+            "冲刺"
+          ],
+          "provides": [],
+          "routeHint": "坐鹿角虫去十字路左上角找幼虫之父领奖，再回德特茅斯逛斯莱杂货店",
+          "goal": "①在十字路左上角找【幼虫之父】领 5 只幼虫奖励【面具碎片 #1】；②回德特茅斯进【斯莱商店】买自动吸钱神符【蜂群集结（300吉欧，+1%）】、【坚硬外壳（200吉欧，+1%）】及【面具碎片 #2(150) / #3(500)】（镇最东端顺路认一下吉吉小屋）。",
+          "tip": "戴上【任性指南针 + 蜂群集结】，跑图掉落的吉欧全部自动吸进包里，再也不用掉酸水捡钱。",
+          "pinIds": [
+            "Grubfather",
+            "Mask_Shard-Grub_5",
+            "Sly",
+            "Gathering_Swarm",
+            "Stalwart_Shell",
+            "Mask_Shard-Sly_1",
+            "Mask_Shard-Sly_2",
+            "Egg_Shop"
+          ],
+          "unlocks": [
+            "护符 #6/#7：蜂群集结 & 坚硬外壳 (+2%)",
+            "面具碎片 3/16"
+          ],
+          "order": 16
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "阶段 2 · 真菌荒地与螳螂村（螳螂爪 + 三螳螂 + 骄傲印记）",
+      "desc": "经王后驿站进真菌荒地，买易碎三件套、打双蘑菇巨怪拿护符槽，拿完螳螂爪立刻在村底击败三螳螂拿骄傲印记！",
+      "steps": [
+        {
+          "id": "s13",
+          "scene": "Fungus2_02",
+          "zone": "真菌荒地",
+          "title": "开王后驿站 & 买【真菌荒地地图】",
+          "benchId": "Bench_Queens_Station",
+          "benchName": "王后驿站 · 长椅",
+          "requires": [
+            "冲刺"
+          ],
+          "provides": [
+            "真菌地图"
+          ],
+          "routeHint": "从苍绿之径右下角出口一路往下穿过雾之峡谷西侧水母通道，直抵王后驿站",
+          "goal": "开启【王后驿站长椅】与【王后驿站鹿角虫站】（顺路认一下雾谷银行家）；从驿站右下门进真菌荒地找柯尼法买【真菌荒地地图】。",
+          "tip": "柯尼法上方的窄竖井弹跳幼虫等拿完【螳螂爪】爬墙再拿，避免新手没爬墙卡窄井！",
+          "pinIds": [
+            "Bench_Queens_Station",
+            "Queen's_Station_Stag",
+            "NPC_Millibelle",
+            "Fungal_Wastes_Map"
+          ],
+          "unlocks": [
+            "王后驿站",
+            "真菌荒地地图"
+          ],
+          "order": 17
+        },
+        {
+          "id": "s14",
+          "scene": "Fungus2_26",
+          "zone": "真菌荒地",
+          "title": "食腿者三枚易碎护符 & 【精英战】双蘑菇巨怪（护符槽 #1）",
+          "benchId": "Bench_Leg_Eater",
+          "benchName": "真菌荒地 · 食腿者长椅",
+          "requires": [
+            "冲刺"
+          ],
+          "provides": [],
+          "routeHint": "从王后驿站往右过一间房再往右上找食腿者；随后往东南进双蘑菇巨怪竞技场",
+          "goal": "①在【食腿者】长椅旁买齐【易碎心脏】【易碎贪婪】【易碎力量】（3枚护符共 +3% 完成度！钱不够可先买易碎力量，后面随时补）；②往右下击败两只【双蘑菇巨怪】，免费拾取【护符槽 +1】！",
+          "tip": "双蘑菇巨怪低头蓄力磕地时上前砍三刀，抬头喷毒球时反向冲刺躲开即可。",
+          "pinIds": [
+            "Bench_Leg_Eater",
+            "Leg_Eater",
+            "Fragile_Heart",
+            "Fragile_Greed",
+            "Fragile_Strength",
+            "Charm_Notch-Shrumal_Ogres"
+          ],
+          "unlocks": [
+            "护符 #8/#9/#10：易碎三件套 (+3%)",
+            "护符槽 4/11"
+          ],
+          "order": 18
+        },
+        {
+          "id": "s15",
+          "scene": "Fungus2_14",
+          "zone": "真菌荒地",
+          "title": "进入螳螂村 · 拿核心能力【螳螂爪（爬墙跳 +2%）】",
+          "benchId": "Bench_Bretta_Fungal",
+          "benchName": "真菌荒地下部 · 长椅",
+          "requires": [
+            "冲刺"
+          ],
+          "provides": [
+            "螳螂爪"
+          ],
+          "routeHint": "沿真菌主干道一路向下先坐右侧【真菌下部长椅】，再往左进螳螂村左上角祭坛",
+          "goal": "先在螳螂村外右侧坐【真菌荒地下部长椅】存档；进螳螂村爬上左上方发光祭坛拿核心能力【螳螂爪（贴墙蹬墙跳，+2%）】！",
+          "tip": "拿到螳螂爪后贴住任何垂直墙面连续按跳跃即可无限爬墙，紧接着直接下村底打三螳螂！",
+          "pinIds": [
+            "Bench_Bretta_Fungal",
+            "Mantis_Claw"
+          ],
+          "unlocks": [
+            "核心能力：螳螂爪 (+2%)"
+          ],
+          "order": 19
+        },
+        {
+          "id": "s16a",
+          "scene": "Fungus2_15",
+          "zone": "真菌荒地",
+          "title": "【Boss 6】螳螂村底 · 击败螳螂领主（三螳螂 +1%）",
+          "benchId": "Bench_Bretta_Fungal",
+          "benchName": "真菌荒地下部 · 长椅",
+          "requires": [
+            "螳螂爪"
+          ],
+          "provides": [
+            "击败螳螂领主"
+          ],
+          "routeHint": "从【真菌下部长椅（Fungus2_13）】进螳螂村中央拨开地面机关跳入村底王座！（注意：打赢三螳螂之前，村右上角骄傲印记房会有螳螂守卫关门拦路，必须先打赢三螳螂！）",
+          "goal": "向村底三座王座发起挑战，击败【螳螂领主（三螳螂，+1%完成度）】！打赢瞬间全村螳螂部族将向你鞠躬臣服，并打开右上角宝库大门！",
+          "tip": "一阶段单只：贴墙挂高躲低飞镖、落地躲高飞镖；二阶段双飞镖在正中间慢速合拢时，站正中央不动可直接回 1 血！",
+          "pinIds": [
+            "Boss_Mantis_Lords"
+          ],
+          "unlocks": [
+            "Boss：螳螂领主 (+1%)",
+            "螳螂部族臣服 · 宝库大门开启"
+          ],
+          "order": 20
+        },
+        {
+          "id": "s16b",
+          "scene": "Fungus2_31",
+          "zone": "真菌荒地",
+          "title": "螳螂鞠躬开门 · 进村右上宝库坐长椅 & 拿【骄傲印记（+1%）】",
+          "benchId": "Bench_Mantis_Village",
+          "benchName": "螳螂村 · 长椅 (击败螳螂领主开启)",
+          "requires": [
+            "击败螳螂领主"
+          ],
+          "provides": [
+            "骄傲印记"
+          ],
+          "routeHint": "打赢三螳螂后顺墙爬回螳螂村上层大厅（Fungus2_14）东侧——原本关门拦路的螳螂守卫现在会向你鞠躬并打开铁门！",
+          "goal": "走进刚解锁的螳螂宝库（Fungus2_31）：①坐下解锁【螳螂村长椅】；②爬上右上角平台打开大宝箱拿走平砍神级护符【骄傲印记（+1%，骨钉攻击距离大幅加长）】与满箱吉欧！",
+          "tip": "【骄傲印记】是全游戏手感最好的平砍护符，挥剑距离超长且下劈蘑菇/敌人极稳！",
+          "pinIds": [
+            "Bench_Mantis_Village",
+            "Mark_of_Pride"
+          ],
+          "unlocks": [
+            "护符 #11：骄傲印记 (+1%)",
+            "螳螂村长椅"
+          ],
+          "order": 21
+        },
+        {
+          "id": "s17",
+          "scene": "Fungus2_23",
+          "zone": "真菌荒地",
+          "title": "真菌爬墙收尾 · 冲刺大师 + 救布蕾塔 + 蘑菇孢子 + 2只真菌幼虫 + 第4碎片升6血",
+          "benchId": "Bench_Bretta_Fungal",
+          "benchName": "真菌荒地下部 · 长椅",
+          "requires": [
+            "螳螂爪"
+          ],
+          "provides": [
+            "救出布蕾塔"
+          ],
+          "routeHint": "有了螳螂爪爬墙后：下雕像底拿冲刺大师并进左屋救布蕾塔；往西拿蘑菇孢子与幼虫；回王后驿站旁爬墙拿真菌弹跳幼虫与第4块面具碎片",
+          "goal": "①真菌下部长椅正下方捡【护符 · 冲刺大师（+1%）】，进左屋【救出迷妹布蕾塔】；②螳螂村西南拿【护符 · 蘑菇孢子（+1%）】与【幼虫】；③回王后驿站东侧用爬墙轻松救【真菌弹跳幼虫】并拿【面具碎片 #4】直接升 6 滴血（+1%）！",
+          "tip": "有了爬墙+骄傲印记超长下劈，紫色弹跳蘑菇房一次轻松通过！",
+          "pinIds": [
+            "Dashmaster",
+            "NPC_Bretta_Rescue",
+            "Spore_Shroom",
+            "Grub-Fungal_Spore_Shroom",
+            "Grub-Fungal_Bouncy",
+            "Mask_Shard-Queen's_Station"
+          ],
+          "unlocks": [
+            "护符 #12/#13 (+2%)",
+            "救出布蕾塔",
+            "6滴血上限 (+1%)"
+          ],
+          "order": 22
+        },
+        {
+          "id": "s18",
+          "scene": "Ruins1_02",
+          "zone": "泪水之城",
+          "title": "嵌入城市纹章 · 跨越荆棘桥进入【泪水之城】",
+          "benchId": "Bench_City_Quirrel",
+          "benchName": "泪水之城 · 奎若观景长椅",
+          "requires": [
+            "螳螂爪",
+            "城市纹章"
+          ],
+          "provides": [
+            "进入泪水之城"
+          ],
+          "routeHint": "从真菌主干道中部（双蘑菇巨怪上方）向东爬墙翻过大门，把【城市纹章】嵌入石像过荆棘桥",
+          "goal": "冲刺+爬墙越过荆棘酸水桥进入泪水之城，在观景窗旁与奎若一起坐【奎若观景长椅】。",
+          "tip": "进城后身后铁门会落下锁死，完全正常——拿完楼上仓库鹿角虫站和圣所下砸即可自由进出。",
+          "pinIds": [
+            "Bench_City_Quirrel"
+          ],
+          "unlocks": [
+            "进入泪水之城"
+          ],
+          "order": 23
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "阶段 3 · 泪水之城、灵魂圣所与毛里克（3大Boss · 升2级骨钉 + 下砸 + 灯笼）",
+      "desc": "先升 2 级骨钉卖古董，打灵魂战士拿法术扭曲者、击败灵魂大师学会下砸，回镇买灯笼后顺手收掉十字路躁郁的毛里克！",
+      "steps": [
+        {
+          "id": "s19",
+          "scene": "Ruins1_04",
+          "zone": "泪水之城",
+          "title": "骨钉铁匠首次强化【锋利骨钉 Lv2（+1%）】& 里姆卖古董",
+          "benchId": "Bench_City_Quirrel",
+          "benchName": "泪水之城 · 奎若观景长椅",
+          "requires": [
+            "进入泪水之城"
+          ],
+          "provides": [
+            "2级骨钉"
+          ],
+          "routeHint": "从奎若长椅乘电梯降到底层，先往最左尽头找骨钉铁匠，再回大楼中层找古董商里姆",
+          "goal": "①在最西端小屋找【骨钉铁匠】花 250 吉欧强化为【骨钉强化 Lv2 · 锋利骨钉（伤害 5→9，+1%完成度）】，顺手救沿途【幼虫】；②找【古董商里姆】卖掉日记和圣巢印章变现。",
+          "tip": "骨钉伤害近乎翻倍后再进灵魂圣所，打瞬移法师轻松太多！",
+          "pinIds": [
+            "NPC_Nailsmith",
+            "Nail_Upgrade_1",
+            "Grub-City_of_Tears_Left",
+            "NPC_Lemm"
+          ],
+          "unlocks": [
+            "骨钉强化 Lv2：锋利骨钉 (+1%)"
+          ],
+          "order": 24
+        },
+        {
+          "id": "s20a",
+          "scene": "Ruins1_29",
+          "zone": "泪水之城",
+          "title": "开泪城收费长椅 · 买泪城地图 · 开城市仓库驿站 & 拿简单钥匙",
+          "benchId": "Bench_City_Storerooms",
+          "benchName": "城市仓库 · 长椅",
+          "requires": [
+            "2级骨钉"
+          ],
+          "provides": [
+            "简单钥匙_泪城",
+            "抵达城市仓库"
+          ],
+          "routeHint": "顺泪城主塔往上爬：中层左转开收费长椅并在上方找柯尼法买地图，顶层左转开城市仓库驿站",
+          "goal": "①开【泪城收费长椅】、买【泪水之城地图】并救守卫房【幼虫】；②顶层开【城市仓库长椅 & 鹿角虫站】；③在仓库右下高架捡【简单钥匙 #1】。",
+          "tip": "开通城市仓库鹿角虫站后即可随时坐车往返德特茅斯。",
+          "pinIds": [
+            "Bench_City_Toll",
+            "City_of_Tears_Map",
+            "Grub-City_of_Tears_Guarded",
+            "Bench_City_Storerooms",
+            "City_Storerooms_Stag",
+            "Simple_Key-City"
+          ],
+          "unlocks": [
+            "泪水之城地图",
+            "城市仓库驿站",
+            "简单钥匙 #1"
+          ],
+          "order": 25
+        },
+        {
+          "id": "s20b",
+          "scene": "Crossroads_49b",
+          "zone": "泪水之城",
+          "title": "解锁【泪城大电梯】→ 乘梯半途跳出拿【十字路灵魂碎片 #1】",
+          "benchId": "Bench_City_Storerooms",
+          "benchName": "城市仓库 · 长椅",
+          "requires": [
+            "抵达城市仓库"
+          ],
+          "provides": [],
+          "routeHint": "从城市仓库往左上走到大电梯间花150吉欧解锁电梯；启动电梯上升途中注意看左侧悬空平台及时跳出去！",
+          "goal": "①花 150 吉欧解锁连通泪城与十字路的【泪水之城大电梯】；②在电梯上升或下降半途往左跳上高台，捡起【遗忘十字路灵魂碎片 #1】！",
+          "tip": "如果不小心坐过头到了顶，再踩一次开关坐电梯下行时往左冲刺跳出即可。",
+          "pinIds": [
+            "Elevator_Pass",
+            "Vessel_Fragment-Crossroads"
+          ],
+          "unlocks": [
+            "泪城大电梯",
+            "灵魂碎片 1/9"
+          ],
+          "order": 26
+        },
+        {
+          "id": "s21a",
+          "scene": "Ruins1_23",
+          "zone": "泪水之城",
+          "title": "【Boss 7 · 灵魂战 1/15】击败灵魂圣所守门人 · 灵魂战士（解锁主电梯）",
+          "soulBattle": true,
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "2级骨钉"
+          ],
+          "provides": [
+            "击败圣所灵魂战士"
+          ],
+          "routeHint": "从泪城中部收费长椅向右上乘小电梯进入灵魂圣所一楼大厅（打赢守门灵魂战士前右侧主电梯门紧闭）",
+          "goal": "击败灵魂圣所守门 Boss【灵魂战士】，打开通往圣所主电梯与上层的铁门！（打完记得踩开左侧回柯尼法/收费长椅的墙壁近道）。",
+          "tip": "灵魂战士平冲时跳起下劈，从头顶下劈时往侧边冲刺回头砍两刀。",
+          "pinIds": [
+            "Boss_Geo-Sanctum_Soul_Warrior"
+          ],
+          "unlocks": [
+            "Boss：灵魂战士",
+            "灵魂圣所主电梯开启"
+          ],
+          "order": 27
+        },
+        {
+          "id": "s21b",
+          "scene": "Ruins1_30",
+          "zone": "泪水之城",
+          "title": "灵魂圣所顶层阁楼 · 必拿护符【法术扭曲者（+1%）】",
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "击败圣所灵魂战士"
+          ],
+          "provides": [],
+          "routeHint": "乘圣所主电梯升至顶层，在向右去打灵魂大师之前，先爬进正上方天花板暗室（Ruins1_30）",
+          "goal": "在圣所最高处秘密阁楼拾取法术流核心护符【法术扭曲者（+1%，施法耗魂 33→24，满魂连放4发法术）】！",
+          "tip": "拿完法术扭曲者落回下层长廊往右直走就是灵魂大师 Boss 房。",
+          "pinIds": [
+            "Spell_Twister"
+          ],
+          "unlocks": [
+            "护符 #14：法术扭曲者 (+1%)"
+          ],
+          "order": 28
+        },
+        {
+          "id": "s22a",
+          "scene": "Ruins1_24",
+          "zone": "泪水之城",
+          "title": "【Boss 8】击败灵魂大师（+1% · 学会核心法术【荒芜俯冲 +1%】）",
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "击败圣所灵魂战士"
+          ],
+          "provides": [
+            "荒芜俯冲"
+          ],
+          "routeHint": "沿圣所顶层玻璃长廊一路向右进入屋顶决战灵魂大师",
+          "goal": "击败【灵魂大师】（+1%），彻底吸收获得破地板无敌法术【荒芜俯冲（按 下+施法 下砸，+1%）】！",
+          "tip": "四颗光球绕身横移时，冲到场地正中央跳过脚下那颗球后站在原地不动即可安全回 1-2 格血！",
+          "pinIds": [
+            "Boss_Soul_Master",
+            "Desolate_Dive"
+          ],
+          "unlocks": [
+            "Boss：灵魂大师 (+1%)",
+            "核心法术：荒芜俯冲 (+1%)"
+          ],
+          "order": 29
+        },
+        {
+          "id": "s22b",
+          "scene": "Ruins1_32",
+          "zone": "泪水之城",
+          "title": "用荒芜俯冲震碎圣所玻璃地板逃生 & 救【灵魂圣所幼虫】",
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "荒芜俯冲"
+          ],
+          "provides": [],
+          "routeHint": "学会荒芜俯冲后被困在圣所地窖，一路对准抖动发光的脆裂地板按【下+施法】下砸破路，留意右下角脆裂地板后的幼虫",
+          "goal": "用刚学会的【荒芜俯冲】震穿圣所右下角暗室地板，救出【灵魂圣所幼虫】并返回泪城主塔。",
+          "tip": "以后在全地图看到任何踩上去会咔咔响并发抖的地板，都可以用下砸直接震穿！",
+          "pinIds": [
+            "Grub-Soul_Sanctum"
+          ],
+          "unlocks": [
+            "救出灵魂圣所幼虫"
+          ],
+          "order": 30
+        },
+        {
+          "id": "s23",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "回镇买【光蝇灯笼】+ 布蕾塔碎片 + 十字路爬墙救幼虫/拿碎片 + 萨鲁巴采购",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "螳螂爪",
+            "荒芜俯冲",
+            "救出布蕾塔"
+          ],
+          "provides": [
+            "光蝇灯笼"
+          ],
+          "routeHint": "坐鹿角虫回德特茅斯买灯笼和进布蕾塔家拿碎片；再去十字路用爬墙轻松拿蠕虫碎片、尖刺房幼虫与萨鲁巴护符",
+          "goal": "①【斯莱商店】花 1800 吉欧必买【光蝇灯笼】（顺买【灵魂碎片 #2(550)】），进已开门的布蕾塔家捡【面具碎片 #5】；②去十字路用螳螂爪轻松爬墙拿【十字路Goam面具碎片 #6】与【十字路尖刺幼虫（无需跳刺直接爬左墙冲刺过！）】；③在【萨鲁巴】买齐4枚护符与【护符槽 #1 / #2】。",
+          "tip": "有了螳螂爪去拿十字路尖刺房幼虫，直接顺左墙爬到顶再冲刺，完全不用新手头疼的下劈跳刺！",
+          "pinIds": [
+            "Lumafly_Lantern",
+            "Vessel_Fragment-Sly_1",
+            "Mask_Shard-Bretta",
+            "Mask_Shard-Crossroads_Goam",
+            "Grub-Crossroads_Spike",
+            "Longnail",
+            "Steady_Body",
+            "Lifeblood_Heart",
+            "Quick_Focus",
+            "Charm_Notch-Salubra_1",
+            "Charm_Notch-Salubra_2"
+          ],
+          "unlocks": [
+            "关键道具：光蝇灯笼",
+            "护符 #15~#18 (+4%)",
+            "护符槽 6/11"
+          ],
+          "order": 31
+        },
+        {
+          "id": "s24",
+          "scene": "Crossroads_09",
+          "zone": "遗忘十字路",
+          "title": "【Boss 9】躁郁的毛里克（+1% · 拿第7块面具碎片）",
+          "benchId": "Bench_Crossroads_Stag",
+          "benchName": "遗忘十字路 · 鹿角虫站长椅",
+          "requires": [
+            "螳螂爪",
+            "2级骨钉"
+          ],
+          "provides": [],
+          "routeHint": "从十字路西侧大竖井（苍绿入口下方）对着左侧高墙用【螳螂爪】蹬墙跳进隐藏荆棘通道深处",
+          "goal": "击败盘踞在十字路西侧深处的【躁郁的毛里克】（+1%完成度），拾取奖励【面具碎片 #7】！",
+          "tip": "毛里克高吐满地酸液大招时，直接起跳冲刺翻过它头顶落到另一侧干净地面输出，还可用【荒芜俯冲】无敌帧规避挥爪！",
+          "pinIds": [
+            "Boss_Brooding_Mawlek",
+            "Mask_Shard-Brooding_Mawlek"
+          ],
+          "unlocks": [
+            "Boss：躁郁的毛里克 (+1%)",
+            "面具碎片 7/16"
+          ],
+          "order": 32
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "阶段 4 · 水晶山峰、安息之地与呼啸悬崖（4大Boss · 超冲 + 黑砸 + 梦钉 + 黑波）",
+      "desc": "下砸进水晶山峰打水晶守卫、拿超级冲刺与黑砸，坠入安息之地拿梦之钉打泽若，回圣所升黑波，再登呼啸悬崖打戈布并点燃格林火炬！",
+      "steps": [
+        {
+          "id": "s25a",
+          "scene": "Mines_30",
+          "zone": "水晶山峰",
+          "title": "下砸进水晶山峰 · 坐入口长椅 & 买【水晶山峰地图】",
+          "benchId": "Bench_Crystal_Main",
+          "benchName": "水晶山峰入口 · 长椅",
+          "requires": [
+            "荒芜俯冲",
+            "光蝇灯笼"
+          ],
+          "provides": [
+            "山峰地图"
+          ],
+          "routeHint": "从十字路右侧矿工麦拉房间用【荒芜俯冲】连续震穿脆裂地板进入水晶山峰，先坐下层入口长椅再往上买地图",
+          "goal": "①坐【水晶山峰入口长椅】存档；②往上爬在左侧房间向柯尼法买【水晶山峰地图】。",
+          "tip": "水晶守卫还没打之前正霸占着中层长椅，所以进山峰先坐好入口长椅保底！",
+          "pinIds": [
+            "Bench_Crystal_Main",
+            "Crystal_Peak_Map"
+          ],
+          "unlocks": [
+            "水晶山峰入口长椅",
+            "水晶山峰地图"
+          ],
+          "order": 33
+        },
+        {
+          "id": "s25b",
+          "scene": "Mines_18",
+          "zone": "水晶山峰",
+          "title": "【Boss 10】砍醒并击败水晶守卫 · 夺取【水晶守卫长椅】",
+          "benchId": "Bench_Crystal_Main",
+          "benchName": "水晶山峰入口 · 长椅",
+          "requires": [
+            "山峰地图"
+          ],
+          "provides": [
+            "水晶守卫长椅"
+          ],
+          "routeHint": "从柯尼法所在层向右走进入中层休息室，挥剑砍醒霸占长椅的水晶守卫",
+          "goal": "击败【水晶守卫】，立刻坐下解锁山峰核心存档点【水晶守卫长椅】！",
+          "tip": "激光瞄准有细红线预警，贴身猛砍、他跳你也跳，20秒即可打跑他抢下椅子。",
+          "pinIds": [
+            "Boss_Geo-Crystal_Guardian",
+            "Bench_Crystal_Dark"
+          ],
+          "unlocks": [
+            "Boss：水晶守卫",
+            "水晶守卫长椅"
+          ],
+          "order": 34
+        },
+        {
+          "id": "s26a",
+          "scene": "Mines_11",
+          "zone": "水晶山峰",
+          "title": "水晶守卫左上方 · 拾取【店主的钥匙】",
+          "benchId": "Bench_Crystal_Dark",
+          "benchName": "水晶山峰 · 水晶守卫长椅",
+          "requires": [
+            "螳螂爪",
+            "水晶守卫长椅"
+          ],
+          "provides": [
+            "店主钥匙"
+          ],
+          "routeHint": "从水晶守卫长椅往左再往上爬进激光矿工小房间（Mines_11）",
+          "goal": "清掉两只水晶激光虫，拾取地上的发光钥匙【店主的钥匙】（交回斯莱可解锁优雅钥匙与碎片）！",
+          "tip": "顺手救下附近无需超冲的下方宝箱房【水晶山峰下层幼虫（Mines_04）】。",
+          "pinIds": [
+            "Shopkeeper's_Key",
+            "Grub-Crystal_Peak_Below_Chest"
+          ],
+          "unlocks": [
+            "钥匙：店主的钥匙"
+          ],
+          "order": 35
+        },
+        {
+          "id": "s26b",
+          "scene": "Mines_31",
+          "zone": "水晶山峰",
+          "title": "水晶山峰东侧魔像 · 拿核心能力【水晶之心（超级冲刺 +2%）】",
+          "benchId": "Bench_Crystal_Dark",
+          "benchName": "水晶山峰 · 水晶守卫长椅",
+          "requires": [
+            "螳螂爪",
+            "水晶守卫长椅"
+          ],
+          "provides": [
+            "水晶之心"
+          ],
+          "routeHint": "从山峰中层向右穿过传送带与垂直压路机通道，直抵最东端废弃采矿魔像（途中顺救压路机房幼虫）",
+          "goal": "沿途救下【压路机幼虫（Mines_19）】，在最深处调查巨型魔像核心获得核心能力【水晶之心（超级冲刺，+2%）】！",
+          "tip": "刚拿到水晶之心往回飞的必经上层通道里就能直接用超冲救下【水晶之心幼虫（Mines_31）】！",
+          "pinIds": [
+            "Grub-Crystal_Peak_Crushers",
+            "Crystal_Heart"
+          ],
+          "unlocks": [
+            "核心能力：水晶之心 (+2%)"
+          ],
+          "order": 36
+        },
+        {
+          "id": "s27",
+          "scene": "Mines_28",
+          "zone": "水晶山峰",
+          "title": "用超级冲刺横扫山峰中下层 · 【深度聚集】+【黑暗降临（黑砸 +1%）】+ 3幼虫",
+          "benchId": "Bench_Crystal_Dark",
+          "benchName": "水晶山峰 · 水晶守卫长椅",
+          "requires": [
+            "水晶之心",
+            "荒芜俯冲",
+            "光蝇灯笼"
+          ],
+          "provides": [
+            "黑暗降临"
+          ],
+          "routeHint": "有了超冲后：先在回程拿水晶之心幼虫，破水晶守卫左下矿工暗墙飞进去拿深度聚集；再从山峰右下角超冲进结晶山丘升黑砸",
+          "goal": "①超冲回程救【水晶之心幼虫】与【假虫房真幼虫】（留意1只假虫拟态怪）；②破矿工假墙超冲拿【护符 · 深度聚集（+1%）】；③从右下超冲飞入【结晶山丘】救【山丘幼虫】并升级无敌神技【黑暗降临（黑砸，+1%）】！（山峰顶层尖刺幼虫需二段跳，留到拿完二段跳和圣巢之冠一起拿）。",
+          "tip": "【黑暗降临】落地拥有 1.5 秒完全无敌帧，任何躲不开的 Boss 招式按【下+施法】直接无伤硬顶！",
+          "pinIds": [
+            "Grub-Crystal_Heart",
+            "Grub-Crystal_Peak_Mimic",
+            "Mimic_Grub-Crystal_Peak",
+            "Deep_Focus",
+            "Descending_Dark",
+            "Grub-Crystallized_Mound"
+          ],
+          "unlocks": [
+            "护符 #19：深度聚集 (+1%)",
+            "升级法术：黑暗降临 (+1%)"
+          ],
+          "order": 37
+        },
+        {
+          "id": "s28a",
+          "scene": "RestingGrounds_04",
+          "zone": "安息之地",
+          "title": "坠入安息之地 · 获得【梦之钉（+1%）】· 开驿站 & 拿【梦之盾】",
+          "benchId": "Bench_Resting_Stag",
+          "benchName": "安息之地 · 鹿角虫站长椅",
+          "requires": [
+            "光蝇灯笼",
+            "黑暗降临"
+          ],
+          "provides": [
+            "梦之钉"
+          ],
+          "routeHint": "从结晶山丘下方竖井跳下坠入安息之地触发梦境剧情，醒来向右开驿站",
+          "goal": "①获得核心能力【梦之钉（+1%）】并认识【先知】；②向右开【安息之地长椅 & 鹿角虫站】、买【安息之地地图】、砍两棵梦树，并在驿站下方左墙隐藏房捡【护符 · 梦之盾（+1%）】。",
+          "tip": "灵魂沼地里的幽灵不要用梦钉抽（抽了只给1点精华还会惹火守卫），抽外面的低语之根梦树即可！",
+          "pinIds": [
+            "Dream_Nail",
+            "Seer",
+            "Bench_Resting_Stag",
+            "Resting_Grounds_Stag",
+            "Resting_Grounds_Map",
+            "Dreamshield",
+            "Whispering_Root-Resting_Grounds",
+            "Bench_Spirits_Glade",
+            "Whispering_Root-Spirits_Glade"
+          ],
+          "unlocks": [
+            "核心能力：梦之钉 (+1%)",
+            "护符 #20：梦之盾 (+1%)"
+          ],
+          "order": 38
+        },
+        {
+          "id": "s28b",
+          "scene": "RestingGrounds_10",
+          "zone": "安息之地",
+          "title": "黑砸破开驿站棺材地板 · 地下墓穴拿【噬魂者（+1%）】& 救幼虫",
+          "benchId": "Bench_Resting_Stag",
+          "benchName": "安息之地 · 鹿角虫站长椅",
+          "requires": [
+            "梦之钉",
+            "黑暗降临"
+          ],
+          "provides": [],
+          "routeHint": "在安息之地鹿角虫站房间地面找到发抖的石棺地板，按【下+施法】黑砸震穿进入地下墓穴",
+          "goal": "在地下墓穴救出【安息之地幼虫】、在最东端认识【灰色哀悼者 & 宅邸长椅】，并在墓穴底层最右隐藏通道拾取 4 槽强力回魂护符【噬魂者（+1%）】！",
+          "tip": "墓穴里的木乃伊大怪移动很慢，直接从头顶冲刺跳过去或黑波远程清掉。",
+          "pinIds": [
+            "Grub-Resting_Grounds",
+            "NPC_Grey_Mourner",
+            "Bench_Grey_Mourner",
+            "Soul_Eater"
+          ],
+          "unlocks": [
+            "护符 #21：噬魂者 (+1%)"
+          ],
+          "order": 39
+        },
+        {
+          "id": "s29",
+          "scene": "RestingGrounds_02",
+          "zone": "安息之地",
+          "title": "【Boss 11 · 灵魂战 2/15】梦境战士 · 泽若（+1% · +100精华）",
+          "soulBattle": true,
+          "benchId": "Bench_Resting_Stag",
+          "benchName": "安息之地 · 鹿角虫站长椅",
+          "requires": [
+            "梦之钉"
+          ],
+          "provides": [],
+          "routeHint": "从先知小屋出来往左上跳上露天墓园高台，对泽若墓碑使用梦之钉",
+          "goal": "击败首位梦境战士【泽若】（+1%完成度，+100梦境精华）！",
+          "tip": "泽若只会左右飘浮发射飞剑，戴上萨满之石追着跳砍+白波十几秒即可带走。",
+          "pinIds": [
+            "Boss_Essence-Xero"
+          ],
+          "unlocks": [
+            "梦境战士：泽若 (+1%)"
+          ],
+          "order": 40
+        },
+        {
+          "id": "s30",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "交店主钥匙 · 买优雅钥匙 + 飞毛腿 + 沉重之击 + 领【幼虫之歌】（升7血&2蓝槽）",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "店主钥匙"
+          ],
+          "provides": [
+            "优雅钥匙"
+          ],
+          "routeHint": "从安息之地坐鹿角虫回德特茅斯找斯莱，再去十字路左上找幼虫之父",
+          "goal": "①把【店主的钥匙】交给斯莱：必买【优雅的钥匙（800）】、【飞毛腿（400，+1%）】、【沉重之击（350，+1%）】、【简单钥匙 #2（950）】、【面具碎片 #8(800) / #9(1500)】（满8块升7血！）与【灵魂碎片 #3(900)】（满3块升额外蓝槽！）；②去虫爷爷处领 10 只幼虫神符【幼虫之歌（+1%，受伤回魂神器）】（顺手砍先祖山丘/十字路梦树）！",
+          "tip": "1槽的【幼虫之歌】必戴！每次挨打都返还灵魂供你放黑砸或回血。",
+          "pinIds": [
+            "Sly_(Key)",
+            "Elegant_Key",
+            "Sprintmaster",
+            "Heavy_Blow",
+            "Simple_Key-Sly",
+            "Mask_Shard-Sly_3",
+            "Mask_Shard-Sly_4",
+            "Vessel_Fragment-Sly_2",
+            "Grubsong",
+            "Whispering_Root-Crossroads",
+            "Whispering_Root-Ancestral_Mound"
+          ],
+          "unlocks": [
+            "护符 #22/#23/#24 (+3%)",
+            "7滴血 (+1%) & 额外灵魂槽 (+1%)"
+          ],
+          "order": 41
+        },
+        {
+          "id": "s31a",
+          "scene": "Ruins1_31b",
+          "zone": "泪水之城",
+          "title": "【Boss 12 · 灵魂战 3/15】优雅钥匙门 · 击败召唤型灵魂战士",
+          "soulBattle": true,
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "优雅钥匙"
+          ],
+          "provides": [
+            "击败优雅灵魂战士"
+          ],
+          "routeHint": "传至【泪城中部收费长椅】，乘小电梯进圣所一楼左转用【优雅的钥匙】开门（打赢小Boss后左侧黑波祭坛才解锁）",
+          "goal": "击败同时召唤追踪光球的【优雅钥匙灵魂战士】（顺手可抽城市仓库外低语之根）。",
+          "tip": "开战用黑砸无敌帧连炸小怪和本体，半分钟速杀！",
+          "pinIds": [
+            "Boss_Geo-Elegant_Soul_Warrior",
+            "Whispering_Root-City"
+          ],
+          "unlocks": [
+            "Boss：优雅钥匙灵魂战士"
+          ],
+          "order": 42
+        },
+        {
+          "id": "s31b",
+          "scene": "Ruins1_31b",
+          "zone": "泪水之城",
+          "title": "优雅密室解锁 · 升级穿墙高伤法术【暗影之魂（黑波 +1%）】",
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "击败优雅灵魂战士"
+          ],
+          "provides": [
+            "暗影之魂"
+          ],
+          "routeHint": "穿过刚打开的左侧铁门调查深处蜗牛实验装置",
+          "goal": "将白波升级为全屏穿透高伤法术【暗影之魂（黑波，+1%完成度）】！",
+          "tip": "萨满之石加持下黑波单发高达 40 伤害且无视一切盾牌和地形！",
+          "pinIds": [
+            "Shade_Soul"
+          ],
+          "unlocks": [
+            "升级法术：暗影之魂 (+1%)"
+          ],
+          "order": 43
+        },
+        {
+          "id": "s32",
+          "scene": "Cliffs_02",
+          "zone": "呼啸悬崖",
+          "title": "【Boss 13 · 灵魂战 4/15】呼啸悬崖 · 梦境战士戈布（+1%）& 学【旋风斩】& 点燃格林火炬",
+          "soulBattle": true,
+          "benchId": "Bench_Nailmaster_Mato",
+          "benchName": "呼啸悬崖 · 骨钉大师马托长椅",
+          "requires": [
+            "螳螂爪",
+            "水晶之心",
+            "梦之钉",
+            "光蝇灯笼"
+          ],
+          "provides": [
+            "旋风斩",
+            "召唤格林剧团"
+          ],
+          "routeHint": "回德特茅斯往最西端进国王山道（底部超冲拿亡者之怒），顺左墙爬上呼啸悬崖",
+          "goal": "①国王山道底部尖刺用超冲飞过去轻松捡【护符 · 亡者之怒（+1%）】；②上呼啸悬崖买【呼啸悬崖地图】，在山顶击败【梦境战士 · 戈布】（+1%完成度，+100精华）；③进【骨钉大师马托】小屋坐长椅学会剑技【旋风斩（+1%）】；④下中层暗洞拿【护符 · 乔尼的祝福（+1%）】、救【悬崖幼虫】、砍悬崖梦树，并在暗洞假墙内对大虫尸挥梦钉点燃【梦魇火炬】（把格林剧团召唤到德特茅斯）！⑤顺路在十字路假骑士下方超冲进顶洞拿【护符 · 发光子宫（+1%）】与【十字路酸水幼虫】。",
+          "tip": "点燃梦魇火炬后德特茅斯就会搭起格林红帐篷，随时能领格林之子并解锁坚固护符升级！",
+          "pinIds": [
+            "Fury_of_the_Fallen",
+            "Howling_Cliffs_Map",
+            "Boss_Essence-Gorb",
+            "Bench_Nailmaster_Mato",
+            "Cyclone_Slash",
+            "Joni's_Blessing",
+            "Grub-Howling_Cliffs",
+            "Whispering_Root-Howling_Cliffs",
+            "Grimm_Nightmare_Lantern",
+            "Glowing_Womb",
+            "Grub-Crossroads_Acid"
+          ],
+          "unlocks": [
+            "梦境战士：戈布 (+1%)",
+            "骨钉技艺：旋风斩 (+1%)",
+            "护符 #25/#26/#27 (+3%)"
+          ],
+          "order": 44
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "阶段 5 · 皇家水道、古老盆地与二段跳回扫（6大Boss · 酸泳 + 二段跳 + 4级骨钉）",
+      "desc": "下水道逐一击败粪虫防御者与吸虫之母拿酸泳，下盆地击败残破容器拿二段跳，再回扫暴怒守卫、无眼与胡长老直升 4 级盘旋骨钉！",
+      "steps": [
+        {
+          "id": "s33",
+          "scene": "Waterways_09",
+          "zone": "皇家水道",
+          "title": "简单钥匙开皇家水道 · 买水道地图 & 拿水道面具碎片",
+          "benchId": "Bench_Waterways",
+          "benchName": "皇家水道 · 中心长椅",
+          "requires": [
+            "简单钥匙_泪城",
+            "水晶之心"
+          ],
+          "provides": [
+            "水道地图"
+          ],
+          "routeHint": "在泪水之城里姆楼下广场用【简单钥匙】打开地面下水道井盖跳入",
+          "goal": "往左下绕开栅栏找柯尼法买【皇家水道地图】、游到最左下捡【水道面具碎片 #10】，回中心坐【皇家水道中心长椅】，顺手见【塔克】并救主干道【幼虫】。",
+          "tip": "吸虫怪断成两截还会继续蹦，补两刀或一发黑波直接烧成灰。",
+          "pinIds": [
+            "Bench_Waterways",
+            "Royal_Waterways_Map",
+            "Mask_Shard-Waterways",
+            "NPC_Tuk",
+            "Grub-Waterways_Main"
+          ],
+          "unlocks": [
+            "皇家水道地图",
+            "面具碎片 10/16"
+          ],
+          "order": 45
+        },
+        {
+          "id": "s34a",
+          "scene": "Waterways_05",
+          "zone": "皇家水道",
+          "title": "【Boss 14】击败粪虫防御者（+1% · 拿【防御者纹章】并敲开右侧排酸水泵！）",
+          "benchId": "Bench_Waterways",
+          "benchName": "皇家水道 · 中心长椅",
+          "requires": [
+            "黑暗降临"
+          ],
+          "provides": [
+            "排干水道酸水"
+          ],
+          "routeHint": "从水道中心长椅一路往右进入粪虫防御者竞技场（注意：打赢他并敲开右侧水泵前，伊思玛树林被酸水封死进不去！）",
+          "goal": "①击败【粪虫防御者】（+1%），拾取【护符 · 防御者纹章（+1%）】；②【关键必做】继续走进右侧水泵房挥剑敲击大开关，排干通往伊思玛树林的酸水封锁！",
+          "tip": "粪虫防御者潜地移动时，按【黑暗降临（黑砸）】可直接把他从土里炸出来眩晕任砍！",
+          "pinIds": [
+            "Boss_Dung_Defender",
+            "Defender's_Crest"
+          ],
+          "unlocks": [
+            "Boss：粪虫防御者 (+1%)",
+            "护符 #28：防御者纹章 (+1%)",
+            "伊思玛树林酸水排干"
+          ],
+          "order": 46
+        },
+        {
+          "id": "s34b",
+          "scene": "Waterways_13",
+          "zone": "皇家水道",
+          "title": "酸水排干后 · 超冲进伊思玛树林拿【伊思玛的眼泪（酸水游泳 +2%）】",
+          "benchId": "Bench_Waterways",
+          "benchName": "皇家水道 · 中心长椅",
+          "requires": [
+            "排干水道酸水",
+            "水晶之心"
+          ],
+          "provides": [
+            "伊思玛的眼泪"
+          ],
+          "routeHint": "从刚敲开的水泵房往右下落，贴平台用【水晶之心】超冲飞越尖刺水面进入伊思玛的树林",
+          "goal": "在树林核心摘取【伊思玛的眼泪（从此酸水完全免疫并可自由游泳，+2%）】，顺手救出树林里的【幼虫】！",
+          "tip": "拿到酸水免疫后，全地图所有绿色酸水池都将变成你的安全通道。",
+          "pinIds": [
+            "Isma's_Tear",
+            "Grub-Isma's_Grove"
+          ],
+          "unlocks": [
+            "核心能力：伊思玛的眼泪 (+2%)"
+          ],
+          "order": 47
+        },
+        {
+          "id": "s35",
+          "scene": "Waterways_12",
+          "zone": "皇家水道",
+          "title": "【Boss 15】吸虫之母（拿护符【吸虫之巢 +1%】）",
+          "benchId": "Bench_Waterways",
+          "benchName": "皇家水道 · 中心长椅",
+          "requires": [
+            "黑暗降临",
+            "暗影之魂"
+          ],
+          "provides": [],
+          "routeHint": "从水道中心长椅正下方顺管道往下，黑砸震碎脆裂地板进入吸虫巢穴底部",
+          "goal": "击败悬吊不动的【吸虫之母】，拾取护符【吸虫之巢（+1%）】！",
+          "tip": "跳到吸虫之母头顶连续下劈+黑砸，几秒就能速杀。",
+          "pinIds": [
+            "Boss_Flukemarm",
+            "Flukenest"
+          ],
+          "unlocks": [
+            "Boss：吸虫之母",
+            "护符 #29：吸虫之巢 (+1%)"
+          ],
+          "order": 48
+        },
+        {
+          "id": "s36",
+          "scene": "Abyss_04",
+          "zone": "古老盆地",
+          "title": "坠入古老盆地 · 买盆地地图 · 【苍白矿石 #1】+ 简单钥匙 + 喷泉灵魂碎片",
+          "benchId": "Bench_Basin_Toll",
+          "benchName": "古老盆地 · 收费长椅",
+          "requires": [
+            "水晶之心",
+            "黑暗降临"
+          ],
+          "provides": [
+            "矿石_盆地"
+          ],
+          "routeHint": "从皇家水道西侧大电梯竖井一路滑落进入古老盆地（途中可砍水道交界梦树）",
+          "goal": "①买【古老盆地地图】，往喷泉投 3000 吉欧拿【盆地灵魂碎片 #4】，开【盆地收费长椅】；②电车站左侧清双毛里克拿【苍白矿石 #1】并黑砸救【盆地幼虫】；③中部虫尸肚里捡【简单钥匙 #3】。",
+          "tip": "喷泉最多只扣 3000 吉欧，钱不够可稍后卖完古董再来投。",
+          "pinIds": [
+            "Whispering_Root-Waterways",
+            "Ancient_Basin_Map",
+            "Vessel_Fragment-Basin",
+            "Bench_Basin_Toll",
+            "Pale_Ore-Basin",
+            "Grub-Basin_Requires_Dive",
+            "Simple_Key-Basin"
+          ],
+          "unlocks": [
+            "苍白矿石 1/6",
+            "简单钥匙 #3"
+          ],
+          "order": 49
+        },
+        {
+          "id": "s37a1",
+          "scene": "Abyss_19",
+          "zone": "古老盆地",
+          "title": "【Boss 16】古老盆地西端 · 击败残破容器（+1%）",
+          "benchId": "Bench_Basin_Toll",
+          "benchName": "古老盆地 · 收费长椅",
+          "requires": [
+            "水晶之心"
+          ],
+          "provides": [
+            "击败残破容器"
+          ],
+          "routeHint": "从古老盆地收费长椅往左用超冲飞越长尖刺隧道抵达残破容器竞技场（打赢前左侧二段跳密室门紧闭）",
+          "goal": "击败【残破容器】（+1%完成度），打开通往左侧帝王之翼洞穴的铁门！",
+          "tip": "戴上【防御者纹章】打残破容器：臭气光环会自动毒死所有飘过来打断回血的感染小气球！",
+          "pinIds": [
+            "Boss_Broken_Vessel"
+          ],
+          "unlocks": [
+            "Boss：残破容器 (+1%)"
+          ],
+          "order": 50
+        },
+        {
+          "id": "s37a2",
+          "scene": "Abyss_21",
+          "zone": "古老盆地",
+          "title": "残破容器左门开启 · 拿核心能力【帝王之翼（二段跳 +2%）】",
+          "benchId": "Bench_Basin_Toll",
+          "benchName": "古老盆地 · 收费长椅",
+          "requires": [
+            "击败残破容器"
+          ],
+          "provides": [
+            "二段跳"
+          ],
+          "routeHint": "穿过刚解锁的残破容器左侧通道一直往深处走",
+          "goal": "调查白翼雕像获得全图通行核心能力【帝王之翼（空中二段跳，+2%完成度）】！",
+          "tip": "拿到二段跳后，水晶山峰最高处、深邃巢穴和王国边缘全部畅通无阻！",
+          "pinIds": [
+            "Monarch_Wings"
+          ],
+          "unlocks": [
+            "核心能力：帝王之翼 (+2%)"
+          ],
+          "order": 51
+        },
+        {
+          "id": "s37b",
+          "scene": "Abyss_22",
+          "zone": "古老盆地",
+          "title": "二段跳回程救天花板【盆地二段跳幼虫】& 开启【隐藏的驿站】",
+          "benchId": "Bench_Hidden_Station",
+          "benchName": "隐藏的驿站 · 长椅",
+          "requires": [
+            "二段跳"
+          ],
+          "provides": [],
+          "routeHint": "拿到二段跳往回走时，在残破容器门前走廊抬头二段跳上高洞救幼虫；再回盆地东侧用二段跳上隐藏的驿站",
+          "goal": "①用刚拿的二段跳救出走廊天花板上的【盆地二段跳幼虫】；②在古老盆地东侧高台解锁【隐藏的驿站长椅 & 鹿角虫站】！",
+          "tip": "开通隐藏的驿站后，以后去深渊和白色宫殿都能鹿角虫一步直达！",
+          "pinIds": [
+            "Grub-Basin_Requires_Wings",
+            "Bench_Hidden_Station",
+            "Hidden_Station_Stag"
+          ],
+          "unlocks": [
+            "隐藏的驿站 & 长椅"
+          ],
+          "order": 52
+        },
+        {
+          "id": "s38a",
+          "scene": "Mines_32",
+          "zone": "水晶山峰",
+          "title": "【Boss 17】水晶守卫二楼 · 击败暴怒守卫（拿面具碎片 #11）",
+          "benchId": "Bench_Crystal_Dark",
+          "benchName": "水晶山峰 · 水晶守卫长椅",
+          "requires": [
+            "二段跳",
+            "水晶之心"
+          ],
+          "provides": [],
+          "routeHint": "网页一键传至【水晶守卫长椅】，直接在长椅房间天花板用二段跳翻上二楼竞技场（打赢前左侧碎片房门紧闭）",
+          "goal": "击败双倍伤害强化版【暴怒守卫】，走进刚打开的左侧奖励房拿走【面具碎片 #11】！",
+          "tip": "出招与一阶段完全一致，跳过头顶接黑砸无敌帧即可 20 秒速杀。",
+          "pinIds": [
+            "Boss_Geo-Enraged_Guardian",
+            "Mask_Shard-Enraged_Guardian"
+          ],
+          "unlocks": [
+            "Boss：暴怒守卫",
+            "面具碎片 11/16"
+          ],
+          "order": 53
+        },
+        {
+          "id": "s38b",
+          "scene": "Mines_34",
+          "zone": "水晶山峰",
+          "title": "二段跳登顶水晶山峰【圣巢之冠】· 救上层尖刺幼虫 & 拿【苍白矿石 #2】",
+          "benchId": "Bench_Crystal_Dark",
+          "benchName": "水晶山峰 · 水晶守卫长椅",
+          "requires": [
+            "二段跳",
+            "水晶之心"
+          ],
+          "provides": [
+            "矿石_山峰"
+          ],
+          "routeHint": "有了二段跳，从暴怒守卫外轻松飞上山峰上层（顺路救上层尖刺房幼虫 Mines_03），一路登顶最高峰圣巢之冠",
+          "goal": "①用二段跳+超冲轻松救下山峰上层【水晶山峰尖刺幼虫（Mines_03）】与山顶【圣巢之冠幼虫】、砍山峰梦树；②在最高处雕像顶端拾取【苍白矿石 #2】！",
+          "tip": "有了二段跳再来上层完全不需要任何跳怪邪道！",
+          "pinIds": [
+            "Grub-Crystal_Peak_Spike",
+            "Whispering_Root-Crystal_Peak",
+            "Grub-Hallownest_Crown",
+            "Pale_Ore-Crystal_Peak"
+          ],
+          "unlocks": [
+            "苍白矿石 2/6",
+            "水晶山峰全7只真幼虫集齐"
+          ],
+          "order": 54
+        },
+        {
+          "id": "s39",
+          "scene": "Fungus1_37",
+          "zone": "苍绿之径",
+          "title": "【Boss 18 · 灵魂战 5/15】石之庇护所 · 梦境战士无眼（+1%）& 强力斩 & 乌恩之形",
+          "soulBattle": true,
+          "benchId": "Bench_Greenpath_Lake",
+          "benchName": "乌恩之湖 · 长椅",
+          "requires": [
+            "伊思玛的眼泪",
+            "二段跳",
+            "光蝇灯笼",
+            "梦之钉"
+          ],
+          "provides": [
+            "强力斩"
+          ],
+          "routeHint": "传至【乌恩之湖长椅】：游过酸湖拿乌恩之形，往西超冲找席奥学强力斩，再下石之庇护所打无眼",
+          "goal": "①游过乌恩之湖酸水拿【护符 · 乌恩之形（+1%）】；②往西超冲进【骨钉大师席奥】小屋学剑技【强力斩（+1%）】；③在石之庇护所上方拿【苍绿灵魂碎片 #5】& 砍苍绿梦树；④进【石之庇护所】拿【面具碎片 #12】（满12块升 8 滴血！）并击败【梦境战士 · 无眼】（+1%完成度，+200精华）！",
+          "tip": "打无眼最稳死角：直接站在最底层正中央石像脚下平台不动，幽灵几乎撞不到这里，等她瞬移过来跳砍即可！",
+          "pinIds": [
+            "Shape_of_Unn",
+            "Bench_Nailmaster_Sheo",
+            "Great_Slash",
+            "Vessel_Fragment-Greenpath",
+            "Whispering_Root-Greenpath",
+            "Bench_Greenpath_Stone",
+            "Mask_Shard-Stone_Sanctuary",
+            "Boss_Essence-No_Eyes"
+          ],
+          "unlocks": [
+            "梦境战士：无眼 (+1%)",
+            "骨钉技艺：强力斩 (+1%)",
+            "护符 #30：乌恩之形 (+1%)",
+            "8滴血上限 (+1%)"
+          ],
+          "order": 55
+        },
+        {
+          "id": "s40a",
+          "scene": "Fungus2_32",
+          "zone": "真菌荒地",
+          "title": "【Boss 19 · 灵魂战 6/15】真菌荒地 · 击败梦境战士胡长老（+1%）",
+          "soulBattle": true,
+          "benchId": "Bench_Queens_Station",
+          "benchName": "王后驿站 · 长椅",
+          "requires": [
+            "梦之钉",
+            "二段跳"
+          ],
+          "provides": [
+            "凑满500精华"
+          ],
+          "routeHint": "传至【王后驿站长椅】往东走两个房间找到胡长老墓碑（顺手抽完真菌两棵低语之根凑满500+精华）",
+          "goal": "击败【梦境战士 · 胡长老】（+1%完成度，+100精华），并顺路抽完食腿者旁与螳螂村外的两棵低语之根。",
+          "tip": "胡长老砸整排金饼时看准空档站位，或等落锤瞬间冲刺穿过。",
+          "pinIds": [
+            "Boss_Essence-Elder_Hu",
+            "Whispering_Root-Leg_Eater",
+            "Whispering_Root-Mantis_Village"
+          ],
+          "unlocks": [
+            "梦境战士：胡长老 (+1%)"
+          ],
+          "order": 56
+        },
+        {
+          "id": "s40b",
+          "scene": "RestingGrounds_04",
+          "zone": "安息之地",
+          "title": "满500精华回安息之地 · 找先知领【苍白矿石 #3】与【舞梦者（+1%）】",
+          "benchId": "Bench_Resting_Stag",
+          "benchName": "安息之地 · 鹿角虫站长椅",
+          "requires": [
+            "凑满500精华"
+          ],
+          "provides": [
+            "矿石_先知300"
+          ],
+          "routeHint": "坐鹿角虫回安息之地找先知兑换 300 与 500 精华奖励",
+          "goal": "向【先知】一次领走【苍白矿石 #3（300精华）】与【护符 · 舞梦者（500精华，+1%，梦钉抽魂速度与回魂翻倍）】！",
+          "tip": "集齐第 3 块苍白矿石后，下一步就能直接去泪水之城把骨钉连升到 4 级（17伤）！",
+          "pinIds": [
+            "Ore_Seer_300",
+            "Dream_Wielder"
+          ],
+          "unlocks": [
+            "苍白矿石 3/6",
+            "护符 #31：舞梦者 (+1%)"
+          ],
+          "order": 57
+        },
+        {
+          "id": "s41",
+          "scene": "Ruins1_04",
+          "zone": "泪水之城",
+          "title": "骨钉铁匠连升两级 → 【开槽骨钉 Lv3 (+1%)】&【盘旋骨钉 Lv4 (+1% · 17伤)】",
+          "benchId": "Bench_City_Quirrel",
+          "benchName": "泪水之城 · 奎若观景长椅",
+          "requires": [
+            "矿石_盆地",
+            "矿石_山峰",
+            "矿石_先知300"
+          ],
+          "provides": [
+            "4级骨钉"
+          ],
+          "routeHint": "传至【奎若长椅】下到底层最西端找骨钉铁匠，顺路去十字路萨鲁巴买完护符槽 #3/#4",
+          "goal": "手握 3 块苍白矿石连升两级骨钉：①800吉欧+1矿石升【开槽骨钉 Lv3（+1%）】；②2000吉欧+2矿石直升【盘旋骨钉 Lv4（17伤，+1%）】！③此时护符已满 25+ 枚，去【萨鲁巴】买齐【护符槽 #3 / #4】！",
+          "tip": "带着 17 伤骨钉 + 8 滴血进深邃巢穴，小怪两刀秒杀，轻松愉快！",
+          "pinIds": [
+            "Nail_Upgrade_2",
+            "Nail_Upgrade_3",
+            "Charm_Notch-Salubra_3",
+            "Charm_Notch-Salubra_4"
+          ],
+          "unlocks": [
+            "骨钉强化 Lv3 & Lv4 (+2%)",
+            "护符槽 8/11"
+          ],
+          "order": 58
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "阶段 6 · 雾谷白吼、深邃巢穴（必救左特 #2）与王国边缘（3大Boss + 赫拉 + 黑冲黑吼）",
+      "desc": "先拿白吼，横扫深邃巢穴（加利安、救左特 #2、诺斯克、守梦者赫拉），乘电车到王国边缘拿快速劈砍、打大黄蜂二战，下深渊拿黑冲与黑吼！",
+      "steps": [
+        {
+          "id": "s42a",
+          "scene": "Fungus3_44",
+          "zone": "雾之峡谷",
+          "title": "雾谷植物山丘 · 学会对空法术【嚎叫幽灵（白吼 +1%）】",
+          "benchId": "Bench_Queens_Station",
+          "benchName": "王后驿站 · 长椅",
+          "requires": [
+            "二段跳"
+          ],
+          "provides": [
+            "嚎叫幽灵"
+          ],
+          "routeHint": "传至【王后驿站长椅】，往左上进雾之峡谷西侧【长满植物的山丘】",
+          "goal": "在山丘深处吸收蜗牛遗骸学会对空爆发法术【嚎叫幽灵（按 上+施法 白吼，+1%）】！",
+          "tip": "提前拿好白吼，待会下深渊就能一趟直接升成全游戏最高爆发的黑吼！",
+          "pinIds": [
+            "Howling_Wraiths"
+          ],
+          "unlocks": [
+            "法术：嚎叫幽灵 (+1%)"
+          ],
+          "order": 59
+        },
+        {
+          "id": "s42b",
+          "scene": "Fungus2_25",
+          "zone": "深邃巢穴",
+          "title": "从三螳螂西门进深巢入口 · 买【深邃巢穴地图】& 拿高台面具碎片",
+          "benchId": "Bench_Mantis_Village",
+          "benchName": "螳螂村 · 长椅 (击败螳螂领主开启)",
+          "requires": [
+            "击败螳螂领主",
+            "二段跳",
+            "光蝇灯笼"
+          ],
+          "provides": [
+            "深巢地图"
+          ],
+          "routeHint": "传至【螳螂村长椅】，从三螳螂王座左侧大门走进深巢交界房，买地图并用二段跳或从真菌核心侧拿高台碎片",
+          "goal": "向躲在岩石后的柯尼法买【深邃巢穴地图】，并在交界房右上高台（从真菌核心左下进入）捡【深邃巢穴面具碎片 #13】。",
+          "tip": "柯尼法在深巢吓得瑟瑟发抖，早买便宜；错过他回德特茅斯地图店也能买。",
+          "pinIds": [
+            "Deepnest_Map-Right",
+            "Deepnest_Map-Upper",
+            "Mask_Shard-Deepnest"
+          ],
+          "unlocks": [
+            "深邃巢穴地图",
+            "面具碎片 13/16"
+          ],
+          "order": 60
+        },
+        {
+          "id": "s43a",
+          "scene": "Deepnest_26b",
+          "zone": "深邃巢穴",
+          "title": "深邃巢穴温泉 & 失败电车站 · 拿关键钥匙【电车通行证】",
+          "benchId": "Bench_Failed_Tram",
+          "benchName": "失败电车 · 长椅",
+          "requires": [
+            "深巢地图",
+            "光蝇灯笼",
+            "二段跳",
+            "4级骨钉"
+          ],
+          "provides": [
+            "电车通行证"
+          ],
+          "routeHint": "进入深巢先落到底部坐【深巢温泉长椅】，再往左上爬到废弃车站坐【失败电车长椅】进破车厢",
+          "goal": "①激活【深巢温泉长椅】与上层【失败电车长椅】（顺救沿途2只【幼虫】与深巢梦树）；②在废弃电车车厢尽头拾取【电车通行证】！",
+          "tip": "车厢里的大蜈蚣怪不能被正面砍死，跳起来下劈踩它的背就能过，或者黑砸无敌穿过。",
+          "pinIds": [
+            "Bench_Deepnest_Spa",
+            "Bench_Failed_Tram",
+            "Grub-Deepnest_Spike",
+            "Grub-Dark_Deepnest",
+            "Whispering_Root-Deepnest",
+            "Tram_Pass"
+          ],
+          "unlocks": [
+            "钥匙：电车通行证"
+          ],
+          "order": 61
+        },
+        {
+          "id": "s43b",
+          "scene": "Deepnest_40",
+          "zone": "深邃巢穴",
+          "title": "【Boss 20 · 灵魂战 7/15】深巢中层 · 击败梦境战士加利安（+1%）& 拿【编织者之歌】",
+          "soulBattle": true,
+          "benchId": "Bench_Failed_Tram",
+          "benchName": "失败电车 · 长椅",
+          "requires": [
+            "电车通行证",
+            "嚎叫幽灵"
+          ],
+          "provides": [],
+          "routeHint": "从失败电车长椅往右下方洞穴找到加利安遗体；打完继续往右跳进发光隐秘缝隙进入编织者巢穴",
+          "goal": "①击败【梦境战士 · 加利安】（+1%完成度，+200精华）；②往右进入编织者巢穴最深处捡召唤小蜘蛛护符【编织者之歌（+1%）】。",
+          "tip": "加利安本人没有碰撞伤害，站在他正下方抬头连放 4 发【萨满之石+嚎叫幽灵】直接秒杀！",
+          "pinIds": [
+            "Boss_Essence-Galien",
+            "Weaversong"
+          ],
+          "unlocks": [
+            "梦境战士：加利安 (+1%)",
+            "护符 #32：编织者之歌 (+1%)"
+          ],
+          "order": 62
+        },
+        {
+          "id": "s44a",
+          "scene": "Deepnest_33",
+          "zone": "深邃巢穴",
+          "title": "深邃巢穴蛛网 · 必做【救出左特 #2】& 电车站顶拿灵魂碎片",
+          "benchId": "Bench_Deepnest_Spa",
+          "benchName": "深邃巢穴 · 温泉 & 长椅",
+          "requires": [
+            "救出左特1",
+            "二段跳",
+            "电车通行证"
+          ],
+          "provides": [
+            "救出左特2"
+          ],
+          "routeHint": "从深巢温泉往右上方蜘蛛通道走砍断蛛网救出左特；再去温泉最右端下层电车站顶捡灵魂碎片",
+          "goal": "①【关键防漏】砍断蛛网【救出左特 #2】（不救他斗兽场左特和灰王子左特都会锁死！）；②在温泉最右端电车站天花板捡【灵魂碎片 #6】（升第2颗额外蓝魂槽 +1%！）。",
+          "tip": "救完左特他会嘴硬两句然后自己前往愚人斗兽场。",
+          "pinIds": [
+            "NPC_Zote_Deepnest",
+            "Vessel_Fragment-Deepnest"
+          ],
+          "unlocks": [
+            "左特存活链 2/3",
+            "第2额外灵魂槽 (+1%)"
+          ],
+          "order": 63
+        },
+        {
+          "id": "s44b1",
+          "scene": "Deepnest_32",
+          "zone": "深邃巢穴",
+          "title": "【Boss 21】深巢隐藏洞窟 · 击败变形怪诺斯克（+1%）",
+          "benchId": "Bench_Deepnest_Spa",
+          "benchName": "深邃巢穴 · 温泉 & 长椅",
+          "requires": [
+            "二段跳"
+          ],
+          "provides": [
+            "击败诺斯克"
+          ],
+          "routeHint": "从深巢温泉往右走一间房，打破左侧多层假墙跟着『假主角』走进诺斯克巢穴（打赢前右侧矿石室门紧闭）",
+          "goal": "沿途救假虫房真【幼虫】（小心3只假虫）与门前【幼虫】，击败【诺斯克】（+1%完成度）打开右侧宝库门！",
+          "tip": "紧贴场地中央高台左右两侧的台阶死角蹲好，诺斯克横冲过来完全撞不到你，抬头挥剑+白吼轻松无伤过！",
+          "pinIds": [
+            "Grub-Deepnest_Mimic",
+            "Mimic_Grub-Deepnest_1",
+            "Mimic_Grub-Deepnest_2",
+            "Mimic_Grub-Deepnest_3",
+            "Grub-Deepnest_Nosk",
+            "Boss_Nosk"
+          ],
+          "unlocks": [
+            "Boss：诺斯克 (+1%)"
+          ],
+          "order": 64
+        },
+        {
+          "id": "s44b2",
+          "scene": "Deepnest_32",
+          "zone": "深邃巢穴",
+          "title": "诺斯克右门开启 · 进后室拾取【苍白矿石 #4】",
+          "benchId": "Bench_Deepnest_Spa",
+          "benchName": "深邃巢穴 · 温泉 & 长椅",
+          "requires": [
+            "击败诺斯克"
+          ],
+          "provides": [
+            "矿石_诺斯克"
+          ],
+          "routeHint": "穿过刚打开的诺斯克竞技场右侧通道走到尽头",
+          "goal": "拾取发光矿脉中的【苍白矿石 #4】！",
+          "tip": "拿完往上打破天花板单向捷径即可快速回到外层走廊。",
+          "pinIds": [
+            "Pale_Ore-Nosk"
+          ],
+          "unlocks": [
+            "苍白矿石 4/6"
+          ],
+          "order": 65
+        },
+        {
+          "id": "s45",
+          "scene": "Deepnest_10",
+          "zone": "深邃巢穴",
+          "title": "【守梦者 1/3】遥远村庄开站 → 野兽巢穴吸收【野兽赫拉（+1%）】",
+          "benchId": "Bench_Failed_Tram",
+          "benchName": "失败电车 · 长椅",
+          "requires": [
+            "梦之钉",
+            "光蝇灯笼"
+          ],
+          "provides": [
+            "守梦者_赫拉"
+          ],
+          "routeHint": "从失败电车往最西端到遥远村庄，先开右下角鹿角虫站，再进村中心大帐篷坐陷阱椅进入野兽巢穴",
+          "goal": "①解锁【遥远村庄鹿角虫站】（顺访面具制造师与助产士）；②被抓进野兽巢穴挣脱后先找到内部真【野兽巢穴长椅】与【幼虫】，在顶层用梦之钉吸收首位守梦者【野兽赫拉】（+1%）！",
+          "tip": "野兽巢穴举盾大蜘蛛直接用【暗影之魂（黑波）】隔盾秒杀最省心。",
+          "pinIds": [
+            "Distant_Village_Stag",
+            "NPC_Mask_Maker",
+            "NPC_Midwife",
+            "Bench_Beasts_Den",
+            "Grub-Beast's_Den",
+            "Herrah"
+          ],
+          "unlocks": [
+            "守梦者 1/3：野兽赫拉 (+1%)"
+          ],
+          "order": 66
+        },
+        {
+          "id": "s46a",
+          "scene": "Deepnest_East_07",
+          "zone": "王国边缘",
+          "title": "乘电车抵王国边缘 · 找奥罗学【冲刺斩】& 黑砸破地板拿【快速劈砍】",
+          "benchId": "Bench_Nailmaster_Oro",
+          "benchName": "骨钉大师奥罗小屋 · 长椅",
+          "requires": [
+            "电车通行证",
+            "黑暗降临",
+            "强力斩",
+            "旋风斩"
+          ],
+          "provides": [
+            "冲刺斩",
+            "快速劈砍"
+          ],
+          "routeHint": "从深巢电车站坐下层电车直达王国边缘站，往东到底找骨钉大师奥罗，并在右侧假人房黑砸破地板",
+          "goal": "①开通下层电车救【水道电车侧幼虫】、买【王国边缘地图】；②坐【奥罗长椅】花 800 吉欧学第3门剑技【冲刺斩（+1%）】（顺砍边缘梦树、救奥罗下方【幼虫】）；③在右侧大假人房黑砸震穿脆裂地板拿平砍第一神符【快速劈砍（+1%）】！",
+          "tip": "【快速劈砍 + 骄傲印记 + 力量】平砍三神符正式集齐，挥剑速度快一倍！",
+          "pinIds": [
+            "Tram_Lower_Basin",
+            "Tram_Lower_Edge",
+            "Grub-Waterways_Requires_Tram",
+            "Kingdom's_Edge_Map",
+            "Bench_Nailmaster_Oro",
+            "Dash_Slash",
+            "Whispering_Root-Kingdoms_Edge",
+            "Grub-Kingdom's_Edge_Oro",
+            "Quick_Slash"
+          ],
+          "unlocks": [
+            "骨钉技艺：冲刺斩 (+1%)",
+            "护符 #33：快速劈砍 (+1%)"
+          ],
+          "order": 67
+        },
+        {
+          "id": "s46b",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "三门剑技集齐 · 回德特茅斯找斯莱领【骨钉大师的荣耀（+1%）】",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "冲刺斩",
+            "强力斩",
+            "旋风斩"
+          ],
+          "provides": [],
+          "routeHint": "学会旋风斩、强力斩、冲刺斩全部三门剑技后回德特茅斯进斯莱商店地下室",
+          "goal": "接受骨钉贤者【斯莱】的嘉奖，免费获赠蓄力神符【骨钉大师的荣耀（+1%，1槽让剑技蓄力时间缩短一半）】！",
+          "tip": "后期打愚人斗兽场空中无地板战时，1槽的骨钉大师的荣耀是秒杀飞行怪的最大功臣！",
+          "pinIds": [
+            "Nailmaster's_Glory"
+          ],
+          "unlocks": [
+            "护符 #34：骨钉大师的荣耀 (+1%)"
+          ],
+          "order": 68
+        },
+        {
+          "id": "s47a",
+          "scene": "Deepnest_East_Hornet",
+          "zone": "王国边缘",
+          "title": "【Boss 22】王国边缘飞雪竞技场 · 击败岗哨大黄蜂（二战 +1%）",
+          "benchId": "Bench_Kingdoms_Camp",
+          "benchName": "王国边缘营地 · 长椅",
+          "requires": [
+            "二段跳",
+            "快速劈砍"
+          ],
+          "provides": [
+            "击败大黄蜂2"
+          ],
+          "routeHint": "顺王国边缘大竖井往上爬，先在东侧白帐篷坐【营地长椅】存档，再往右上挑战大黄蜂（打赢前右侧王之印记巨壳门紧闭）",
+          "goal": "先坐【王国边缘营地长椅】并救下方【幼虫】（顶层见巴冬），随后进飞雪竞技场击败【岗哨大黄蜂（二战，+1%）】，打开通往崩塌巨壳的右侧大门！",
+          "tip": "戴上快速劈砍+快速聚集+幼虫之歌，随手两剑清掉空中刺球，正面压制极快取胜。",
+          "pinIds": [
+            "Bench_Kingdoms_Camp",
+            "Grub-Kingdom's_Edge_Camp",
+            "NPC_Bardoon",
+            "Boss_Hornet_2"
+          ],
+          "unlocks": [
+            "Boss：岗哨大黄蜂 (+1%)"
+          ],
+          "order": 69
+        },
+        {
+          "id": "s47b",
+          "scene": "Deepnest_East_12",
+          "zone": "王国边缘",
+          "title": "大黄蜂右门开启 · 进崩塌巨壳烙上【王之印记（+2%）】",
+          "benchId": "Bench_Kingdoms_Camp",
+          "benchName": "王国边缘营地 · 长椅",
+          "requires": [
+            "击败大黄蜂2"
+          ],
+          "provides": [
+            "王之印记"
+          ],
+          "routeHint": "穿过刚解锁的岗哨大黄蜂右侧大门走进沃姆巨壳深处（拿完巨壳坍塌大黄蜂会把你救出）",
+          "goal": "在巨壳最深处获得开启深渊大门的皇室印记【王之印记（+2%完成度）】！",
+          "tip": "拿到王之印记后，古老盆地最底部的深渊封印大门即可自动开启。",
+          "pinIds": [
+            "King's_Brand"
+          ],
+          "unlocks": [
+            "核心能力：王之印记 (+2%)"
+          ],
+          "order": 70
+        },
+        {
+          "id": "s48a1",
+          "scene": "Abyss_10",
+          "zone": "古老盆地",
+          "title": "开启深渊底层 · 拿核心能力【暗影披风（黑冲 +2%）】& 升【深渊尖啸（黑吼 +1%）】",
+          "benchId": "Bench_Hidden_Station",
+          "benchName": "隐藏的驿站 · 长椅",
+          "requires": [
+            "王之印记",
+            "嚎叫幽灵"
+          ],
+          "provides": [
+            "暗影披风",
+            "深渊尖啸"
+          ],
+          "routeHint": "传至【隐藏的驿站长椅】下到盆地最底部用王之印记开深渊门：一路落到底先往右开灯塔拿黑冲，再往最左祭坛放白吼升黑吼",
+          "goal": "①深渊最底层往右爬上灯塔关掉触手，游过黑海获得无敌黑冲【暗影披风（+2%）】；②回深渊最左端骷髅圆台站上去按【上+施法】放白吼，升级为全游戏最强法术【深渊尖啸（黑吼，+1%）】！",
+          "tip": "先拿黑冲和黑吼摸熟深渊地形，下一步回长椅满状态配齐15蓝血专门去开半山腰蓝血门，稳妥零翻车！",
+          "pinIds": [
+            "Shade_Cloak",
+            "Abyss_Shriek"
+          ],
+          "unlocks": [
+            "核心能力：暗影披风 (+2%)",
+            "终极法术：深渊尖啸 (+1%)"
+          ],
+          "order": 71
+        },
+        {
+          "id": "s48a2",
+          "scene": "Abyss_08",
+          "zone": "古老盆地",
+          "title": "长椅配齐15格蓝血 · 开深渊左腰蓝血门拿【生命血核心（+1%）】",
+          "benchId": "Bench_Hidden_Station",
+          "benchName": "隐藏的驿站 · 长椅",
+          "requires": [
+            "暗影披风"
+          ],
+          "provides": [],
+          "routeHint": "回【隐藏的驿站长椅】换上【乔尼的祝福 + 生命血之心】（8血玩家自动变14~15格蓝血，不够再加易碎心脏），无伤跳到深渊左腰蓝血门前",
+          "goal": "满 15 格蓝血站到深渊半山腰左侧蓝色血管大门前使其开启，走进去在尽头捡【护符 · 生命血核心（+1%，3槽直接加4格蓝血）】！",
+          "tip": "拿完生命血核心记得坐回隐藏驿站长椅把战斗护符换回来！",
+          "pinIds": [
+            "Lifeblood_Core"
+          ],
+          "unlocks": [
+            "护符 #35：生命血核心 (+1%)"
+          ],
+          "order": 72
+        },
+        {
+          "id": "s48b",
+          "scene": "Deepnest_44",
+          "zone": "深邃巢穴",
+          "title": "拥有暗影披风后 · 传深巢温泉穿黑雾门拿【锋利之影（+1%）】",
+          "benchId": "Bench_Deepnest_Spa",
+          "benchName": "深邃巢穴 · 温泉 & 长椅",
+          "requires": [
+            "暗影披风"
+          ],
+          "provides": [],
+          "routeHint": "传至【深邃巢穴温泉长椅】，往右走到下层电车站前向下方通道走，用【暗影披风】冲过黑色屏障门",
+          "goal": "穿过黑门通过几段轻松跳台，拾取黑冲伤害护符【锋利之影（+1%，黑冲穿人附带1倍骨钉伤害且冲刺距离变长）】！",
+          "tip": "锋利之影搭配冲刺大师能让黑冲穿怪伤害提升到 1.5 倍，打叛徒领主极爽！",
+          "pinIds": [
+            "Sharp_Shadow"
+          ],
+          "unlocks": [
+            "护符 #36：锋利之影 (+1%)"
+          ],
+          "order": 73
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "name": "阶段 7 · 守望者尖塔、档案馆、王后花园、蜂巢、收藏家与斗兽场（10大Boss · 纯粹骨钉毕业）",
+      "desc": "每个 Boss 独立单步逐一清理：卢瑞恩、莫诺蒙、马穆、叛徒领主、蜂巢骑士、收藏家（46幼虫满）、马科斯、苍白潜伏者与斗兽场 1-2 试炼，铸成满级纯粹骨钉！",
+      "steps": [
+        {
+          "id": "s49",
+          "scene": "Ruins2_04",
+          "zone": "泪水之城",
+          "title": "开启国王驿站 & 欢乐之屋【精英战：华丽躯壳】",
+          "benchId": "Bench_Kings_Station",
+          "benchName": "国王驿站 · 长椅",
+          "requires": [
+            "暗影披风"
+          ],
+          "provides": [],
+          "routeHint": "从安息之地大电梯或隐藏驿站到泪水之城东区国王驿站，再用简单钥匙开左侧欢乐之屋",
+          "goal": "①解锁【国王驿站长椅 & 鹿角虫站】、拿电梯井【泪城灵魂碎片 #7】、救驿站右下【幼虫】；②进【欢乐之屋温泉长椅】，在右侧暗室击败【华丽躯壳】（掉420吉欧）。",
+          "tip": "欢乐之屋温泉泡澡可直接加满全部灵魂。",
+          "pinIds": [
+            "Bench_Kings_Station",
+            "King's_Station_Stag",
+            "Vessel_Fragment-City",
+            "Grub-King's_Station",
+            "Bench_Pleasure_House",
+            "Boss_Geo-Gorgeous_Husk"
+          ],
+          "unlocks": [
+            "国王驿站",
+            "精英怪：华丽躯壳"
+          ],
+          "order": 74
+        },
+        {
+          "id": "s50a",
+          "scene": "Ruins2_03",
+          "zone": "泪水之城",
+          "title": "【Boss 23】守望者尖塔 · 击败守望者骑士（+1%）",
+          "benchId": "Bench_Watchers_Spire",
+          "benchName": "守望者尖塔 · 长椅",
+          "requires": [
+            "暗影披风",
+            "深渊尖啸"
+          ],
+          "provides": [
+            "击败守望者骑士"
+          ],
+          "routeHint": "攀登守望者尖塔先坐尖塔长椅；进Boss房前务必爬上门口天花板隐藏凹槽砍断吊灯绳索先砸死1只！（打赢前上层卢瑞恩塔门紧闭）",
+          "goal": "坐【守望者尖塔长椅】、救【尖塔幼虫】，用黑冲+黑砸击败 5 只【守望者骑士】（+1%），打开通往尖塔顶楼的大门！",
+          "tip": "两只同时滚来就放【黑暗降临】无敌震两只，黑冲穿背平砍极稳！",
+          "pinIds": [
+            "Bench_Watchers_Spire",
+            "Grub-Watcher's_Spire",
+            "Boss_Watcher_Knights"
+          ],
+          "unlocks": [
+            "Boss：守望者骑士 (+1%)"
+          ],
+          "order": 75
+        },
+        {
+          "id": "s50b",
+          "scene": "Ruins2_Watcher_Room",
+          "zone": "泪水之城",
+          "title": "【守梦者 2/3】尖塔顶层解锁 · 吸收【守望者卢瑞恩（+1%）】",
+          "benchId": "Bench_Watchers_Spire",
+          "benchName": "守望者尖塔 · 长椅",
+          "requires": [
+            "击败守望者骑士"
+          ],
+          "provides": [
+            "守梦者_卢瑞恩"
+          ],
+          "routeHint": "从守望者骑士房间右侧刚打开的通道乘电梯直达尖塔天文台顶层",
+          "goal": "对沉睡的【守望者卢瑞恩】挥出梦之钉，进入梦境将其彻底吸收（+1%完成度）！",
+          "tip": "旁边望远镜可以俯瞰整座泪水之城。",
+          "pinIds": [
+            "Lurien"
+          ],
+          "unlocks": [
+            "守梦者 2/3：守望者卢瑞恩 (+1%)"
+          ],
+          "order": 76
+        },
+        {
+          "id": "s51a",
+          "scene": "Fungus3_28",
+          "zone": "雾之峡谷",
+          "title": "穿黑门清雾之峡谷 · 买【雾谷地图】& 拿【雾之峡谷护符槽】",
+          "benchId": "Bench_Queens_Station",
+          "benchName": "王后驿站 · 长椅",
+          "requires": [
+            "暗影披风",
+            "伊思玛的眼泪"
+          ],
+          "provides": [],
+          "routeHint": "从王后驿站往雾之峡谷东侧穿黑雾门买地图，再进爆炸卵酸水房拿护符槽",
+          "goal": "①穿黑门向柯尼法买【雾之峡谷地图】；②在东侧爆炸卵迷宫游过酸水稳拿【雾之峡谷护符槽】；③在右下角救【雾之峡谷幼虫】。",
+          "tip": "爆炸卵迷宫慢慢跳别乱放法术引爆大卵，酸水免疫让你掉进水里也毫发无伤。",
+          "pinIds": [
+            "Fog_Canyon_Map",
+            "Charm_Notch-Fog_Canyon",
+            "Grub-Fog_Canyon"
+          ],
+          "unlocks": [
+            "雾之峡谷地图",
+            "护符槽 9/11"
+          ],
+          "order": 77
+        },
+        {
+          "id": "s51b1",
+          "scene": "Fungus3_47",
+          "zone": "雾之峡谷",
+          "title": "【Boss 24】教师档案馆底层 · 与奎若并肩击败大水母【乌姆（+1%）】",
+          "benchId": "Bench_Archives",
+          "benchName": "雾之峡谷 · 教师档案馆长椅",
+          "requires": [
+            "暗影披风",
+            "伊思玛的眼泪"
+          ],
+          "provides": [
+            "击败乌姆"
+          ],
+          "routeHint": "游入雾之峡谷中央教师档案馆先坐上层长椅，再一路下潜至底层实验舱（打赢乌姆前左侧莫诺蒙舱门紧闭）",
+          "goal": "坐【教师档案馆长椅】后击败大水母【乌姆】（+1%），解锁左侧守梦者实验舱！",
+          "tip": "专心在平台间躲闪电，等奎若喊话一剑劈开乌姆透明护盾时冲过去连砍或放黑波！",
+          "pinIds": [
+            "Bench_Archives",
+            "Boss_Uumuu"
+          ],
+          "unlocks": [
+            "Boss：乌姆 (+1%)"
+          ],
+          "order": 78
+        },
+        {
+          "id": "s51b2",
+          "scene": "Fungus3_47",
+          "zone": "雾之峡谷",
+          "title": "【守梦者 3/3】档案馆内舱开启 · 吸收【教师莫诺蒙（+1%）】",
+          "benchId": "Bench_Archives",
+          "benchName": "雾之峡谷 · 教师档案馆长椅",
+          "requires": [
+            "击败乌姆"
+          ],
+          "provides": [
+            "守梦者_莫诺蒙"
+          ],
+          "routeHint": "走进刚打开的乌姆左侧内舱，等奎若摘下面具解封水箱后上前挥梦之钉",
+          "goal": "吸收最后一位守梦者【教师莫诺蒙】（+1%完成度，黑卵圣殿大门正式开启）！",
+          "tip": "这也是学者奎若帮你的最后一战。",
+          "pinIds": [
+            "Monomon"
+          ],
+          "unlocks": [
+            "守梦者 3/3：教师莫诺蒙 (+1%)"
+          ],
+          "order": 79
+        },
+        {
+          "id": "s52a",
+          "scene": "Fungus3_40",
+          "zone": "王后花园",
+          "title": "【Boss 25 · 灵魂战 8/15】王后花园 · 拿【爱之钥匙】& 击败马穆（+1%）开第9鹿角虫站",
+          "soulBattle": true,
+          "benchId": "Bench_QG_Toll",
+          "benchName": "王后花园 · 收费长椅",
+          "requires": [
+            "暗影披风",
+            "伊思玛的眼泪"
+          ],
+          "provides": [
+            "爱之钥匙",
+            "九站全开"
+          ],
+          "routeHint": "先在王后花园东南边缘拿爱之钥匙、买花园地图并开收费长椅，再推进到花园鹿角虫站旁打马穆",
+          "goal": "①捡【爱之钥匙】、买【王后花园地图】、开沿途长椅、砍花园梦树并救 3 只【花园幼虫】；②在驿站旁击败【梦境战士 · 马穆】（+1%），解锁最后第 9 座常规驿站【王后花园鹿角虫站 & 长椅】！",
+          "tip": "马穆缩球弹过来时站在角落像打乒乓球一样挥剑拍开即可。",
+          "pinIds": [
+            "Love_Key",
+            "Queen's_Gardens_Map",
+            "Bench_QG_Toll",
+            "Bench_QG_Center",
+            "Whispering_Root-Queens_Gardens",
+            "Grub-Queen's_Gardens_Stag",
+            "Grub-Queen's_Gardens_Marmu",
+            "Grub-Queen's_Gardens_Top",
+            "Boss_Essence-Marmu",
+            "Bench_QG_Stag",
+            "Queen's_Gardens_Stag"
+          ],
+          "unlocks": [
+            "梦境战士：马穆 (+1%)",
+            "钥匙：爱之钥匙",
+            "全部9座常规鹿角虫站集齐"
+          ],
+          "order": 80
+        },
+        {
+          "id": "s52b",
+          "scene": "Cliffs_02",
+          "zone": "呼啸悬崖",
+          "title": "九站集齐触发剧情 · 飞往隐藏终点【鹿角虫巢穴】拿灵魂碎片",
+          "benchId": "Bench_QG_Stag",
+          "benchName": "王后花园 · 鹿角虫站长椅",
+          "requires": [
+            "九站全开"
+          ],
+          "provides": [],
+          "routeHint": "开完王后花园鹿角虫站后直接和老鹿角虫对话，列表新解锁终点站【鹿角虫巢穴】",
+          "goal": "乘鹿角虫前往【鹿角虫巢穴】，拾取【鹿角虫巢穴灵魂碎片 #8】（顺路如未坐过上层电车可坐一次激活站点）。",
+          "tip": "拿完巢穴直接坐鹿角虫回王后花园驿站打北面的叛徒领主。",
+          "pinIds": [
+            "Stag_Nest_Stag",
+            "Vessel_Fragment-Stag_Nest",
+            "Tram_Upper_Crossroads",
+            "Tram_Upper_Resting"
+          ],
+          "unlocks": [
+            "鹿角虫巢穴灵魂碎片"
+          ],
+          "order": 81
+        },
+        {
+          "id": "s53a",
+          "scene": "Fungus3_23",
+          "zone": "王后花园",
+          "title": "【Boss 26】王后花园北端温室 · 击败叛徒领主（+1%）",
+          "benchId": "Bench_QG_Stag",
+          "benchName": "王后花园 · 鹿角虫站长椅",
+          "requires": [
+            "暗影披风"
+          ],
+          "provides": [
+            "击败叛徒领主"
+          ],
+          "routeHint": "从王后花园鹿角虫站往上穿过黑雾门跳台进入北端温室（打赢叛徒领主前左侧白色夫人宫殿门紧闭）",
+          "goal": "与阿布并肩击败【叛徒领主】（+1%完成度），打开通往白色夫人根须宫殿的左门！",
+          "tip": "叛徒领主出招间隔刚好契合你的【暗影披风（黑冲）】冷却：平冲就黑冲穿身，跳扑就往前走两步！",
+          "pinIds": [
+            "Boss_Traitor_Lord"
+          ],
+          "unlocks": [
+            "Boss：叛徒领主 (+1%)"
+          ],
+          "order": 82
+        },
+        {
+          "id": "s53b",
+          "scene": "Fungus3_48",
+          "zone": "王后花园",
+          "title": "叛徒左门开启 · 拜见白色夫人获赠左半【白色碎片】",
+          "benchId": "Bench_QG_Stag",
+          "benchName": "王后花园 · 鹿角虫站长椅",
+          "requires": [
+            "击败叛徒领主"
+          ],
+          "provides": [
+            "王后白色碎片"
+          ],
+          "routeHint": "穿过刚打开的叛徒领主左侧通道一直往里走进白色大茧宫殿",
+          "goal": "与王后白色夫人对话，获赠合成国王之魂所需的左半枚【白色碎片】！",
+          "tip": "拿完左半碎片后，后期通关白色宫殿拿右半碎片即可合成国王之魂。",
+          "pinIds": [
+            "Queen_Fragment"
+          ],
+          "unlocks": [
+            "左半白色碎片"
+          ],
+          "order": 83
+        },
+        {
+          "id": "s54a",
+          "scene": "Hive_04",
+          "zone": "王国边缘",
+          "title": "破墙探索隐藏区域【蜂巢】· 坐长椅 + 救2只幼虫 + 拿蜂巢面具碎片",
+          "benchId": "Bench_Hive",
+          "benchName": "蜂巢 · 长椅",
+          "requires": [
+            "电车通行证",
+            "二段跳",
+            "暗影披风"
+          ],
+          "provides": [
+            "进入蜂巢深处"
+          ],
+          "routeHint": "下层电车到王国边缘站往右破两只小蜜蜂处的隐藏墙进入蜂巢（别漏了外侧酸水洞顶幼虫）",
+          "goal": "①救【蜂巢外部/内部 2 只幼虫】；②砍碎冰蜜救虫解锁【蜂巢长椅】、砍蜂巢梦树；③在中部引诱大胖蜜蜂撞破厚墙拿走【蜂巢面具碎片 #14】。",
+          "tip": "蜂巢面具碎片那堵厚墙自己砍不破，站在墙前引大胖蜜蜂冲撞即可撞碎！",
+          "pinIds": [
+            "Grub-Hive_External",
+            "Bench_Hive",
+            "Whispering_Root-Hive",
+            "Mask_Shard-Hive",
+            "Grub-Hive_Internal"
+          ],
+          "unlocks": [
+            "蜂巢长椅",
+            "面具碎片 14/16"
+          ],
+          "order": 84
+        },
+        {
+          "id": "s54b1",
+          "scene": "Hive_05",
+          "zone": "王国边缘",
+          "title": "【Boss 27】蜂巢最深处 · 击败蜂巢骑士（+1%）",
+          "benchId": "Bench_Hive",
+          "benchName": "蜂巢 · 长椅",
+          "requires": [
+            "进入蜂巢深处"
+          ],
+          "provides": [
+            "击败蜂巢骑士"
+          ],
+          "routeHint": "从蜂巢长椅往右上方穿过蜂房直抵女王大厅（打赢蜂巢骑士前右侧蜂巢之血宝室封锁）",
+          "goal": "击败忠诚守卫【蜂巢骑士】（+1%完成度），解锁右侧护符室！",
+          "tip": "蜂巢骑士吐满屏小蜜蜂时按黑砸无敌躲避，黑冲穿他突刺砍背极轻松。",
+          "pinIds": [
+            "Boss_Hive_Knight"
+          ],
+          "unlocks": [
+            "Boss：蜂巢骑士 (+1%)"
+          ],
+          "order": 85
+        },
+        {
+          "id": "s54b2",
+          "scene": "Hive_05",
+          "zone": "王国边缘",
+          "title": "蜂巢女王室解锁 · 拾取跑酷不死神符【蜂巢之血（+1%）】",
+          "benchId": "Bench_Hive",
+          "benchName": "蜂巢 · 长椅",
+          "requires": [
+            "击败蜂巢骑士"
+          ],
+          "provides": [
+            "蜂巢之血"
+          ],
+          "routeHint": "走进刚解锁的蜂巢骑士右侧蜂蜜宝室",
+          "goal": "在蜂巢女王巨魂前拾取【护符 · 蜂巢之血（+1%，受伤后不挨第二下会自动把最后1格血回满，白色宫殿电锯神器）】！",
+          "tip": "有了蜂巢之血，白色宫殿所有电锯尖刺都将不再致命！",
+          "pinIds": [
+            "Hiveblood"
+          ],
+          "unlocks": [
+            "护符 #37：蜂巢之血 (+1%)"
+          ],
+          "order": 86
+        },
+        {
+          "id": "s55a1",
+          "scene": "Ruins2_11",
+          "zone": "泪水之城",
+          "title": "【Boss 28】爱之塔大厅 · 击败收藏家（+1%）",
+          "benchId": "Bench_Kings_Station",
+          "benchName": "国王驿站 · 长椅",
+          "requires": [
+            "爱之钥匙",
+            "蜂巢之血"
+          ],
+          "provides": [
+            "击败收藏家"
+          ],
+          "routeHint": "传至【国王驿站长椅】往右进交界竖井向上，用【爱之钥匙】开门进爱之塔（打赢收藏家前二楼展厅门紧闭）",
+          "goal": "击败疯癫的【收藏家】（+1%完成度），打开通往爱之塔顶楼的门！",
+          "tip": "4级骨钉配力量护符一刀直接秒杀收藏家罐子掉出的全部小怪！",
+          "pinIds": [
+            "Boss_Collector"
+          ],
+          "unlocks": [
+            "Boss：收藏家 (+1%)"
+          ],
+          "order": 87
+        },
+        {
+          "id": "s55a2",
+          "scene": "Ruins2_11",
+          "zone": "泪水之城",
+          "title": "爱之塔顶楼开启 · 救出最后3只幼虫 & 拿【收藏家的地图】",
+          "benchId": "Bench_Kings_Station",
+          "benchName": "国王驿站 · 长椅",
+          "requires": [
+            "击败收藏家"
+          ],
+          "provides": [
+            "全46幼虫救齐"
+          ],
+          "routeHint": "顺刚打开的爱之塔右侧通道爬上顶楼玻璃温室",
+          "goal": "一口气打碎3个玻璃瓶救出【爱之塔3只幼虫】，并拾取【收藏家的地图】（若全图还有任何漏救幼虫，游戏地图上会全部精准标出）！",
+          "tip": "确认地图上已无剩余幼虫图标后，立刻回十字路找虫爷爷领终极大奖！",
+          "pinIds": [
+            "Collector's_Map",
+            "Grub-Collector_1",
+            "Grub-Collector_2",
+            "Grub-Collector_3"
+          ],
+          "unlocks": [
+            "收藏家的地图",
+            "全46只幼虫救齐"
+          ],
+          "order": 88
+        },
+        {
+          "id": "s55b",
+          "scene": "Crossroads_38",
+          "zone": "遗忘十字路",
+          "title": "46只幼虫集齐 · 回十字路找虫爷爷领【苍白矿石 #5】与【蜕变挽歌（+1%）】",
+          "benchId": "Bench_Crossroads_Stag",
+          "benchName": "遗忘十字路 · 鹿角虫站长椅",
+          "requires": [
+            "全46幼虫救齐"
+          ],
+          "provides": [
+            "矿石_幼虫31"
+          ],
+          "routeHint": "从国王驿站坐鹿角虫回遗忘十字路，前往左上角幼虫之父洞穴",
+          "goal": "向【幼虫之父】一次领完 31 只奖励【苍白矿石 #5】、海量吉欧以及 46 只满收集终极护符【蜕变挽歌（+1%，满血挥剑发射远程剑气）】！",
+          "tip": "蜕变挽歌搭配快速劈砍+骄傲印记能像机关枪一样远程射剑气。",
+          "pinIds": [
+            "Ore_Grub_31",
+            "Grubberfly's_Elegy"
+          ],
+          "unlocks": [
+            "苍白矿石 5/6",
+            "护符 #38：蜕变挽歌 (+1%)"
+          ],
+          "order": 89
+        },
+        {
+          "id": "s56",
+          "scene": "Deepnest_East_10",
+          "zone": "王国边缘",
+          "title": "【Boss 29 · 灵魂战 9/15】王国边缘 · 梦境战士马科斯（+1% · +250精华）",
+          "soulBattle": true,
+          "benchId": "Bench_Kingdoms_Camp",
+          "benchName": "王国边缘营地 · 长椅",
+          "requires": [
+            "暗影披风"
+          ],
+          "provides": [],
+          "routeHint": "传至【王国边缘营地长椅】，往东侧上方穿过黑色屏障门找到马科斯遗体",
+          "goal": "击败最后一位梦境战士【马科斯】（+1%完成度，7位梦境战士 7% 全部达成！）。",
+          "tip": "一阶段大盾停转时冲过去狂砍攒满魂；二阶段双盾齐转千万别硬追，躲角落连发【暗影之魂（黑波）】直接远程灌死！",
+          "pinIds": [
+            "Boss_Essence-Markoth"
+          ],
+          "unlocks": [
+            "梦境战士 7/7 全毕业：马科斯 (+1%)"
+          ],
+          "order": 90
+        },
+        {
+          "id": "s57",
+          "scene": "GG_Lurker",
+          "zone": "王国边缘",
+          "title": "【隐藏 Boss】苍白潜伏者（拿第4把简单钥匙）",
+          "benchId": "Bench_Colosseum",
+          "benchName": "愚人斗兽场地下 · 温泉 & 长椅",
+          "requires": [
+            "二段跳"
+          ],
+          "provides": [
+            "简单钥匙_神居"
+          ],
+          "routeHint": "进王国边缘顶部愚人斗兽场坐地下温泉长椅，打破斗兽场右侧休息室假墙进入苍白潜伏者秘密竞技场",
+          "goal": "追上并击败疯癫陷阱师【苍白潜伏者】，拾取开启神居所需的最后一把【简单钥匙 #4】！",
+          "tip": "他一路逃跑布尖刺时不用急着硬追，等他停在开阔房间连发两记黑波即可秒杀。",
+          "pinIds": [
+            "Bench_Colosseum",
+            "Boss_Pale_Lurker",
+            "Simple_Key-Lurker"
+          ],
+          "unlocks": [
+            "隐藏Boss：苍白潜伏者",
+            "简单钥匙 #4"
+          ],
+          "order": 91
+        },
+        {
+          "id": "s58a",
+          "scene": "Deepnest_East_09",
+          "zone": "王国边缘",
+          "title": "【Boss 30 & 31】愚人斗兽场 1–2 试炼 · 大力士左特 & 奥波路波双子（拿护符槽 +【苍白矿石 #6】）",
+          "benchId": "Bench_Colosseum",
+          "benchName": "愚人斗兽场地下 · 温泉 & 长椅",
+          "requires": [
+            "救出左特2",
+            "矿石_诺斯克",
+            "矿石_幼虫31"
+          ],
+          "provides": [
+            "斗兽场救回左特",
+            "矿石_斗兽场"
+          ],
+          "routeHint": "从愚人斗兽场地下温泉长椅上楼，依次报名第1场【勇士试炼】与第2场【征服者试炼】",
+          "goal": "①通关第1试炼击败【大力士左特】（+1%，拿【斗兽场护符槽】并让左特回德特茅斯解锁灰王子左特）；②通关第2试炼击败【奥波路波双子】（+1%，赢取最后第 6 块【苍白矿石 #6】）！",
+          "tip": "打奥波路波双子把两只血量修平均，剩单只狂暴时在远处连发萨满黑波几下直接轰死！",
+          "pinIds": [
+            "Boss_Colosseum_Bronze",
+            "Charm_Notch-Colosseum",
+            "Boss_Colosseum_Silver",
+            "Pale_Ore-Colosseum"
+          ],
+          "unlocks": [
+            "斗兽场 1/2 试炼 (+2%)",
+            "护符槽 10/11",
+            "苍白矿石 6/6 全齐"
+          ],
+          "order": 92
+        },
+        {
+          "id": "s58b",
+          "scene": "Ruins1_04",
+          "zone": "泪水之城",
+          "title": "6块矿石全齐 · 找骨钉铁匠铸造满级【纯粹骨钉 Lv5（21伤 +1%）】！",
+          "benchId": "Bench_City_Quirrel",
+          "benchName": "泪水之城 · 奎若观景长椅",
+          "requires": [
+            "矿石_斗兽场"
+          ],
+          "provides": [
+            "纯粹骨钉"
+          ],
+          "routeHint": "传至【泪水之城奎若长椅】，乘电梯下到底层最西端找骨钉铁匠",
+          "goal": "交付最后 3 块苍白矿石 + 4000 吉欧，铸成圣巢最高等级 5 级武器【纯粹骨钉（平砍21伤、戴力量32伤，+1%完成度）】！",
+          "tip": "铸成纯粹骨钉后走出小屋和铁匠对话，切记【不要砍他】（放他活下来他会去苍绿找骨钉大师席奥学画画达成幸福结局！）。",
+          "pinIds": [
+            "Nail_Upgrade_4"
+          ],
+          "unlocks": [
+            "满级武器：纯粹骨钉 Lv5 (+1%)"
+          ],
+          "order": 93
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "name": "阶段 8 · 五大梦境 Boss 逐个单列、2400 精华飞升、满 9 血 3 蓝槽与虚空之心",
+      "desc": "携满级纯粹骨钉按单场景逐个猎杀五大梦境 Boss（梦境死亡不碎易碎护符！），拿齐 1800 觉醒梦钉与 2400 先知飞升，送花满 9 血，通关白宫合成虚空之心！",
+      "steps": [
+        {
+          "id": "s59",
+          "scene": "Abyss_19",
+          "zone": "古老盆地",
+          "title": "【Boss 32 · 灵魂战 10/15】古老盆地 · 梦境 Boss 失落近亲（+400精华）",
+          "soulBattle": true,
+          "benchId": "Bench_Basin_Toll",
+          "benchName": "古老盆地 · 收费长椅",
+          "requires": [
+            "纯粹骨钉",
+            "梦之钉"
+          ],
+          "provides": [],
+          "routeHint": "传至【古老盆地收费长椅】，往左走到残破容器尸体处挥梦之钉进入梦境",
+          "goal": "佩戴【快速劈砍 + 骄傲印记 + 易碎力量 + 防御者纹章】（梦境战死亡绝不碎护符！），秒杀【失落近亲】（+400精华）！",
+          "tip": "防御者纹章依旧能自动毒死所有飘过来的感染气球，满级纯粹骨钉站撸 30 秒直接砍翻！",
+          "pinIds": [
+            "Boss_Essence-Lost_Kin"
+          ],
+          "unlocks": [
+            "梦境Boss：失落近亲 (+400精华)"
+          ],
+          "order": 94
+        },
+        {
+          "id": "s60",
+          "scene": "Ruins1_24",
+          "zone": "泪水之城",
+          "title": "【Boss 33 · 灵魂战 11/15】灵魂圣所 · 梦境 Boss 灵魂暴君（+300精华）",
+          "soulBattle": true,
+          "benchId": "Bench_City_Toll",
+          "benchName": "泪水之城中部 · 收费长椅",
+          "requires": [
+            "纯粹骨钉",
+            "梦之钉"
+          ],
+          "provides": [],
+          "routeHint": "传至【泪城中部收费长椅】，上灵魂圣所屋顶对灵魂大师遗体挥梦之钉",
+          "goal": "击败高速版【灵魂暴君】（+300精华）！",
+          "tip": "六光球横移阶段同样冲回场地正中央站桩回血；二阶段连砸用黑冲+二段跳滞空躲完落地狂砍。",
+          "pinIds": [
+            "Boss_Essence-Soul_Tyrant"
+          ],
+          "unlocks": [
+            "梦境Boss：灵魂暴君 (+300精华)"
+          ],
+          "order": 95
+        },
+        {
+          "id": "s61",
+          "scene": "Crossroads_10",
+          "zone": "遗忘十字路",
+          "title": "【Boss 34 · 灵魂战 12/15】遗忘十字路 · 梦境 Boss 失败冠军（+300精华）",
+          "soulBattle": true,
+          "benchId": "Bench_Crossroads_Stag",
+          "benchName": "遗忘十字路 · 鹿角虫站长椅",
+          "requires": [
+            "纯粹骨钉",
+            "梦之钉"
+          ],
+          "provides": [],
+          "routeHint": "传至【十字路鹿角虫站长椅】到假骑士大厅，爬上右上角打破暗墙对蛆虫遗体挥梦之钉",
+          "goal": "击败狂暴重锤【失败冠军】（+300精华）！",
+          "tip": "逃课神技：打倒他露头后用剑砍他【铁甲背部】会无限重置倒地时间，梦钉抽满魂回满血后再砍头，起来贴脸三发黑吼直接带走下一阶段！",
+          "pinIds": [
+            "Boss_Essence-Failed_Champion"
+          ],
+          "unlocks": [
+            "梦境Boss：失败冠军 (+300精华)"
+          ],
+          "order": 96
+        },
+        {
+          "id": "s62",
+          "scene": "Waterways_15",
+          "zone": "皇家水道",
+          "title": "【Boss 35 · 灵魂战 13/15】皇家水道 · 梦境 Boss 白色防御者（+300精华）",
+          "soulBattle": true,
+          "benchId": "Bench_Waterways",
+          "benchName": "皇家水道 · 中心长椅",
+          "requires": [
+            "纯粹骨钉",
+            "守梦者_卢瑞恩",
+            "守梦者_莫诺蒙",
+            "守梦者_赫拉"
+          ],
+          "provides": [],
+          "routeHint": "传至【皇家水道中心长椅】往右进粪虫防御者房间，在右侧大水泵开关正下方用【黑砸】震穿隐藏地板",
+          "goal": "进入地下秘密寝室对熟睡的欧格瑞姆挥梦钉，击败五骑士巅峰形态【白色防御者】（+300精华）！",
+          "tip": "他缩成球在空中弹跳时可以在下面一直往上挥剑把他当排球无限颠在半空连砍！",
+          "pinIds": [
+            "Boss_Essence-White_Defender"
+          ],
+          "unlocks": [
+            "梦境Boss：白色防御者 (+300精华)"
+          ],
+          "order": 97
+        },
+        {
+          "id": "s63",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "【Boss 36 · 灵魂战 14/15】德特茅斯 · 梦境 Boss 灰色王子左特（+300精华）",
+          "soulBattle": true,
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "斗兽场救回左特",
+            "纯粹骨钉"
+          ],
+          "provides": [],
+          "routeHint": "回德特茅斯进布蕾塔小屋跳入新打开的地下室，对左特雕像挥梦之钉",
+          "goal": "击败布蕾塔幻想中的无敌男神【灰色王子左特】（+300精华）！",
+          "tip": "左特从天而降摔跤掀起大震波时，直接按【黑暗降临（黑砸）】利用无敌帧既躲波又反炸高伤！",
+          "pinIds": [
+            "Boss_Essence-Grey_Prince_Zote"
+          ],
+          "unlocks": [
+            "梦境Boss：灰色王子左特 (+300精华)"
+          ],
+          "order": 98
+        },
+        {
+          "id": "s64",
+          "scene": "RestingGrounds_04",
+          "zone": "安息之地",
+          "title": "先知 2400 精华大满贯 · 【灵魂碎片满3槽】+【面具碎片】+【觉醒梦钉 (+1%)】+【先知飞升 (+1%)】",
+          "benchId": "Bench_Resting_Stag",
+          "benchName": "安息之地 · 鹿角虫站长椅",
+          "requires": [
+            "梦之钉"
+          ],
+          "provides": [
+            "觉醒梦钉"
+          ],
+          "routeHint": "此时精华已轻松超过 2400+，回安息之地找先知一次性领完所有阶梯大奖",
+          "goal": "向【先知】依次领取：①700精华【灵魂碎片 #9】（全 9 块灵魂碎片满 3 蓝槽毕业 +1%！）；②900精华【梦之门】；③1500精华【面具碎片 #15】；④1800精华【觉醒的梦之钉（+1%）】；⑤2400精华倾听遗言达成【先知飞升（+1%）】！",
+          "tip": "拿到【梦之门】后按【下+长按梦钉】可在脚下设传送门，按【上+长按梦钉】随时秒回门点，马上用来无伤送花！",
+          "pinIds": [
+            "Vessel_Fragment-Seer_700",
+            "Mask_Shard-Seer_1500",
+            "Awoken_Dream_Nail",
+            "Seer_Ascension_2400"
+          ],
+          "unlocks": [
+            "全9灵魂碎片毕业 (+1%)",
+            "觉醒梦钉 (+1%)",
+            "先知2400飞升 (+1%)"
+          ],
+          "order": 99
+        },
+        {
+          "id": "s65",
+          "scene": "RestingGrounds_12",
+          "zone": "安息之地",
+          "title": "灰色哀悼者送花 → 集齐第16块面具碎片（满 9 滴血 100% 毕业！）",
+          "benchId": "Bench_Grey_Mourner",
+          "benchName": "灰色哀悼者宅邸 · 长椅",
+          "requires": [
+            "觉醒梦钉"
+          ],
+          "provides": [
+            "满9血"
+          ],
+          "routeHint": "先在哀悼者门口设个梦之门；去王后花园墓碑一路反推杀光沿途小怪（中途绝不坐长椅！），梦之门传回接花直接无怪散步送到！",
+          "goal": "把娇嫩的花无伤送到王后花园螳螂女儿墓前，回哀悼者处领第 16 块【面具碎片 #16】，正式达成满血 9 格面具（+1%）！",
+          "tip": "记住：接了花之后【不能用梦之门/鹿角虫】，但送完花插在墓上之后【可以直接用梦之门秒回哀悼者门口领奖】！",
+          "pinIds": [
+            "Mask_Shard-Grey_Mourner"
+          ],
+          "unlocks": [
+            "全 16 块面具碎片（满 9 滴血 +4%）完美毕业！"
+          ],
+          "order": 100
+        },
+        {
+          "id": "s66a",
+          "scene": "Abyss_05",
+          "zone": "古老盆地",
+          "title": "觉醒梦钉进【白色宫殿】· 戴蜂巢之血稳拿右半【白色碎片】（合成国王之魂）",
+          "benchId": "Bench_Hidden_Station",
+          "benchName": "隐藏的驿站 · 长椅",
+          "requires": [
+            "觉醒梦钉",
+            "王后白色碎片",
+            "蜂巢之血"
+          ],
+          "provides": [
+            "合成国王之魂"
+          ],
+          "routeHint": "传至【隐藏的驿站长椅】换上【蜂巢之血+幼虫之歌+深度聚集】，往左到宫殿广场对白甲守卫尸体挥觉醒梦钉进入白色宫殿",
+          "goal": "靠蜂巢之血自动回血零死亡通关白色宫殿，在王座上拾取右半【白色碎片】，与左半自动合成为5槽护符【国王之魂】！",
+          "tip": "每次被白宫电锯蹭掉1血只需原地站10秒等蜂蜜血自动回满再跳，绝对死不了！",
+          "pinIds": [
+            "King_Fragment"
+          ],
+          "unlocks": [
+            "右半白色碎片 · 合成国王之魂"
+          ],
+          "order": 101
+        },
+        {
+          "id": "s66b",
+          "scene": "Abyss_06_Core",
+          "zone": "古老盆地",
+          "title": "长椅佩戴【国王之魂】→ 下深渊底进出生地转化为【虚空之心（+1%）】",
+          "benchId": "Bench_Hidden_Station",
+          "benchName": "隐藏的驿站 · 长椅",
+          "requires": [
+            "合成国王之魂"
+          ],
+          "provides": [
+            "虚空之心"
+          ],
+          "routeHint": "先在【隐藏的驿站长椅】务必把5槽的【国王之魂】装备到身上！再一路下到深渊最底层地板震裂处",
+          "goal": "佩戴国王之魂站在深渊最底端打开出生地记忆迷宫，攀爬至顶对黑卵镜面挥出梦之钉，将国王之魂永久转化为 0 槽常驻护符【虚空之心（+1%完成度，解锁辐光真结局）】！",
+          "tip": "【注意】必须把国王之魂戴在身上，深渊底部的地板才会震裂开门！",
+          "pinIds": [
+            "Void_Heart"
+          ],
+          "unlocks": [
+            "护符 #39：虚空之心 (+1% · 真结局钥匙)"
+          ],
+          "order": 102
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "name": "阶段 9 · 格林双 Boss、愚人试炼、辐光真结局与神居万神殿全 47 Boss 112% 大满贯",
+      "desc": "先升坚固三件套再战剧团团长格林与梦魇之王格林，打通愚人试炼神之驯兽师，斩杀辐光，最后进入神居横扫万神殿达成 112% 与全 47 Boss 满图鉴！",
+      "steps": [
+        {
+          "id": "s67a",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "格林红帐篷领【格林之子】· 先找迪万升三枚【坚固神符】· 收集前 6 朵格林火",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "召唤格林剧团",
+            "纯粹骨钉"
+          ],
+          "provides": [
+            "前6朵格林火集齐"
+          ],
+          "routeHint": "回德特茅斯进红帐篷找格林领格林之子，先去右侧小帐篷找迪万升完坚固三神符，再戴格林之子按地图火标收前两轮共6朵火焰",
+          "goal": "①领第 40 枚护符【格林之子（+1%）】；②【防坑必先做】找旁边小帐篷【迪万】把易碎力量/心脏/贪婪全部升级为永久不碎的【坚固力量】【坚固心脏】【坚固贪婪】；③必须戴上格林之子收齐前两轮 6 朵【格林火焰】（收齐前格林不会开战）！",
+          "tip": "务必在打梦魇格林或放逐剧团之前把三枚坚固护符升完！",
+          "pinIds": [
+            "Grimmchild",
+            "Unbreakable_Strength",
+            "Unbreakable_Heart",
+            "Unbreakable_Greed",
+            "Grimmkin_Flame-King's_Pass",
+            "Grimmkin_Flame-Greenpath",
+            "Grimmkin_Flame-City_Storerooms",
+            "Grimmkin_Flame-Crystal_Peak",
+            "Grimmkin_Flame-Resting_Grounds",
+            "Grimmkin_Flame-Kingdom's_Edge"
+          ],
+          "unlocks": [
+            "护符 #40：格林之子 (+1%)",
+            "坚固三神符毕业"
+          ],
+          "order": 103
+        },
+        {
+          "id": "s67b",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "【Boss 37】回德特茅斯主帐篷 · 击败【剧团团长格林（+1% · 拿第11满护符槽）】",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "前6朵格林火集齐"
+          ],
+          "provides": [
+            "满11护符槽"
+          ],
+          "routeHint": "交完第2轮火焰后在德特茅斯长椅换上最强战斗护符，走进红帐篷深处与剧团团长格林共舞",
+          "goal": "击败【剧团团长格林】（+1%完成度），免费获得全游戏最后第 11 格【格林护符槽】！",
+          "tip": "格林开场鞠躬时别砍他（砍他会直接变河豚弹幕）；等他放四道火柱时走到身下连放【深渊尖啸】输出爆炸！",
+          "pinIds": [
+            "Boss_Troupe_Master_Grimm",
+            "Charm_Notch-Grimm"
+          ],
+          "unlocks": [
+            "Boss：剧团团长格林 (+1%)",
+            "全11格护符槽满配毕业！"
+          ],
+          "order": 104
+        },
+        {
+          "id": "s68a",
+          "scene": "Fungus2_30",
+          "zone": "真菌荒地",
+          "title": "佩戴3级格林之子 · 收集第三轮梦魇火焰",
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "满11护符槽"
+          ],
+          "provides": [
+            "第三轮梦魇火集齐"
+          ],
+          "routeHint": "戴上3级格林之子前往真菌核心、古老盆地、蜂巢（及遥远村庄布鲁姆直接白送1朵）收满3朵梦魇火焰",
+          "goal": "收齐第三轮 3 朵梦魇火焰（可顺手找遥远村庄大屋里的布鲁姆白拿 1 朵免打一场梦魇怪），解锁梦魇之王格林决战！",
+          "tip": "遥远村庄白拿布鲁姆那朵火不会触发放逐（只要不去呼啸悬崖敲火炉就不会放逐），还能少打一只难缠的梦魇眷族！",
+          "pinIds": [
+            "Grimmkin_Flame-Fungal_Core",
+            "Grimmkin_Flame-Ancient_Basin",
+            "Grimmkin_Flame-Hive",
+            "Grimmkin_Flame-Brumm"
+          ],
+          "unlocks": [
+            "梦魇之王决战解锁"
+          ],
+          "order": 105
+        },
+        {
+          "id": "s68b",
+          "scene": "Town",
+          "zone": "德特茅斯",
+          "title": "【Boss 38 · 灵魂战 15/15】梦境 Boss · 梦魇之王格林（+1%）",
+          "soulBattle": true,
+          "benchId": "Bench_Town",
+          "benchName": "德特茅斯 · 广场长椅",
+          "requires": [
+            "第三轮梦魇火集齐"
+          ],
+          "provides": [],
+          "routeHint": "回德特茅斯长椅必须戴上【格林之子】走进大帐篷最深处，对倒挂熟睡的格林本体挥梦之钉（或去呼啸悬崖放逐剧团，均给+1%）",
+          "goal": "击败圣巢巅峰高速 Boss【梦魇之王格林】（+1%完成度，格林之子升满4级）！",
+          "tip": "四道火柱慢走四步回头一发【深渊尖啸】；四连火蝙蝠小跳+黑冲到脸前平砍两刀，稳住回合制节奏必过！",
+          "pinIds": [
+            "Boss_Nightmare_King_Grimm"
+          ],
+          "unlocks": [
+            "梦境Boss：梦魇之王格林 (+1%)"
+          ],
+          "order": 106
+        },
+        {
+          "id": "s69",
+          "scene": "Deepnest_East_09",
+          "zone": "王国边缘",
+          "title": "【Boss 39】愚人斗兽场第3试炼 · 神之驯兽师（愚人试炼 +1%）",
+          "benchId": "Bench_Colosseum",
+          "benchName": "愚人斗兽场地下 · 温泉 & 长椅",
+          "requires": [
+            "满11护符槽",
+            "纯粹骨钉"
+          ],
+          "provides": [],
+          "routeHint": "传至【愚人斗兽场地下长椅】，以 9 血 + 11 槽 + 纯粹骨钉毕业配置出战第 3 场愚人试炼",
+          "goal": "佩戴【坚固力量 + 快速劈砍 + 骨钉大师的荣耀 + 萨满之石 + 幼虫之歌】，打穿无地板墙战并击败守关 Boss【神之驯兽师】（+1%完成度，斗兽场 3% 全通）！",
+          "tip": "神之驯兽师只需集火底下的大野兽（连砸黑砸无敌输出），大野兽一死旁边的驯兽师会直接跪地认输！",
+          "pinIds": [
+            "Boss_Colosseum"
+          ],
+          "unlocks": [
+            "Boss：神之驯兽师 · 愚人试炼毕业 (+1%)"
+          ],
+          "order": 107
+        },
+        {
+          "id": "s70a",
+          "scene": "Crossroads_02",
+          "zone": "遗忘十字路",
+          "title": "进入黑卵圣殿 · 读石碑解锁【世界感知（完成度面板）】",
+          "benchId": "Bench_Black_Egg",
+          "benchName": "黑卵圣殿 · 长椅",
+          "requires": [
+            "虚空之心"
+          ],
+          "provides": [
+            "世界感知解锁"
+          ],
+          "routeHint": "传至十字路驿站上方的黑卵圣殿，先坐长椅并阅读长椅右侧发光石碑",
+          "goal": "坐【黑卵圣殿长椅】，调查石碑获得【世界感知】（打开背包与地图右上角即可看到当前精确完成度百分比，此时应为 **107%**）！",
+          "tip": "剩下的最后 5% 全部来自下一步垃圾坑开启的神居（调谐器1% + 前四座万神殿4% = 112%）！",
+          "pinIds": [
+            "Bench_Black_Egg",
+            "World_Sense"
+          ],
+          "unlocks": [
+            "世界感知（完成度显示）"
+          ],
+          "order": 108
+        },
+        {
+          "id": "s70b",
+          "scene": "Crossroads_02",
+          "zone": "遗忘十字路",
+          "title": "【Boss 40 & 41】黑卵圣殿终极战 · 击败【空洞骑士】→ 挥梦钉斩杀【辐光（真结局）】",
+          "benchId": "Bench_Black_Egg",
+          "benchName": "黑卵圣殿 · 长椅",
+          "requires": [
+            "世界感知解锁",
+            "虚空之心"
+          ],
+          "provides": [],
+          "routeHint": "从黑卵圣殿长椅一路向右进圣殿深处砍断四根封印锁链；空洞骑士四阶段被大黄蜂丝线锁头时务必用【梦之钉】抽他（直接平砍则是封印旧结局）！",
+          "goal": "①击败【空洞骑士】至大黄蜂现身锁头；②上前挥出【梦之钉】进入光之梦境（自动回满9滴血！），用满配【深渊尖啸】击败真结局最终 Boss【辐光】达成《不再有梦》真结局！",
+          "tip": "辐光刚现身还没出招时，直接在她脚下连放 3-4 发【萨满之石+深渊尖啸】瞬间轰进二阶段！",
+          "pinIds": [
+            "Boss_Hollow_Knight",
+            "Boss_Radiance"
+          ],
+          "unlocks": [
+            "Boss：空洞骑士 & 辐光（真结局达成）"
+          ],
+          "order": 109
+        },
+        {
+          "id": "s71",
+          "scene": "GG_Waterways",
+          "zone": "皇家水道",
+          "title": "【Boss 42–47】垃圾坑开启【神居（+1%）】· 万神殿 1–4 门达成 **112%** & 第5门全 47 Boss 毕业！",
+          "benchId": "Bench_Waterways",
+          "benchName": "皇家水道 · 中心长椅",
+          "requires": [
+            "简单钥匙_神居",
+            "纯粹骨钉",
+            "虚空之心"
+          ],
+          "provides": [
+            "112%完美毕业"
+          ],
+          "routeHint": "从皇家水道中心长椅往左下进垃圾坑，用第4把简单钥匙开铁棺拿神明调谐器(+1%)，对寻神者挥梦钉进入神居并激活神居内部长椅",
+          "goal": "拾取【神明调谐器（+1%）】进入神居坐【神居长椅】，依次挑战万神殿专属新 Boss：①一门【骨钉大师奥罗与马托（+1%）】→ ②二门【绘画大师席奥（+1%）】→ ③三门【骨钉贤者斯莱（+1%）】→ ④四门【纯粹容器（+1%）】——正式达成 **112% 满完成度大满贯**！第 5 门圣巢万神殿可解锁【战斗姐妹 / 有翼诺斯克 / 无上辐光】全 47 Boss 荣誉！",
+          "tip": "每在万神殿里见到一位守关新 Boss，神居一楼【诸神堂】都会立刻解锁他的单练雕像——先在诸神堂练熟斯莱和纯粹容器再进门一举通关！",
+          "pinIds": [
+            "Godtuner",
+            "Bench_Godhome",
+            "Boss_Pantheon_1",
+            "Boss_Pantheon_2",
+            "Boss_Pantheon_3",
+            "Boss_Pantheon_4",
+            "Boss_Pantheon_5"
+          ],
+          "unlocks": [
+            "112% 全收集要素 + 全 47 官方 Boss 100% 完美毕业！"
+          ],
+          "order": 110
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1504 @@
+{
+  "crossroads_01": [
+    "crossroads_02",
+    "crossroads_07",
+    "town"
+  ],
+  "crossroads_02": [
+    "crossroads_01",
+    "crossroads_39"
+  ],
+  "crossroads_03": [
+    "crossroads_15",
+    "crossroads_16",
+    "crossroads_19",
+    "crossroads_21",
+    "crossroads_47",
+    "mines_33"
+  ],
+  "crossroads_04": [
+    "crossroads_04_b",
+    "crossroads_19",
+    "crossroads_27",
+    "crossroads_50"
+  ],
+  "crossroads_04_b": [
+    "crossroads_04"
+  ],
+  "crossroads_05": [
+    "crossroads_07",
+    "crossroads_40"
+  ],
+  "crossroads_06": [
+    "crossroads_10",
+    "crossroads_33"
+  ],
+  "crossroads_07": [
+    "crossroads_01",
+    "crossroads_05",
+    "crossroads_11_alt",
+    "crossroads_25",
+    "crossroads_33",
+    "crossroads_38"
+  ],
+  "crossroads_08": [
+    "crossroads_13",
+    "crossroads_18",
+    "crossroads_30",
+    "crossroads_33"
+  ],
+  "crossroads_09": [
+    "crossroads_33",
+    "crossroads_36"
+  ],
+  "crossroads_10": [
+    "crossroads_06",
+    "crossroads_21"
+  ],
+  "crossroads_11_alt": [
+    "crossroads_07",
+    "fungus1_01"
+  ],
+  "crossroads_12": [
+    "crossroads_33",
+    "crossroads_35"
+  ],
+  "crossroads_13": [
+    "crossroads_08",
+    "crossroads_42"
+  ],
+  "crossroads_14": [
+    "crossroads_16",
+    "crossroads_39",
+    "crossroads_45",
+    "crossroads_48"
+  ],
+  "crossroads_15": [
+    "crossroads_03",
+    "crossroads_27"
+  ],
+  "crossroads_16": [
+    "crossroads_03",
+    "crossroads_14",
+    "crossroads_40"
+  ],
+  "crossroads_18_b": [
+    "crossroads_18"
+  ],
+  "crossroads_18": [
+    "crossroads_08",
+    "crossroads_18_b",
+    "crossroads_52",
+    "fungus2_06"
+  ],
+  "crossroads_19": [
+    "crossroads_03",
+    "crossroads_04",
+    "crossroads_42",
+    "crossroads_43"
+  ],
+  "crossroads_21": [
+    "crossroads_03",
+    "crossroads_10",
+    "crossroads_21_b",
+    "crossroads_22"
+  ],
+  "crossroads_22": [
+    "crossroads_21"
+  ],
+  "crossroads_25": [
+    "crossroads_07",
+    "crossroads_36"
+  ],
+  "crossroads_27": [
+    "crossroads_04",
+    "crossroads_15",
+    "crossroads_31",
+    "crossroads_46"
+  ],
+  "crossroads_30": [
+    "crossroads_08"
+  ],
+  "crossroads_31": [
+    "crossroads_27"
+  ],
+  "crossroads_33": [
+    "crossroads_06",
+    "crossroads_07",
+    "crossroads_08",
+    "crossroads_09",
+    "crossroads_12"
+  ],
+  "crossroads_35": [
+    "crossroads_12",
+    "crossroads_35_b",
+    "fungus3_26"
+  ],
+  "crossroads_36": [
+    "crossroads_09",
+    "crossroads_25"
+  ],
+  "crossroads_37": [
+    "crossroads_49"
+  ],
+  "crossroads_38": [
+    "crossroads_07"
+  ],
+  "crossroads_39": [
+    "crossroads_02",
+    "crossroads_14"
+  ],
+  "crossroads_40": [
+    "crossroads_05",
+    "crossroads_16"
+  ],
+  "crossroads_42": [
+    "crossroads_13",
+    "crossroads_19"
+  ],
+  "crossroads_43": [
+    "crossroads_19",
+    "crossroads_49"
+  ],
+  "crossroads_45": [
+    "crossroads_14",
+    "mines_01"
+  ],
+  "crossroads_46": [
+    "crossroads_27",
+    "restinggrounds_05"
+  ],
+  "crossroads_47": [
+    "crossroads_03"
+  ],
+  "crossroads_48": [
+    "crossroads_14"
+  ],
+  "crossroads_49": [
+    "crossroads_37",
+    "crossroads_43",
+    "crossroads_49b"
+  ],
+  "crossroads_52": [
+    "crossroads_18"
+  ],
+  "mines_33": [
+    "crossroads_03",
+    "mines_02"
+  ],
+  "crossroads_35_b": [
+    "crossroads_35"
+  ],
+  "crossroads_21_b": [
+    "crossroads_21"
+  ],
+  "abyss_01": [
+    "abyss_02",
+    "ruins2_04",
+    "waterways_05",
+    "waterways_06",
+    "waterways_07"
+  ],
+  "waterways_01": [
+    "ruins1_05b",
+    "waterways_02",
+    "waterways_03",
+    "waterways_04"
+  ],
+  "waterways_02": [
+    "waterways_01",
+    "waterways_02_b",
+    "waterways_04",
+    "waterways_05",
+    "waterways_06",
+    "waterways_08"
+  ],
+  "waterways_02_b": [
+    "waterways_02"
+  ],
+  "waterways_03": [
+    "waterways_01"
+  ],
+  "waterways_04": [
+    "waterways_01",
+    "waterways_02",
+    "waterways_04_part_b",
+    "waterways_04b"
+  ],
+  "waterways_04_part_b": [
+    "waterways_04"
+  ],
+  "waterways_04b": [
+    "waterways_04",
+    "waterways_09"
+  ],
+  "waterways_05": [
+    "abyss_01",
+    "waterways_02",
+    "waterways_15"
+  ],
+  "waterways_06": [
+    "abyss_01",
+    "waterways_02"
+  ],
+  "waterways_07": [
+    "abyss_01",
+    "waterways_13",
+    "waterways_14"
+  ],
+  "waterways_08": [
+    "gg_pipeway",
+    "gg_waterways",
+    "waterways_02",
+    "waterways_12"
+  ],
+  "waterways_09": [
+    "fungus2_23",
+    "waterways_04b"
+  ],
+  "waterways_12": [
+    "waterways_08"
+  ],
+  "waterways_13": [
+    "waterways_07"
+  ],
+  "waterways_14": [
+    "deepnest_east_02",
+    "waterways_07"
+  ],
+  "waterways_15": [
+    "waterways_05"
+  ],
+  "abyss_02": [
+    "abyss_01",
+    "abyss_03"
+  ],
+  "gg_pipeway": [
+    "gg_waterways",
+    "waterways_08"
+  ],
+  "gg_waterways": [
+    "gg_pipeway",
+    "waterways_08"
+  ],
+  "cliffs_01": [
+    "cliffs_01_b",
+    "cliffs_02",
+    "cliffs_04",
+    "cliffs_06",
+    "fungus1_28",
+    "tutorial_01"
+  ],
+  "cliffs_01_b": [
+    "cliffs_01"
+  ],
+  "cliffs_02": [
+    "cliffs_01",
+    "cliffs_02_b",
+    "town",
+    "tutorial_01"
+  ],
+  "cliffs_02_b": [
+    "cliffs_02"
+  ],
+  "cliffs_04": [
+    "cliffs_01",
+    "cliffs_05"
+  ],
+  "cliffs_05": [
+    "cliffs_04"
+  ],
+  "cliffs_06": [
+    "cliffs_01",
+    "cliffs_06_b"
+  ],
+  "cliffs_06_b": [
+    "cliffs_06"
+  ],
+  "fungus1_28": [
+    "cliffs_01",
+    "fungus1_20_v02",
+    "fungus1_28_b"
+  ],
+  "fungus1_28_b": [
+    "fungus1_28"
+  ],
+  "abyss_03_c": [
+    "abyss_03",
+    "abyss_03_b",
+    "deepnest_east_01",
+    "hive_01"
+  ],
+  "deepnest_east_01": [
+    "abyss_03_c",
+    "deepnest_east_02",
+    "hive_03_c"
+  ],
+  "deepnest_east_02": [
+    "deepnest_east_01",
+    "deepnest_east_02_b",
+    "deepnest_east_03",
+    "hive_03",
+    "waterways_14"
+  ],
+  "deepnest_east_03": [
+    "deepnest_east_02",
+    "deepnest_east_04",
+    "deepnest_east_06",
+    "deepnest_east_07",
+    "ruins2_07"
+  ],
+  "deepnest_east_04": [
+    "deepnest_east_03",
+    "deepnest_east_07",
+    "deepnest_east_11",
+    "deepnest_east_15"
+  ],
+  "deepnest_east_06": [
+    "deepnest_east_03",
+    "deepnest_east_14b",
+    "deepnest_east_16",
+    "deepnest_east_18",
+    "gg_lurker"
+  ],
+  "deepnest_east_07": [
+    "deepnest_east_03",
+    "deepnest_east_04",
+    "deepnest_east_08",
+    "ruins2_11_b"
+  ],
+  "deepnest_east_08": [
+    "deepnest_east_07",
+    "deepnest_east_09"
+  ],
+  "deepnest_east_09": [
+    "deepnest_east_08",
+    "deepnest_east_09_b",
+    "ruins2_10b"
+  ],
+  "deepnest_east_10": [
+    "deepnest_east_18"
+  ],
+  "deepnest_east_11": [
+    "deepnest_east_04",
+    "deepnest_east_12",
+    "deepnest_east_13",
+    "deepnest_east_18"
+  ],
+  "deepnest_east_12": [
+    "deepnest_east_11",
+    "deepnest_east_hornet"
+  ],
+  "deepnest_east_13": [
+    "deepnest_east_11"
+  ],
+  "deepnest_east_16": [
+    "deepnest_east_06",
+    "deepnest_east_14"
+  ],
+  "deepnest_east_14b": [
+    "deepnest_east_06",
+    "deepnest_east_14"
+  ],
+  "deepnest_east_14": [
+    "deepnest_east_14b",
+    "deepnest_east_16"
+  ],
+  "deepnest_east_15": [
+    "deepnest_east_04"
+  ],
+  "deepnest_east_hornet": [
+    "deepnest_east_12",
+    "deepnest_east_hornet_b"
+  ],
+  "deepnest_east_hornet_b": [
+    "deepnest_east_hornet"
+  ],
+  "hive_01": [
+    "abyss_03_c",
+    "hive_01_b",
+    "hive_02"
+  ],
+  "hive_01_b": [
+    "hive_01"
+  ],
+  "hive_02": [
+    "hive_01",
+    "hive_03_c"
+  ],
+  "hive_03": [
+    "deepnest_east_02",
+    "hive_03_b",
+    "hive_03_c",
+    "hive_04"
+  ],
+  "hive_03_c": [
+    "deepnest_east_01",
+    "hive_02",
+    "hive_03",
+    "hive_04"
+  ],
+  "hive_05": [
+    "hive_04"
+  ],
+  "hive_04": [
+    "hive_03",
+    "hive_03_c",
+    "hive_04_b",
+    "hive_05"
+  ],
+  "deepnest_east_02_b": [
+    "deepnest_east_02"
+  ],
+  "deepnest_east_09_b": [
+    "deepnest_east_09"
+  ],
+  "hive_04_b": [
+    "hive_04"
+  ],
+  "hive_03_b": [
+    "hive_03"
+  ],
+  "deepnest_east_18": [
+    "deepnest_east_06",
+    "deepnest_east_10",
+    "deepnest_east_11"
+  ],
+  "gg_lurker": [
+    "deepnest_east_06"
+  ],
+  "fungus1_01": [
+    "crossroads_11_alt",
+    "fungus1_01b"
+  ],
+  "fungus1_01b": [
+    "fungus1_01",
+    "fungus1_02"
+  ],
+  "fungus1_02": [
+    "fungus1_01b",
+    "fungus1_06",
+    "fungus1_17"
+  ],
+  "fungus1_03": [
+    "fungus1_05",
+    "fungus1_17",
+    "fungus1_31"
+  ],
+  "fungus1_04": [
+    "fungus1_21",
+    "fungus1_25"
+  ],
+  "fungus1_05": [
+    "fungus1_03",
+    "fungus1_10",
+    "fungus1_14"
+  ],
+  "fungus1_06": [
+    "fungus1_02",
+    "fungus1_07"
+  ],
+  "fungus1_08": [
+    "fungus1_07"
+  ],
+  "fungus1_09": [
+    "fungus1_09_b",
+    "fungus1_15",
+    "fungus1_30"
+  ],
+  "fungus1_10": [
+    "fungus1_05",
+    "fungus1_19",
+    "fungus1_30"
+  ],
+  "fungus1_11": [
+    "fungus1_19",
+    "fungus1_29",
+    "fungus1_34",
+    "fungus1_37",
+    "fungus3_01"
+  ],
+  "fungus1_12": [
+    "fungus1_13",
+    "fungus1_29"
+  ],
+  "fungus1_13": [
+    "fungus1_12",
+    "fungus3_22"
+  ],
+  "fungus1_14": [
+    "fungus1_05",
+    "fungus1_14_b"
+  ],
+  "fungus1_14_b": [
+    "fungus1_14"
+  ],
+  "fungus1_15": [
+    "fungus1_09"
+  ],
+  "fungus1_16_alt": [
+    "fungus1_22"
+  ],
+  "fungus1_17": [
+    "fungus1_02",
+    "fungus1_03"
+  ],
+  "fungus1_19": [
+    "fungus1_07",
+    "fungus1_10",
+    "fungus1_11"
+  ],
+  "fungus1_20_v02": [
+    "fungus1_21",
+    "fungus1_28",
+    "fungus1_32"
+  ],
+  "fungus1_21": [
+    "fungus1_04",
+    "fungus1_20_v02",
+    "fungus1_22",
+    "fungus1_32"
+  ],
+  "fungus1_22": [
+    "fungus1_16_alt",
+    "fungus1_21",
+    "fungus1_30"
+  ],
+  "fungus1_25": [
+    "fungus1_04",
+    "fungus1_26"
+  ],
+  "fungus1_26": [
+    "fungus1_25",
+    "fungus1_slug"
+  ],
+  "fungus1_29": [
+    "fungus1_11",
+    "fungus1_12"
+  ],
+  "fungus1_30": [
+    "fungus1_09",
+    "fungus1_10",
+    "fungus1_22",
+    "fungus1_31"
+  ],
+  "fungus1_31": [
+    "fungus1_03",
+    "fungus1_30",
+    "fungus1_32"
+  ],
+  "fungus1_32": [
+    "fungus1_20_v02",
+    "fungus1_21",
+    "fungus1_31"
+  ],
+  "fungus1_34": [
+    "fungus1_11"
+  ],
+  "fungus1_37": [
+    "fungus1_11"
+  ],
+  "fungus1_slug": [
+    "fungus1_26"
+  ],
+  "fungus1_07": [
+    "fungus1_06",
+    "fungus1_08",
+    "fungus1_19"
+  ],
+  "fungus1_09_b": [
+    "fungus1_09"
+  ],
+  "fungus3_01": [
+    "fungus1_11",
+    "fungus3_02",
+    "fungus3_24",
+    "fungus3_25"
+  ],
+  "fungus3_02": [
+    "fungus2_01",
+    "fungus3_01",
+    "fungus3_03",
+    "fungus3_35",
+    "fungus3_47"
+  ],
+  "fungus3_03": [
+    "fungus3_02",
+    "fungus3_34"
+  ],
+  "fungus3_24": [
+    "fungus3_01",
+    "fungus3_30",
+    "fungus3_44"
+  ],
+  "fungus3_25": [
+    "fungus3_01",
+    "fungus3_25b"
+  ],
+  "fungus3_25b": [
+    "fungus3_25",
+    "fungus3_26"
+  ],
+  "fungus3_26": [
+    "crossroads_35",
+    "fungus2_33",
+    "fungus3_25b",
+    "fungus3_27",
+    "fungus3_28"
+  ],
+  "fungus3_27": [
+    "fungus3_26",
+    "fungus3_47"
+  ],
+  "fungus3_28": [
+    "fungus3_26"
+  ],
+  "fungus3_30": [
+    "fungus3_24"
+  ],
+  "fungus3_35": [
+    "fungus3_02"
+  ],
+  "fungus3_47": [
+    "fungus3_02",
+    "fungus3_27"
+  ],
+  "fungus3_44": [
+    "fungus3_24",
+    "fungus3_34"
+  ],
+  "fungus2_01": [
+    "fungus2_02",
+    "fungus2_03",
+    "fungus2_34",
+    "fungus3_02"
+  ],
+  "fungus2_02": [
+    "fungus2_01"
+  ],
+  "fungus2_34": [
+    "fungus2_01"
+  ],
+  "fungus2_03": [
+    "fungus2_01",
+    "fungus2_04",
+    "fungus2_18"
+  ],
+  "fungus2_04": [
+    "fungus2_03",
+    "fungus2_05",
+    "fungus2_28"
+  ],
+  "fungus2_05": [
+    "fungus2_04",
+    "fungus2_06"
+  ],
+  "fungus2_06": [
+    "crossroads_18",
+    "fungus2_05",
+    "fungus2_07",
+    "fungus2_26",
+    "fungus2_33"
+  ],
+  "fungus2_07": [
+    "fungus2_06",
+    "fungus2_08"
+  ],
+  "fungus2_08": [
+    "fungus2_07",
+    "fungus2_09",
+    "fungus2_32"
+  ],
+  "fungus2_09": [
+    "fungus2_08",
+    "fungus2_10"
+  ],
+  "fungus2_10": [
+    "fungus2_09",
+    "fungus2_11",
+    "fungus2_21"
+  ],
+  "fungus2_11": [
+    "fungus2_10",
+    "fungus2_12",
+    "fungus2_17",
+    "fungus2_18"
+  ],
+  "fungus2_12": [
+    "fungus2_11",
+    "fungus2_13"
+  ],
+  "fungus2_13": [
+    "fungus2_12",
+    "fungus2_14",
+    "fungus2_23"
+  ],
+  "fungus2_14": [
+    "fungus2_13",
+    "fungus2_14_b",
+    "fungus2_14_c",
+    "fungus2_15",
+    "fungus2_17"
+  ],
+  "fungus2_14_b": [
+    "fungus2_14"
+  ],
+  "fungus2_14_c": [
+    "fungus2_14"
+  ],
+  "fungus2_15": [
+    "fungus2_14",
+    "fungus2_25",
+    "fungus2_31"
+  ],
+  "fungus2_17": [
+    "fungus2_11",
+    "fungus2_14",
+    "fungus2_29"
+  ],
+  "fungus2_18": [
+    "fungus2_03",
+    "fungus2_11",
+    "fungus2_19"
+  ],
+  "fungus2_19": [
+    "fungus2_18",
+    "fungus2_20"
+  ],
+  "fungus2_20": [
+    "deepnest_01",
+    "fungus2_19"
+  ],
+  "fungus2_21": [
+    "fungus2_10",
+    "ruins1_01"
+  ],
+  "fungus2_23": [
+    "fungus2_13",
+    "waterways_09"
+  ],
+  "fungus2_26": [
+    "fungus2_06"
+  ],
+  "fungus2_28": [
+    "fungus2_04"
+  ],
+  "fungus2_29": [
+    "fungus2_17",
+    "fungus2_29_b",
+    "fungus2_30"
+  ],
+  "fungus2_29_b": [
+    "fungus2_29"
+  ],
+  "fungus2_30": [
+    "fungus2_25",
+    "fungus2_29"
+  ],
+  "fungus2_31": [
+    "fungus2_15"
+  ],
+  "fungus2_32": [
+    "fungus2_08"
+  ],
+  "fungus2_33": [
+    "fungus2_06",
+    "fungus3_26"
+  ],
+  "deepnest_01": [
+    "deepnest_01b",
+    "fungus2_20",
+    "fungus3_39"
+  ],
+  "fungus1_23": [
+    "fungus3_13",
+    "fungus3_48"
+  ],
+  "fungus1_24": [
+    "fungus3_05"
+  ],
+  "fungus3_04": [
+    "fungus3_05",
+    "fungus3_13",
+    "fungus3_21",
+    "fungus3_34"
+  ],
+  "fungus3_05": [
+    "fungus1_24",
+    "fungus3_04",
+    "fungus3_11"
+  ],
+  "fungus3_08": [
+    "deepnest_43",
+    "fungus3_10",
+    "fungus3_11"
+  ],
+  "fungus3_10": [
+    "fungus3_08",
+    "fungus3_13"
+  ],
+  "fungus3_11": [
+    "fungus3_05",
+    "fungus3_08",
+    "fungus3_39"
+  ],
+  "fungus3_13": [
+    "fungus1_23",
+    "fungus3_04",
+    "fungus3_10",
+    "fungus3_40",
+    "fungus3_49"
+  ],
+  "fungus3_21": [
+    "fungus3_04",
+    "fungus3_22"
+  ],
+  "fungus3_22": [
+    "fungus1_13",
+    "fungus3_21",
+    "fungus3_22_b",
+    "fungus3_23"
+  ],
+  "fungus3_23": [
+    "fungus3_22",
+    "fungus3_23_b",
+    "fungus3_48"
+  ],
+  "fungus3_23_b": [
+    "fungus3_23"
+  ],
+  "fungus3_34": [
+    "fungus3_03",
+    "fungus3_04",
+    "fungus3_44"
+  ],
+  "fungus3_39": [
+    "deepnest_01",
+    "fungus3_11"
+  ],
+  "fungus3_40": [
+    "fungus3_13",
+    "fungus3_48"
+  ],
+  "deepnest_43": [
+    "deepnest_42",
+    "deepnest_43_b",
+    "fungus3_08",
+    "fungus3_50"
+  ],
+  "fungus3_48_bot": [
+    "fungus3_48"
+  ],
+  "fungus3_48_top": [
+    "fungus3_48"
+  ],
+  "fungus3_48_left": [
+    "fungus3_48"
+  ],
+  "fungus3_48": [
+    "fungus1_23",
+    "fungus3_23",
+    "fungus3_40",
+    "fungus3_48_bot",
+    "fungus3_48_left",
+    "fungus3_48_top"
+  ],
+  "fungus3_49": [
+    "fungus3_13"
+  ],
+  "fungus3_22_b": [
+    "fungus3_22"
+  ],
+  "fungus3_50": [
+    "deepnest_43"
+  ],
+  "deepnest_43_b": [
+    "deepnest_43"
+  ],
+  "abyss_03_b": [
+    "abyss_03",
+    "abyss_03_c",
+    "deepnest_37"
+  ],
+  "deepnest_01b": [
+    "deepnest_01",
+    "deepnest_02",
+    "deepnest_17"
+  ],
+  "deepnest_02": [
+    "deepnest_01b",
+    "deepnest_36"
+  ],
+  "deepnest_03": [
+    "deepnest_30",
+    "deepnest_31",
+    "deepnest_33",
+    "deepnest_34"
+  ],
+  "deepnest_09": [
+    "deepnest_10"
+  ],
+  "deepnest_10": [
+    "deepnest_09",
+    "deepnest_41"
+  ],
+  "deepnest_14": [
+    "deepnest_17",
+    "deepnest_26",
+    "deepnest_33"
+  ],
+  "deepnest_16": [
+    "deepnest_17",
+    "fungus2_25"
+  ],
+  "deepnest_17": [
+    "deepnest_01b",
+    "deepnest_14",
+    "deepnest_16",
+    "deepnest_30"
+  ],
+  "deepnest_26": [
+    "deepnest_14",
+    "deepnest_26b",
+    "deepnest_35"
+  ],
+  "deepnest_26b": [
+    "deepnest_26"
+  ],
+  "deepnest_30": [
+    "deepnest_03",
+    "deepnest_17",
+    "deepnest_30_b",
+    "deepnest_37"
+  ],
+  "deepnest_30_b": [
+    "deepnest_30"
+  ],
+  "deepnest_31": [
+    "deepnest_03",
+    "deepnest_32"
+  ],
+  "deepnest_32": [
+    "deepnest_31"
+  ],
+  "deepnest_33": [
+    "deepnest_03",
+    "deepnest_14"
+  ],
+  "deepnest_34": [
+    "deepnest_03",
+    "deepnest_35",
+    "deepnest_39"
+  ],
+  "deepnest_35": [
+    "deepnest_26",
+    "deepnest_34",
+    "deepnest_40"
+  ],
+  "deepnest_36": [
+    "deepnest_02"
+  ],
+  "deepnest_37": [
+    "abyss_03_b",
+    "deepnest_30",
+    "deepnest_38",
+    "deepnest_44"
+  ],
+  "deepnest_38": [
+    "deepnest_37"
+  ],
+  "deepnest_39": [
+    "deepnest_34",
+    "deepnest_41",
+    "deepnest_42"
+  ],
+  "deepnest_42": [
+    "deepnest_39",
+    "deepnest_43"
+  ],
+  "deepnest_40": [
+    "deepnest_35"
+  ],
+  "deepnest_41": [
+    "deepnest_10",
+    "deepnest_39",
+    "deepnest_41_b"
+  ],
+  "deepnest_41_b": [
+    "deepnest_41"
+  ],
+  "deepnest_44": [
+    "deepnest_37",
+    "deepnest_44_b"
+  ],
+  "deepnest_44_b": [
+    "deepnest_44"
+  ],
+  "fungus2_25": [
+    "deepnest_16",
+    "fungus2_15",
+    "fungus2_30"
+  ],
+  "tutorial_01": [
+    "cliffs_01",
+    "cliffs_02",
+    "town"
+  ],
+  "town": [
+    "crossroads_01",
+    "tutorial_01"
+  ],
+  "crossroads_46b": [
+    "restinggrounds_02"
+  ],
+  "crossroads_50": [
+    "crossroads_04",
+    "restinggrounds_02",
+    "restinggrounds_06"
+  ],
+  "restinggrounds_02": [
+    "crossroads_46b",
+    "crossroads_50",
+    "mines_28",
+    "restinggrounds_04",
+    "restinggrounds_06"
+  ],
+  "restinggrounds_04": [
+    "restinggrounds_02",
+    "restinggrounds_05"
+  ],
+  "restinggrounds_05": [
+    "crossroads_46",
+    "restinggrounds_04",
+    "restinggrounds_08",
+    "restinggrounds_09",
+    "restinggrounds_10",
+    "restinggrounds_17"
+  ],
+  "restinggrounds_06": [
+    "crossroads_50",
+    "restinggrounds_02",
+    "ruins2_10",
+    "ruins2_10b"
+  ],
+  "restinggrounds_08": [
+    "restinggrounds_05"
+  ],
+  "restinggrounds_09": [
+    "restinggrounds_05"
+  ],
+  "restinggrounds_10": [
+    "restinggrounds_05",
+    "restinggrounds_10_b",
+    "restinggrounds_10_c",
+    "restinggrounds_10_d",
+    "restinggrounds_12",
+    "ruins2_10"
+  ],
+  "restinggrounds_10_b": [
+    "restinggrounds_10"
+  ],
+  "restinggrounds_10_c": [
+    "restinggrounds_10"
+  ],
+  "restinggrounds_10_d": [
+    "restinggrounds_10"
+  ],
+  "restinggrounds_12": [
+    "restinggrounds_10"
+  ],
+  "restinggrounds_17": [
+    "restinggrounds_05"
+  ],
+  "ruins2_10": [
+    "restinggrounds_06",
+    "restinggrounds_10"
+  ],
+  "mines_01": [
+    "crossroads_45",
+    "mines_02"
+  ],
+  "mines_02": [
+    "mines_01",
+    "mines_03",
+    "mines_29",
+    "mines_33"
+  ],
+  "mines_03": [
+    "mines_02",
+    "mines_05",
+    "mines_17"
+  ],
+  "mines_04": [
+    "mines_07",
+    "mines_17",
+    "mines_29",
+    "mines_37"
+  ],
+  "mines_05": [
+    "mines_03",
+    "mines_06",
+    "mines_11",
+    "mines_19",
+    "mines_30"
+  ],
+  "mines_06": [
+    "mines_05",
+    "mines_36"
+  ],
+  "mines_07": [
+    "mines_04",
+    "mines_28"
+  ],
+  "mines_10": [
+    "mines_16",
+    "mines_30",
+    "town"
+  ],
+  "mines_11": [
+    "mines_05",
+    "mines_13",
+    "mines_18"
+  ],
+  "mines_13": [
+    "mines_11",
+    "mines_20",
+    "mines_34"
+  ],
+  "mines_16": [
+    "mines_10"
+  ],
+  "mines_17": [
+    "mines_03",
+    "mines_04"
+  ],
+  "mines_18": [
+    "mines_11",
+    "mines_20",
+    "mines_32"
+  ],
+  "mines_19": [
+    "mines_05",
+    "mines_20"
+  ],
+  "mines_20": [
+    "mines_13",
+    "mines_18",
+    "mines_19",
+    "mines_20_b",
+    "mines_23",
+    "mines_31",
+    "mines_37"
+  ],
+  "mines_20_b": [
+    "mines_20"
+  ],
+  "mines_23": [
+    "mines_20",
+    "mines_24",
+    "mines_25",
+    "mines_34"
+  ],
+  "mines_24": [
+    "mines_23"
+  ],
+  "mines_25": [
+    "mines_23",
+    "mines_34"
+  ],
+  "mines_28": [
+    "mines_07",
+    "mines_28_b",
+    "restinggrounds_02"
+  ],
+  "mines_28_b": [
+    "mines_28"
+  ],
+  "mines_29": [
+    "mines_02",
+    "mines_04"
+  ],
+  "mines_30": [
+    "mines_05",
+    "mines_10"
+  ],
+  "mines_31": [
+    "mines_20"
+  ],
+  "mines_32": [
+    "mines_18"
+  ],
+  "mines_34": [
+    "mines_13",
+    "mines_23",
+    "mines_25"
+  ],
+  "mines_36": [
+    "mines_06"
+  ],
+  "mines_37": [
+    "mines_04",
+    "mines_20"
+  ],
+  "abyss_17": [
+    "abyss_03"
+  ],
+  "abyss_03": [
+    "abyss_02",
+    "abyss_03_b",
+    "abyss_03_c",
+    "abyss_04",
+    "abyss_17"
+  ],
+  "abyss_04": [
+    "abyss_03",
+    "abyss_05",
+    "abyss_06_core",
+    "abyss_18"
+  ],
+  "abyss_05": [
+    "abyss_04",
+    "abyss_22"
+  ],
+  "abyss_06_core": [
+    "abyss_04",
+    "abyss_06_core_b",
+    "abyss_08",
+    "abyss_12",
+    "abyss_16"
+  ],
+  "abyss_06_core_b": [
+    "abyss_06_core"
+  ],
+  "abyss_08": [
+    "abyss_06_core"
+  ],
+  "abyss_09": [
+    "abyss_10",
+    "abyss_16"
+  ],
+  "abyss_10": [
+    "abyss_09"
+  ],
+  "abyss_12": [
+    "abyss_06_core"
+  ],
+  "abyss_16": [
+    "abyss_06_core",
+    "abyss_09"
+  ],
+  "abyss_18": [
+    "abyss_04",
+    "abyss_18_b",
+    "abyss_19"
+  ],
+  "abyss_18_b": [
+    "abyss_18"
+  ],
+  "abyss_19": [
+    "abyss_18",
+    "abyss_20",
+    "abyss_21"
+  ],
+  "abyss_20": [
+    "abyss_19"
+  ],
+  "abyss_21": [
+    "abyss_19"
+  ],
+  "abyss_22": [
+    "abyss_05"
+  ],
+  "crossroads_49b": [
+    "crossroads_49",
+    "ruins1_28"
+  ],
+  "ruins1_01": [
+    "fungus2_21",
+    "ruins1_02",
+    "ruins1_17"
+  ],
+  "ruins1_02": [
+    "ruins1_01",
+    "ruins1_03"
+  ],
+  "ruins1_03": [
+    "ruins1_02",
+    "ruins1_04",
+    "ruins1_05b",
+    "ruins1_05c"
+  ],
+  "ruins1_04": [
+    "ruins1_03"
+  ],
+  "ruins1_05b": [
+    "ruins1_03",
+    "ruins1_05c",
+    "ruins1_27",
+    "waterways_01"
+  ],
+  "ruins1_05": [
+    "ruins1_05c",
+    "ruins1_09",
+    "ruins1_18",
+    "ruins1_31"
+  ],
+  "ruins1_05c": [
+    "ruins1_03",
+    "ruins1_05",
+    "ruins1_05b"
+  ],
+  "ruins1_06": [
+    "ruins1_17",
+    "ruins1_31"
+  ],
+  "ruins1_09": [
+    "ruins1_05",
+    "ruins1_23"
+  ],
+  "ruins1_17": [
+    "ruins1_01",
+    "ruins1_06",
+    "ruins1_28"
+  ],
+  "ruins1_18": [
+    "ruins1_05",
+    "ruins1_18_b",
+    "ruins2_01",
+    "ruins2_03b"
+  ],
+  "ruins1_18_b": [
+    "ruins1_18"
+  ],
+  "ruins1_23": [
+    "ruins1_09",
+    "ruins1_25",
+    "ruins1_30",
+    "ruins1_31"
+  ],
+  "ruins1_24": [
+    "ruins1_30",
+    "ruins1_32"
+  ],
+  "ruins1_25": [
+    "ruins1_23",
+    "ruins1_30"
+  ],
+  "ruins1_27": [
+    "ruins1_05b",
+    "ruins2_01_b"
+  ],
+  "ruins1_29": [
+    "ruins1_28"
+  ],
+  "ruins1_28": [
+    "crossroads_49b",
+    "ruins1_17",
+    "ruins1_29"
+  ],
+  "ruins1_30": [
+    "ruins1_23",
+    "ruins1_24",
+    "ruins1_25"
+  ],
+  "ruins1_31_top": [
+    "ruins1_31"
+  ],
+  "ruins1_31_top_2": [
+    "ruins1_31"
+  ],
+  "ruins1_31": [
+    "ruins1_05",
+    "ruins1_06",
+    "ruins1_23",
+    "ruins1_31_top",
+    "ruins1_31_top_2",
+    "ruins1_31b"
+  ],
+  "ruins1_31b": [
+    "ruins1_31"
+  ],
+  "ruins1_32": [
+    "ruins1_24"
+  ],
+  "ruins2_01": [
+    "ruins1_18",
+    "ruins2_01_b",
+    "ruins2_03b"
+  ],
+  "ruins2_01_b": [
+    "ruins1_27",
+    "ruins2_01",
+    "ruins2_04"
+  ],
+  "ruins2_03": [
+    "ruins2_03b",
+    "ruins2_watcher_room"
+  ],
+  "ruins2_03b": [
+    "ruins1_18",
+    "ruins2_01",
+    "ruins2_03"
+  ],
+  "ruins2_04": [
+    "abyss_01",
+    "ruins2_01_b",
+    "ruins2_06",
+    "ruins_elevator"
+  ],
+  "ruins2_05": [
+    "ruins2_06",
+    "ruins2_09",
+    "ruins2_10b"
+  ],
+  "ruins2_06": [
+    "ruins2_04",
+    "ruins2_05",
+    "ruins2_07",
+    "ruins2_08"
+  ],
+  "ruins2_07": [
+    "deepnest_east_03",
+    "ruins2_06",
+    "ruins2_07_left",
+    "ruins2_07_right",
+    "ruins2_11_b"
+  ],
+  "ruins2_07_left": [
+    "ruins2_07"
+  ],
+  "ruins2_07_right": [
+    "ruins2_07"
+  ],
+  "ruins2_09": [
+    "ruins2_05"
+  ],
+  "ruins2_08": [
+    "ruins2_06"
+  ],
+  "ruins2_10b": [
+    "deepnest_east_09",
+    "restinggrounds_06",
+    "ruins2_05",
+    "ruins_bathhouse"
+  ],
+  "ruins2_11_b": [
+    "deepnest_east_07",
+    "ruins2_07",
+    "ruins2_11"
+  ],
+  "ruins2_11": [
+    "ruins2_11_b"
+  ],
+  "ruins2_watcher_room": [
+    "ruins2_03"
+  ],
+  "ruins_elevator": [
+    "ruins2_04",
+    "ruins_bathhouse"
+  ],
+  "ruins_bathhouse": [
+    "ruins2_10b",
+    "ruins_elevator"
+  ]
+}

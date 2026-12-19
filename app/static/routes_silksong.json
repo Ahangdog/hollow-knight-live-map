@@ -1,0 +1,255 @@
+{
+  "game": "silksong",
+  "title": "空洞骑士 2：丝之歌 · 100% / 107% 全收集最佳探索路线",
+  "subtitle": "覆盖纺络王国第一幕至第三幕及《悲伤之海》扩展，按核心机动解锁与防错失顺序编排",
+  "phases": [
+    {
+      "id": "ss_act1",
+      "name": "第一幕 · 底层王国与地表攀升（Act 1）",
+      "desc": "建立地图与基础机动（迅步、滑翔、针琴、攀壁），清扫底层与中层区域",
+      "steps": [
+        {
+          "id": "ss_01",
+          "order": 1,
+          "title": "苔藓石窟（Moss Grotto）",
+          "zone": "苔藓石窟",
+          "scene": "Moss_Grotto",
+          "unlocks": ["基础操作"],
+          "goal": "完成教学区探索，击败苔藓之母（Moss Mother）离开底层石窟。",
+          "tip": "沿途留意可破坏墙壁后的念珠与早期碎片。"
+        },
+        {
+          "id": "ss_02",
+          "order": 2,
+          "title": "骸骨底镇（Bone Bottom）",
+          "zone": "骸骨底镇",
+          "scene": "Bone_Bottom",
+          "unlocks": ["地图 / 指南针 / 羽毛笔"],
+          "goal": "抵达首个城镇，找到沙克拉（Shakra）买齐地图、指南针与羽毛笔，接取早期愿望委托。",
+          "tip": "和一代一样，尽早买齐地图工具可以大幅减少迷路。"
+        },
+        {
+          "id": "ss_03",
+          "order": 3,
+          "title": "髓道与苔藓之家（The Marrow & Mosshome）",
+          "zone": "髓道",
+          "scene": "The_Marrow",
+          "unlocks": ["丝矛（Silk Spear）", "首个丝之心"],
+          "goal": "收集早期线轴碎片，习得丝矛技能，击败钟兽（Bell Beast）解锁钟道传送网络与首个丝之心。",
+          "tip": "钟道站（Bellway）相当于丝之歌里的鹿角虫站，见到立刻激活。"
+        },
+        {
+          "id": "ss_04",
+          "order": 4,
+          "title": "深坞（Deep Docks）",
+          "zone": "深坞",
+          "scene": "Deep_Docks",
+          "unlocks": ["迅步（Swift Step）"],
+          "goal": "探索炽热工业区，解锁迅步冲刺，与蕾丝（Lace）展开首次决斗。",
+          "tip": "拿到迅步后机动性大幅提升，可顺手回头拿髓道几处跨沟收集品。"
+        },
+        {
+          "id": "ss_05",
+          "order": 5,
+          "title": "远野（Far Fields）",
+          "zone": "远野",
+          "scene": "Far_Fields",
+          "unlocks": ["滑翔披风（Drifter's Cloak）"],
+          "goal": "完成柔韧脊刺（Flexile Spines）委托拿到滑翔披风，开启远野钟道站并拾取守护之钟。",
+          "tip": "滑翔披风可借助上升气流长距离滑行，是横跨宽谷的关键。"
+        },
+        {
+          "id": "ss_06",
+          "order": 6,
+          "title": "灰沼（Greymoor）",
+          "zone": "灰沼",
+          "scene": "Greymoor",
+          "unlocks": ["收割者纹章（Crest of the Reaper）"],
+          "goal": "抵达半途之家酒馆长椅（Halfway Home），探索灰沼并获取收割者纹章。",
+          "tip": "纹章（Crest）会改变下劈与攻击模组，建议在长椅上逐个试手感。"
+        },
+        {
+          "id": "ss_07",
+          "order": 7,
+          "title": "钟心镇（Bellhart）",
+          "zone": "钟心镇",
+          "scene": "Bellhart",
+          "unlocks": ["针琴（Needolin）"],
+          "goal": "作为中层枢纽城镇补给交易，击败寡妇（Widow）获得核心乐器工具「针琴」。",
+          "tip": "针琴用于开启乐门、读取隐藏石碑与和特定 NPC 互动，后续极其常用。"
+        },
+        {
+          "id": "ss_08",
+          "order": 8,
+          "title": "壳林（Shellwood）",
+          "zone": "壳林",
+          "scene": "Shellwood",
+          "unlocks": ["攀壁爪（Cling Grip）"],
+          "goal": "穿越森林与菌群区，击败碎枝修女（Sister Splinter）拿到攀壁（爬墙）能力。",
+          "tip": "拿到爬墙是第一幕最关键的分水岭，立刻解锁大量垂直区域。"
+        },
+        {
+          "id": "ss_09",
+          "order": 9,
+          "title": "猎手行军与虫道回扫（Hunter's March & Wormways）",
+          "zone": "猎手行军 / 虫道",
+          "scene": "Hunters_March",
+          "unlocks": ["迷失跳蚤 / 面具碎片"],
+          "goal": "带着爬墙与滑翔回头清扫猎手行军与虫道，回收此前够不到的跳蚤、面具碎片与捷径。",
+          "tip": "重要提示：进第三幕后部分 NPC 状态会变化，尽量在第一、二幕多和沿途 NPC 对话清委托。"
+        },
+        {
+          "id": "ss_10",
+          "order": 10,
+          "title": "荒风阶梯（Blasted Steps）",
+          "zone": "荒风阶梯",
+          "scene": "Blasted_Steps",
+          "unlocks": ["通往圣堡的通道"],
+          "goal": "攀登高海拔风蚀阶梯（也可按喜好改走罪人之路 Sinner's Road），直抵宏伟之门。",
+          "tip": "荒风阶梯钟道站后期还是前往卡拉克沙地高空区域的起点。"
+        }
+      ]
+    },
+    {
+      "id": "ss_act2",
+      "name": "第二幕 · 圣堡与三重旋律（Act 2）",
+      "desc": "突破纺络上层圣堡，解锁抓钩与二段跳，收集三重旋律并清扫支线",
+      "steps": [
+        {
+          "id": "ss_11",
+          "order": 11,
+          "title": "宏伟之门（Grand Gate）",
+          "zone": "宏伟之门",
+          "scene": "Grand_Gate",
+          "unlocks": ["圣堡准入"],
+          "goal": "通过圣堡正门考验，正式进入第二幕上层世界。",
+          "tip": "进圣堡后敌人强度明显提高，先在长椅更新纹章与工具搭配。"
+        },
+        {
+          "id": "ss_12",
+          "order": 12,
+          "title": "圣咏大厅（Choral Chambers）",
+          "zone": "圣咏大厅",
+          "scene": "Choral_Chambers",
+          "unlocks": ["记忆吊坠", "高额念珠刷点"],
+          "goal": "彻底探索圣咏大厅，收集记忆吊坠（扩展工具槽）并打通各层电梯捷径。",
+          "tip": "记忆吊坠关系到后期满 32 槽位解锁终极被动 Sylphsong，见到必拿。"
+        },
+        {
+          "id": "ss_13",
+          "order": 13,
+          "title": "下层工坊（Underworks）与抓钩线",
+          "zone": "下层工坊",
+          "scene": "Underworks",
+          "unlocks": ["抓钩线（Clawline）"],
+          "goal": "深入圣堡下方的泥泞工坊区，获取抓钩线（丝线鱼叉），跨越超宽断崖。",
+          "tip": "抓钩线与针琴是获取霜降披风（二段跳）的前置条件。"
+        },
+        {
+          "id": "ss_14",
+          "order": 14,
+          "title": "霜降披风（Faydown Cloak）",
+          "zone": "圣堡上层",
+          "scene": "Citadel_Upper",
+          "unlocks": ["二段跳", "抗寒能力"],
+          "goal": "利用针琴与抓钩线拿到霜降披风，同时获得二段跳与极寒环境免疫。",
+          "tip": "拿到二段跳后可顺手升级漫游者 / 野兽等纹章并清扫高处收集品。"
+        },
+        {
+          "id": "ss_15",
+          "order": 15,
+          "title": "圣堡核心 / 高厅与三重旋律（Threefold Melody）",
+          "zone": "圣堡核心",
+          "scene": "High_Halls",
+          "unlocks": ["三重旋律"],
+          "goal": "推进主线搜集三重旋律，通过高厅审判与演出试炼。",
+          "tip": "进入第三幕前务必先清完石板监狱、信使与炼金等第二幕可选支线！"
+        },
+        {
+          "id": "ss_16",
+          "order": 16,
+          "title": "石板监狱（The Slab）与全委托清扫",
+          "zone": "石板监狱 / 支线",
+          "scene": "The_Slab",
+          "unlocks": ["可选 Boss / 支线奖励"],
+          "goal": "探索石板监狱牢房区域，清掉信使愿望、炼金术士委托及尚未补齐的地图格。",
+          "tip": "确保第二幕可交互 NPC 剧情都已完成，避免进第三幕后发生状态变更。"
+        }
+      ]
+    },
+    {
+      "id": "ss_act3",
+      "name": "第三幕 · 深渊、终极能力与 100% 扫尾（Act 3）",
+      "desc": "下探深渊拿到丝跃，回扫全图集齐 20 面具、18 线轴、30 跳蚤与 32 工具槽",
+      "steps": [
+        {
+          "id": "ss_17",
+          "order": 17,
+          "title": "深渊（The Abyss）拿丝跃",
+          "zone": "深渊",
+          "scene": "Silksong_Abyss",
+          "unlocks": ["丝跃（Silk Soar）"],
+          "goal": "突破后期屏障深入深渊底层，获取终极垂直升空技能「丝跃」。",
+          "tip": "丝跃是到达全图最高隐藏点（如卡拉克沙地上空）的最后一把钥匙。"
+        },
+        {
+          "id": "ss_18",
+          "order": 18,
+          "title": "击败噬钟者解锁兽群召唤",
+          "zone": "钟道网络",
+          "scene": "Bell_Eater",
+          "unlocks": ["兽群召唤（Beastling Call）"],
+          "goal": "在第三幕击败噬钟者（Bell Eater），解锁随时召唤兽群直接传回上次钟道站的能力。",
+          "tip": "全图扫尾跑路神器，拿完后再清剩余收集品效率翻倍。"
+        },
+        {
+          "id": "ss_19",
+          "order": 19,
+          "title": "卡拉克沙地（Sands of Karak）与高空异常",
+          "zone": "卡拉克沙地",
+          "scene": "Sands_of_Karak",
+          "unlocks": ["高空 Boss / 隐藏收集"],
+          "goal": "从荒风阶梯钟道站使用丝跃升空，探索卡拉克沙地并挑战 Voltvyrm 等高空隐藏 Boss。",
+          "tip": "同时推进法术寻觅者（Spell Seeker）支线，解锁深渊挽歌（Elegy of the Deep）。"
+        },
+        {
+          "id": "ss_20",
+          "order": 20,
+          "title": "全图 100% 终极扫尾 & Sylphsong",
+          "zone": "纺络全境",
+          "scene": "Pharloom_Cleanup",
+          "unlocks": ["Sylphsong", "100% 基础全收集"],
+          "goal": "带着丝跃与二段跳从苔藓石窟扫到圣咏大厅：集齐 20 面具碎片、18 线轴碎片、30 迷失跳蚤，并将工具槽升满 32 格找伊娃（Eva）解锁长椅自动回丝 Sylphsong。",
+          "tip": "记得复查猎手行军与罪人之路地面，拾取第三幕状态变化后遗落的道具/文献。"
+        }
+      ]
+    },
+    {
+      "id": "ss_dlc",
+      "name": "扩展篇 · 《悲伤之海》107% 满完成度（Sea of Sorrow）",
+      "desc": "免费扩展海域全探索，冲刺 107% 终极收集",
+      "steps": [
+        {
+          "id": "ss_21",
+          "order": 21,
+          "title": "腐化管道 → 苍白湖（Putrified Ducts / Pale Lake）",
+          "zone": "腐化管道",
+          "scene": "Pale_Lake",
+          "unlocks": ["悲伤之海入口"],
+          "goal": "抵达腐化管道尽头的苍白湖，开启《悲伤之海》海域扩展路线。",
+          "tip": "建议满配 100% 能力后再启程，体验最顺畅。"
+        },
+        {
+          "id": "ss_22",
+          "order": 22,
+          "title": "纺络湾 → 海底群岛 → 涤荡者要塞 → 溺亡深渊与孵化岩",
+          "zone": "悲伤之海",
+          "scene": "Pharloom_Bay",
+          "unlocks": ["107% 满完成度"],
+          "goal": "依次清扫 Pharloom Bay、Undersea Islands、Scourer's Fort、Drowned Depths 与 Hatchery Rock，达成 107% 全收集。",
+          "tip": "完成后可回主线体验全部终局与真结局路线。"
+        }
+      ]
+    }
+  ]
+}

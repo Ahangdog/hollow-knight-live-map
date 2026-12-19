@@ -1,0 +1,5872 @@
+{
+  "categories": [
+    {
+      "id": "bench",
+      "icon": "🪑",
+      "color": "#34d399",
+      "name": "长椅 & 温泉",
+      "default": true
+    },
+    {
+      "id": "stag",
+      "icon": "🪲",
+      "color": "#38bdf8",
+      "name": "鹿角虫站 & 电车",
+      "default": true
+    },
+    {
+      "id": "ability",
+      "icon": "✨",
+      "color": "#c084fc",
+      "name": "核心能力 / 法术 / 剑技",
+      "default": true
+    },
+    {
+      "id": "charm",
+      "icon": "🧿",
+      "color": "#60a5fa",
+      "name": "护符 & 护符槽",
+      "default": true
+    },
+    {
+      "id": "mask",
+      "icon": "🤍",
+      "color": "#f8fafc",
+      "name": "面具碎片 (血量)",
+      "default": true
+    },
+    {
+      "id": "vessel",
+      "icon": "🫙",
+      "color": "#a5b4fc",
+      "name": "灵魂碎片 (蓝槽)",
+      "default": true
+    },
+    {
+      "id": "ore",
+      "icon": "⛏️",
+      "color": "#fde047",
+      "name": "苍白矿石 (升骨钉)",
+      "default": true
+    },
+    {
+      "id": "key",
+      "icon": "🗝️",
+      "color": "#fbbf24",
+      "name": "钥匙 & 通行证",
+      "default": true
+    },
+    {
+      "id": "boss",
+      "icon": "💀",
+      "color": "#f87171",
+      "name": "Boss / 守梦者 / 梦战士",
+      "default": true
+    },
+    {
+      "id": "npc",
+      "icon": "🛍️",
+      "color": "#fb923c",
+      "name": "柯尼法地图商 & 商店NPC",
+      "default": true
+    },
+    {
+      "id": "grub",
+      "icon": "🐛",
+      "color": "#4ade80",
+      "name": "幼虫 & 拟态虫",
+      "default": true
+    },
+    {
+      "id": "root",
+      "icon": "🌳",
+      "color": "#f472b6",
+      "name": "低语之根 & 格林火焰",
+      "default": false
+    },
+    {
+      "id": "relic",
+      "icon": "📜",
+      "color": "#fcd34d",
+      "name": "古董 / 宝箱 / 腐臭蛋 / 蓝血",
+      "default": false
+    },
+    {
+      "id": "geo_soul",
+      "icon": "💎",
+      "color": "#94a3b8",
+      "name": "吉欧矿石 / 灵魂图腾 / 石碑",
+      "default": false
+    }
+  ],
+  "pins": [
+    {
+      "id": "Sly",
+      "cat": "npc",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "斯莱商店 (购买护符/碎片/简单钥匙)",
+      "en": "Sly"
+    },
+    {
+      "id": "Sly_(Key)",
+      "cat": "npc",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "斯莱商店 · 店主钥匙解锁库存",
+      "en": "Sly_(Key)"
+    },
+    {
+      "id": "Iselda",
+      "cat": "npc",
+      "scene": "Town",
+      "rawScene": "Room_mapper",
+      "cn": "伊塞尔达地图店 (指南针/羽毛笔/地图针)",
+      "en": "Iselda"
+    },
+    {
+      "id": "Salubra",
+      "cat": "npc",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "萨鲁巴护符店 (购买护符与护符槽)",
+      "en": "Salubra"
+    },
+    {
+      "id": "Leg_Eater",
+      "cat": "npc",
+      "scene": "Fungus2_26",
+      "rawScene": "Fungus2_26",
+      "cn": "食腿者 (购买/维修易碎护符)",
+      "en": "Leg_Eater"
+    },
+    {
+      "id": "Grubfather",
+      "cat": "npc",
+      "scene": "Crossroads_38",
+      "rawScene": "Crossroads_38",
+      "cn": "幼虫之父 (收集毛毛虫领矿石/碎片/护符)",
+      "en": "Grubfather"
+    },
+    {
+      "id": "Seer",
+      "cat": "npc",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_07",
+      "cn": "先知 (收集梦境精华领苍白矿石/碎片)",
+      "en": "Seer"
+    },
+    {
+      "id": "Egg_Shop",
+      "cat": "npc",
+      "scene": "Town",
+      "rawScene": "Room_Ouiji",
+      "cn": "忏悔师吉吉 / 钢铁之魂吉恩",
+      "en": "Egg_Shop"
+    },
+    {
+      "id": "Lurien",
+      "cat": "boss",
+      "scene": "Ruins2_Watcher_Room",
+      "rawScene": "Ruins2_Watcher_Room",
+      "cn": "守梦者 · 守望者卢瑞恩",
+      "en": "Lurien"
+    },
+    {
+      "id": "Monomon",
+      "cat": "boss",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive_02",
+      "cn": "守梦者 · 教师莫诺蒙",
+      "en": "Monomon"
+    },
+    {
+      "id": "Herrah",
+      "cat": "boss",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "守梦者 · 野兽赫拉",
+      "en": "Herrah"
+    },
+    {
+      "id": "World_Sense",
+      "cat": "ability",
+      "scene": "Crossroads_02",
+      "rawScene": "Room_temple",
+      "cn": "世界感知 (黑卵圣殿查看完成度)",
+      "en": "World_Sense"
+    },
+    {
+      "id": "Mothwing_Cloak",
+      "cat": "ability",
+      "scene": "Fungus1_04",
+      "rawScene": "Fungus1_04",
+      "cn": "蛾翼披风 (冲刺) & Boss 大黄蜂",
+      "en": "Mothwing_Cloak"
+    },
+    {
+      "id": "Mantis_Claw",
+      "cat": "ability",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "螳螂爪 (爬墙跳)",
+      "en": "Mantis_Claw"
+    },
+    {
+      "id": "Crystal_Heart",
+      "cat": "ability",
+      "scene": "Mines_31",
+      "rawScene": "Mines_31",
+      "cn": "水晶之心 (超级冲刺)",
+      "en": "Crystal_Heart"
+    },
+    {
+      "id": "Monarch_Wings",
+      "cat": "ability",
+      "scene": "Abyss_21",
+      "rawScene": "Abyss_21",
+      "cn": "帝王之翼 (二段跳) & Boss 残破容器",
+      "en": "Monarch_Wings"
+    },
+    {
+      "id": "Shade_Cloak",
+      "cat": "ability",
+      "scene": "Abyss_10",
+      "rawScene": "Abyss_10",
+      "cn": "暗影披风 (黑冲/无敌冲刺)",
+      "en": "Shade_Cloak"
+    },
+    {
+      "id": "Isma's_Tear",
+      "cat": "ability",
+      "scene": "Waterways_13",
+      "rawScene": "Waterways_13",
+      "cn": "伊斯玛的眼泪 (酸水免疫)",
+      "en": "Isma's_Tear"
+    },
+    {
+      "id": "Dream_Nail",
+      "cat": "ability",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "梦之钉",
+      "en": "Dream_Nail"
+    },
+    {
+      "id": "Vengeful_Spirit",
+      "cat": "ability",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "法术 · 复仇之魂 (白波)",
+      "en": "Vengeful_Spirit"
+    },
+    {
+      "id": "Shade_Soul",
+      "cat": "ability",
+      "scene": "Ruins1_31b",
+      "rawScene": "Ruins1_31b",
+      "cn": "法术 · 暗影之魂 (黑波)",
+      "en": "Shade_Soul"
+    },
+    {
+      "id": "Desolate_Dive",
+      "cat": "ability",
+      "scene": "Ruins1_24",
+      "rawScene": "Ruins1_24",
+      "cn": "法术 · 荒芜俯冲 (白砸) & Boss 灵魂大师",
+      "en": "Desolate_Dive"
+    },
+    {
+      "id": "Descending_Dark",
+      "cat": "ability",
+      "scene": "Mines_28",
+      "rawScene": "Mines_35",
+      "cn": "法术 · 黑暗降临 (黑砸)",
+      "en": "Descending_Dark"
+    },
+    {
+      "id": "Howling_Wraiths",
+      "cat": "ability",
+      "scene": "Fungus3_44",
+      "rawScene": "Room_Fungus_Shaman",
+      "cn": "法术 · 嚎叫幽灵 (白吼)",
+      "en": "Howling_Wraiths"
+    },
+    {
+      "id": "Abyss_Shriek",
+      "cat": "ability",
+      "scene": "Abyss_12",
+      "rawScene": "Abyss_12",
+      "cn": "法术 · 深渊尖啸 (黑吼)",
+      "en": "Abyss_Shriek"
+    },
+    {
+      "id": "Cyclone_Slash",
+      "cat": "ability",
+      "scene": "Cliffs_02",
+      "rawScene": "Room_nailmaster",
+      "cn": "骨钉技艺 · 旋风斩 (马托)",
+      "en": "Cyclone_Slash"
+    },
+    {
+      "id": "Dash_Slash",
+      "cat": "ability",
+      "scene": "Deepnest_East_06",
+      "rawScene": "Room_nailmaster_03",
+      "cn": "骨钉技艺 · 冲刺斩 (奥罗)",
+      "en": "Dash_Slash"
+    },
+    {
+      "id": "Great_Slash",
+      "cat": "ability",
+      "scene": "Fungus1_15",
+      "rawScene": "Room_nailmaster_02",
+      "cn": "骨钉技艺 · 强力斩 (席奥)",
+      "en": "Great_Slash"
+    },
+    {
+      "id": "Baldur_Shell",
+      "cat": "charm",
+      "scene": "Fungus1_28",
+      "rawScene": "Fungus1_28",
+      "cn": "护符 · 巴德尔之壳",
+      "en": "Baldur_Shell"
+    },
+    {
+      "id": "Fury_of_the_Fallen",
+      "cat": "charm",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "护符 · 亡者之怒",
+      "en": "Fury_of_the_Fallen"
+    },
+    {
+      "id": "Lifeblood_Core",
+      "cat": "charm",
+      "scene": "Abyss_08",
+      "rawScene": "Abyss_08",
+      "cn": "护符 · 生命血核心",
+      "en": "Lifeblood_Core"
+    },
+    {
+      "id": "Defender's_Crest",
+      "cat": "charm",
+      "scene": "Waterways_05",
+      "rawScene": "Waterways_05",
+      "cn": "护符 · 防御者纹章 & Boss 粪虫防御者",
+      "en": "Defender's_Crest"
+    },
+    {
+      "id": "Flukenest",
+      "cat": "charm",
+      "scene": "Waterways_12",
+      "rawScene": "Waterways_12",
+      "cn": "护符 · 吸虫之巢 & Boss 吸虫之母",
+      "en": "Flukenest"
+    },
+    {
+      "id": "Thorns_of_Agony",
+      "cat": "charm",
+      "scene": "Fungus1_14",
+      "rawScene": "Fungus1_14",
+      "cn": "护符 · 痛苦荆棘",
+      "en": "Thorns_of_Agony"
+    },
+    {
+      "id": "Mark_of_Pride",
+      "cat": "charm",
+      "scene": "Fungus2_31",
+      "rawScene": "Fungus2_31",
+      "cn": "护符 · 骄傲印记",
+      "en": "Mark_of_Pride"
+    },
+    {
+      "id": "Sharp_Shadow",
+      "cat": "charm",
+      "scene": "Deepnest_44",
+      "rawScene": "Deepnest_44",
+      "cn": "护符 · 锋利之影",
+      "en": "Sharp_Shadow"
+    },
+    {
+      "id": "Spore_Shroom",
+      "cat": "charm",
+      "scene": "Fungus2_20",
+      "rawScene": "Fungus2_20",
+      "cn": "护符 · 蘑菇孢子",
+      "en": "Spore_Shroom"
+    },
+    {
+      "id": "Soul_Catcher",
+      "cat": "charm",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "护符 · 灵魂捕手",
+      "en": "Soul_Catcher"
+    },
+    {
+      "id": "Soul_Eater",
+      "cat": "charm",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "护符 · 噬魂者",
+      "en": "Soul_Eater"
+    },
+    {
+      "id": "Glowing_Womb",
+      "cat": "charm",
+      "scene": "Crossroads_22",
+      "rawScene": "Crossroads_22",
+      "cn": "护符 · 发光子宫",
+      "en": "Glowing_Womb"
+    },
+    {
+      "id": "Nailmaster's_Glory",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "护符 · 骨钉大师的荣耀",
+      "en": "Nailmaster's_Glory"
+    },
+    {
+      "id": "Joni's_Blessing",
+      "cat": "charm",
+      "scene": "Cliffs_05",
+      "rawScene": "Cliffs_05",
+      "cn": "护符 · 乔尼的祝福",
+      "en": "Joni's_Blessing"
+    },
+    {
+      "id": "Shape_of_Unn",
+      "cat": "charm",
+      "scene": "Fungus1_Slug",
+      "rawScene": "Fungus1_Slug",
+      "cn": "护符 · 乌恩之形",
+      "en": "Shape_of_Unn"
+    },
+    {
+      "id": "Hiveblood",
+      "cat": "charm",
+      "scene": "Hive_05",
+      "rawScene": "Hive_05",
+      "cn": "护符 · 蜂巢之血 & Boss 蜂巢骑士",
+      "en": "Hiveblood"
+    },
+    {
+      "id": "Dashmaster",
+      "cat": "charm",
+      "scene": "Fungus2_23",
+      "rawScene": "Fungus2_23",
+      "cn": "护符 · 冲刺大师",
+      "en": "Dashmaster"
+    },
+    {
+      "id": "Quick_Slash",
+      "cat": "charm",
+      "scene": "Deepnest_East_14b",
+      "rawScene": "Deepnest_East_14b",
+      "cn": "护符 · 快速劈砍",
+      "en": "Quick_Slash"
+    },
+    {
+      "id": "Spell_Twister",
+      "cat": "charm",
+      "scene": "Ruins1_30",
+      "rawScene": "Ruins1_30",
+      "cn": "护符 · 法术扭曲者",
+      "en": "Spell_Twister"
+    },
+    {
+      "id": "Deep_Focus",
+      "cat": "charm",
+      "scene": "Mines_36",
+      "rawScene": "Mines_36",
+      "cn": "护符 · 深度聚集",
+      "en": "Deep_Focus"
+    },
+    {
+      "id": "Queen_Fragment",
+      "cat": "charm",
+      "scene": "Fungus3_48",
+      "rawScene": "Room_Queen",
+      "cn": "白色碎片 (王后左半)",
+      "en": "Queen_Fragment"
+    },
+    {
+      "id": "King_Fragment",
+      "cat": "charm",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_09",
+      "cn": "白色碎片 (白色宫殿右半)",
+      "en": "King_Fragment"
+    },
+    {
+      "id": "Void_Heart",
+      "cat": "charm",
+      "scene": "Abyss_06_Core",
+      "rawScene": "Abyss_15",
+      "cn": "护符 · 虚空之心",
+      "en": "Void_Heart"
+    },
+    {
+      "id": "Dreamshield",
+      "cat": "charm",
+      "scene": "RestingGrounds_17",
+      "rawScene": "RestingGrounds_17",
+      "cn": "护符 · 梦之盾",
+      "en": "Dreamshield"
+    },
+    {
+      "id": "Weaversong",
+      "cat": "charm",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_45_v02",
+      "cn": "护符 · 编织者之歌",
+      "en": "Weaversong"
+    },
+    {
+      "id": "Grimmchild",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Grimm_Main_Tent",
+      "cn": "护符 · 格林之子",
+      "en": "Grimmchild"
+    },
+    {
+      "id": "Unbreakable_Heart",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Grimm_Divine",
+      "cn": "护符 · 坚固心脏 (迪万升级)",
+      "en": "Unbreakable_Heart"
+    },
+    {
+      "id": "Unbreakable_Greed",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Grimm_Divine",
+      "cn": "护符 · 坚固贪婪 (迪万升级)",
+      "en": "Unbreakable_Greed"
+    },
+    {
+      "id": "Unbreakable_Strength",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Grimm_Divine",
+      "cn": "护符 · 坚固力量 (迪万升级)",
+      "en": "Unbreakable_Strength"
+    },
+    {
+      "id": "City_Crest",
+      "cat": "key",
+      "scene": "Crossroads_10",
+      "rawScene": "Crossroads_10",
+      "cn": "城市纹章 & Boss 假骑士",
+      "en": "City_Crest"
+    },
+    {
+      "id": "Tram_Pass",
+      "cat": "key",
+      "scene": "Deepnest_26b",
+      "rawScene": "Deepnest_26b",
+      "cn": "电车通行证",
+      "en": "Tram_Pass"
+    },
+    {
+      "id": "Simple_Key-Basin",
+      "cat": "key",
+      "scene": "Abyss_20",
+      "rawScene": "Abyss_20",
+      "cn": "简单钥匙 (古老盆地)",
+      "en": "Simple_Key-Basin"
+    },
+    {
+      "id": "Simple_Key-City",
+      "cat": "key",
+      "scene": "Ruins1_17",
+      "rawScene": "Ruins1_17",
+      "cn": "简单钥匙 (泪水之城仓库)",
+      "en": "Simple_Key-City"
+    },
+    {
+      "id": "Simple_Key-Lurker",
+      "cat": "key",
+      "scene": "GG_Lurker",
+      "rawScene": "GG_Lurker",
+      "cn": "简单钥匙 (愚人斗兽场后 · 苍白潜伏者)",
+      "en": "Simple_Key-Lurker"
+    },
+    {
+      "id": "Shopkeeper's_Key",
+      "cat": "key",
+      "scene": "Mines_11",
+      "rawScene": "Mines_11",
+      "cn": "店主的钥匙 (水晶山峰)",
+      "en": "Shopkeeper's_Key"
+    },
+    {
+      "id": "Love_Key",
+      "cat": "key",
+      "scene": "Fungus3_39",
+      "rawScene": "Fungus3_39",
+      "cn": "爱之钥匙 (王后花园)",
+      "en": "Love_Key"
+    },
+    {
+      "id": "King's_Brand",
+      "cat": "key",
+      "scene": "Deepnest_East_12",
+      "rawScene": "Room_Wyrm",
+      "cn": "王之印记 (王国边缘 · 大黄蜂二战后)",
+      "en": "King's_Brand"
+    },
+    {
+      "id": "Godtuner",
+      "cat": "key",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Waterways",
+      "cn": "神明调谐器 (垃圾坑 · 神居入口)",
+      "en": "Godtuner"
+    },
+    {
+      "id": "Collector's_Map",
+      "cat": "npc",
+      "scene": "Ruins2_11",
+      "rawScene": "Ruins2_11",
+      "cn": "收藏家的地图 (标出全幼虫) & Boss 收藏家",
+      "en": "Collector's_Map"
+    },
+    {
+      "id": "Mask_Shard-Brooding_Mawlek",
+      "cat": "mask",
+      "scene": "Crossroads_09",
+      "rawScene": "Crossroads_09",
+      "cn": "面具碎片 · 躁郁的毛里克",
+      "en": "Mask_Shard-Brooding_Mawlek"
+    },
+    {
+      "id": "Mask_Shard-Crossroads_Goam",
+      "cat": "mask",
+      "scene": "Crossroads_13",
+      "rawScene": "Crossroads_13",
+      "cn": "面具碎片 · 遗忘十字路 Goam",
+      "en": "Mask_Shard-Crossroads_Goam"
+    },
+    {
+      "id": "Mask_Shard-Stone_Sanctuary",
+      "cat": "mask",
+      "scene": "Fungus1_37",
+      "rawScene": "Fungus1_36",
+      "cn": "面具碎片 · 石之庇护所",
+      "en": "Mask_Shard-Stone_Sanctuary"
+    },
+    {
+      "id": "Mask_Shard-Queen's_Station",
+      "cat": "mask",
+      "scene": "Fungus2_01",
+      "rawScene": "Fungus2_01",
+      "cn": "面具碎片 · 王后驿站",
+      "en": "Mask_Shard-Queen's_Station"
+    },
+    {
+      "id": "Mask_Shard-Deepnest",
+      "cat": "mask",
+      "scene": "Fungus2_25",
+      "rawScene": "Fungus2_25",
+      "cn": "面具碎片 · 深邃巢穴",
+      "en": "Mask_Shard-Deepnest"
+    },
+    {
+      "id": "Mask_Shard-Waterways",
+      "cat": "mask",
+      "scene": "Waterways_04b",
+      "rawScene": "Waterways_04b",
+      "cn": "面具碎片 · 皇家水道",
+      "en": "Mask_Shard-Waterways"
+    },
+    {
+      "id": "Mask_Shard-Enraged_Guardian",
+      "cat": "mask",
+      "scene": "Mines_32",
+      "rawScene": "Mines_32",
+      "cn": "面具碎片 · 暴怒守卫",
+      "en": "Mask_Shard-Enraged_Guardian"
+    },
+    {
+      "id": "Mask_Shard-Hive",
+      "cat": "mask",
+      "scene": "Hive_04",
+      "rawScene": "Hive_04",
+      "cn": "面具碎片 · 蜂巢",
+      "en": "Mask_Shard-Hive"
+    },
+    {
+      "id": "Mask_Shard-Grey_Mourner",
+      "cat": "mask",
+      "scene": "RestingGrounds_12",
+      "rawScene": "Room_Mansion",
+      "cn": "面具碎片 · 灰色哀悼者(送花任务)",
+      "en": "Mask_Shard-Grey_Mourner"
+    },
+    {
+      "id": "Mask_Shard-Bretta",
+      "cat": "mask",
+      "scene": "Town",
+      "rawScene": "Room_Bretta",
+      "cn": "面具碎片 · 布蕾塔房间",
+      "en": "Mask_Shard-Bretta"
+    },
+    {
+      "id": "Vessel_Fragment-Greenpath",
+      "cat": "vessel",
+      "scene": "Fungus1_13",
+      "rawScene": "Fungus1_13",
+      "cn": "灵魂碎片 · 苍绿之径",
+      "en": "Vessel_Fragment-Greenpath"
+    },
+    {
+      "id": "Vessel_Fragment-City",
+      "cat": "vessel",
+      "scene": "Ruins2_09",
+      "rawScene": "Ruins2_09",
+      "cn": "灵魂碎片 · 泪水之城",
+      "en": "Vessel_Fragment-City"
+    },
+    {
+      "id": "Vessel_Fragment-Crossroads",
+      "cat": "vessel",
+      "scene": "Crossroads_37",
+      "rawScene": "Crossroads_37",
+      "cn": "灵魂碎片 · 遗忘十字路",
+      "en": "Vessel_Fragment-Crossroads"
+    },
+    {
+      "id": "Vessel_Fragment-Basin",
+      "cat": "vessel",
+      "scene": "Abyss_04",
+      "rawScene": "Abyss_04",
+      "cn": "灵魂碎片 · 古老盆地",
+      "en": "Vessel_Fragment-Basin"
+    },
+    {
+      "id": "Vessel_Fragment-Deepnest",
+      "cat": "vessel",
+      "scene": "Deepnest_38",
+      "rawScene": "Deepnest_38",
+      "cn": "灵魂碎片 · 深邃巢穴",
+      "en": "Vessel_Fragment-Deepnest"
+    },
+    {
+      "id": "Vessel_Fragment-Stag_Nest",
+      "cat": "vessel",
+      "scene": "Cliffs_02",
+      "rawScene": "Cliffs_03",
+      "cn": "灵魂碎片 · 鹿角虫巢穴",
+      "en": "Vessel_Fragment-Stag_Nest"
+    },
+    {
+      "id": "Charm_Notch-Shrumal_Ogres",
+      "cat": "charm",
+      "scene": "Fungus2_05",
+      "rawScene": "Fungus2_05",
+      "cn": "护符槽 · 双蘑菇巨怪",
+      "en": "Charm_Notch-Shrumal_Ogres"
+    },
+    {
+      "id": "Charm_Notch-Fog_Canyon",
+      "cat": "charm",
+      "scene": "Fungus3_28",
+      "rawScene": "Fungus3_28",
+      "cn": "护符槽 · 雾之峡谷",
+      "en": "Charm_Notch-Fog_Canyon"
+    },
+    {
+      "id": "Charm_Notch-Colosseum",
+      "cat": "charm",
+      "scene": "Deepnest_East_09",
+      "rawScene": "Room_Colosseum_01",
+      "cn": "护符槽 · 愚人斗兽场",
+      "en": "Charm_Notch-Colosseum"
+    },
+    {
+      "id": "Charm_Notch-Grimm",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Grimm_Main_Tent",
+      "cn": "护符槽 · 剧团团长格林",
+      "en": "Charm_Notch-Grimm"
+    },
+    {
+      "id": "Pale_Ore-Basin",
+      "cat": "ore",
+      "scene": "Abyss_17",
+      "rawScene": "Abyss_17",
+      "cn": "苍白矿石 · 古老盆地",
+      "en": "Pale_Ore-Basin"
+    },
+    {
+      "id": "Pale_Ore-Crystal_Peak",
+      "cat": "ore",
+      "scene": "Mines_34",
+      "rawScene": "Mines_34",
+      "cn": "苍白矿石 · 水晶山峰",
+      "en": "Pale_Ore-Crystal_Peak"
+    },
+    {
+      "id": "Pale_Ore-Nosk",
+      "cat": "ore",
+      "scene": "Deepnest_32",
+      "rawScene": "Deepnest_32",
+      "cn": "苍白矿石 · Boss 诺斯克",
+      "en": "Pale_Ore-Nosk"
+    },
+    {
+      "id": "Pale_Ore-Colosseum",
+      "cat": "ore",
+      "scene": "Deepnest_East_09",
+      "rawScene": "Room_Colosseum_01",
+      "cn": "苍白矿石 · 愚人斗兽场",
+      "en": "Pale_Ore-Colosseum"
+    },
+    {
+      "id": "Geo_Chest-False_Knight",
+      "cat": "relic",
+      "scene": "Crossroads_10",
+      "rawScene": "Crossroads_10",
+      "cn": "吉欧宝箱 · False Knight",
+      "en": "Geo_Chest-False_Knight"
+    },
+    {
+      "id": "Geo_Chest-Soul_Master",
+      "cat": "relic",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "吉欧宝箱 · 灵魂大师",
+      "en": "Geo_Chest-Soul_Master"
+    },
+    {
+      "id": "Geo_Chest-Watcher_Knights",
+      "cat": "relic",
+      "scene": "Ruins2_03",
+      "rawScene": "Ruins2_03",
+      "cn": "吉欧宝箱 · 守望者骑士",
+      "en": "Geo_Chest-Watcher_Knights"
+    },
+    {
+      "id": "Geo_Chest-Greenpath",
+      "cat": "relic",
+      "scene": "Fungus1_13",
+      "rawScene": "Fungus1_13",
+      "cn": "吉欧宝箱 · 苍绿之径",
+      "en": "Geo_Chest-Greenpath"
+    },
+    {
+      "id": "Geo_Chest-Mantis_Lords",
+      "cat": "relic",
+      "scene": "Fungus2_31",
+      "rawScene": "Fungus2_31",
+      "cn": "吉欧宝箱 · 螳螂领主",
+      "en": "Geo_Chest-Mantis_Lords"
+    },
+    {
+      "id": "Geo_Chest-Resting_Grounds",
+      "cat": "relic",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "吉欧宝箱 · 安息之地",
+      "en": "Geo_Chest-Resting_Grounds"
+    },
+    {
+      "id": "Geo_Chest-Crystal_Peak",
+      "cat": "relic",
+      "scene": "Mines_37",
+      "rawScene": "Mines_37",
+      "cn": "吉欧宝箱 · 水晶山峰",
+      "en": "Geo_Chest-Crystal_Peak"
+    },
+    {
+      "id": "Geo_Chest-Weavers_Den",
+      "cat": "relic",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_45_v02",
+      "cn": "吉欧宝箱 · 编织者巢穴",
+      "en": "Geo_Chest-Weavers_Den"
+    },
+    {
+      "id": "Geo_Chest-Junk_Pit_1",
+      "cat": "relic",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Waterways",
+      "cn": "吉欧宝箱 · 垃圾坑 1",
+      "en": "Geo_Chest-Junk_Pit_1"
+    },
+    {
+      "id": "Geo_Chest-Junk_Pit_2",
+      "cat": "relic",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Waterways",
+      "cn": "吉欧宝箱 · 垃圾坑 2",
+      "en": "Geo_Chest-Junk_Pit_2"
+    },
+    {
+      "id": "Geo_Chest-Junk_Pit_3",
+      "cat": "relic",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Waterways",
+      "cn": "吉欧宝箱 · 垃圾坑 3",
+      "en": "Geo_Chest-Junk_Pit_3"
+    },
+    {
+      "id": "Geo_Chest-Junk_Pit_5",
+      "cat": "relic",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Waterways",
+      "cn": "吉欧宝箱 · 垃圾坑 5",
+      "en": "Geo_Chest-Junk_Pit_5"
+    },
+    {
+      "id": "Lumafly_Escape-Junk_Pit_Chest_4",
+      "cat": "relic",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Waterways",
+      "cn": "特殊图鉴/收集 · 垃圾坑 Chest 4",
+      "en": "Lumafly_Escape-Junk_Pit_Chest_4"
+    },
+    {
+      "id": "Rancid_Egg-Sheo",
+      "cat": "relic",
+      "scene": "Fungus1_15",
+      "rawScene": "Fungus1_15",
+      "cn": "腐臭蛋 · Sheo",
+      "en": "Rancid_Egg-Sheo"
+    },
+    {
+      "id": "Rancid_Egg-Fungal_Core",
+      "cat": "relic",
+      "scene": "Fungus2_29",
+      "rawScene": "Fungus2_29",
+      "cn": "腐臭蛋 · 真菌荒地 Core",
+      "en": "Rancid_Egg-Fungal_Core"
+    },
+    {
+      "id": "Rancid_Egg-Queen's_Gardens",
+      "cat": "relic",
+      "scene": "Fungus3_34",
+      "rawScene": "Fungus3_34",
+      "cn": "腐臭蛋 · 王后花园",
+      "en": "Rancid_Egg-Queen's_Gardens"
+    },
+    {
+      "id": "Rancid_Egg-Blue_Lake",
+      "cat": "relic",
+      "scene": "Crossroads_50",
+      "rawScene": "Crossroads_50",
+      "cn": "腐臭蛋 · 蓝湖",
+      "en": "Rancid_Egg-Blue_Lake"
+    },
+    {
+      "id": "Rancid_Egg-Crystal_Peak_Dive_Entrance",
+      "cat": "relic",
+      "scene": "Mines_01",
+      "rawScene": "Mines_01",
+      "cn": "腐臭蛋 · 水晶山峰 Dive Entrance",
+      "en": "Rancid_Egg-Crystal_Peak_Dive_Entrance"
+    },
+    {
+      "id": "Rancid_Egg-Crystal_Peak_Dark_Room",
+      "cat": "relic",
+      "scene": "Mines_29",
+      "rawScene": "Mines_29",
+      "cn": "腐臭蛋 · 水晶山峰 Dark Room",
+      "en": "Rancid_Egg-Crystal_Peak_Dark_Room"
+    },
+    {
+      "id": "Rancid_Egg-Crystal_Peak_Tall_Room",
+      "cat": "relic",
+      "scene": "Mines_20",
+      "rawScene": "Mines_20",
+      "cn": "腐臭蛋 · 水晶山峰 Tall Room",
+      "en": "Rancid_Egg-Crystal_Peak_Tall_Room"
+    },
+    {
+      "id": "Rancid_Egg-City_of_Tears_Left",
+      "cat": "relic",
+      "scene": "Ruins1_05c",
+      "rawScene": "Ruins1_05c",
+      "cn": "腐臭蛋 · 泪水之城 Left",
+      "en": "Rancid_Egg-City_of_Tears_Left"
+    },
+    {
+      "id": "Rancid_Egg-City_of_Tears_Pleasure_House",
+      "cat": "relic",
+      "scene": "Ruins_Elevator",
+      "rawScene": "Ruins_Elevator",
+      "cn": "腐臭蛋 · 泪水之城 欢乐之屋",
+      "en": "Rancid_Egg-City_of_Tears_Pleasure_House"
+    },
+    {
+      "id": "Rancid_Egg-Beast's_Den",
+      "cat": "relic",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "腐臭蛋 · 野兽巢穴",
+      "en": "Rancid_Egg-Beast's_Den"
+    },
+    {
+      "id": "Rancid_Egg-Dark_Deepnest",
+      "cat": "relic",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_39",
+      "cn": "腐臭蛋 · Dark 深邃巢穴",
+      "en": "Rancid_Egg-Dark_Deepnest"
+    },
+    {
+      "id": "Rancid_Egg-Weaver's_Den",
+      "cat": "relic",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_45_v02",
+      "cn": "腐臭蛋 · 编织者巢穴",
+      "en": "Rancid_Egg-Weaver's_Den"
+    },
+    {
+      "id": "Rancid_Egg-Near_Quick_Slash",
+      "cat": "relic",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_14",
+      "cn": "腐臭蛋 · Near Quick Slash",
+      "en": "Rancid_Egg-Near_Quick_Slash"
+    },
+    {
+      "id": "Rancid_Egg-Upper_Kingdom's_Edge",
+      "cat": "relic",
+      "scene": "Deepnest_East_07",
+      "rawScene": "Deepnest_East_07",
+      "cn": "腐臭蛋 · Upper 王国边缘",
+      "en": "Rancid_Egg-Upper_Kingdom's_Edge"
+    },
+    {
+      "id": "Rancid_Egg-Waterways_East",
+      "cat": "relic",
+      "scene": "Waterways_07",
+      "rawScene": "Waterways_07",
+      "cn": "腐臭蛋 · 皇家水道 East",
+      "en": "Rancid_Egg-Waterways_East"
+    },
+    {
+      "id": "Rancid_Egg-Waterways_Main",
+      "cat": "relic",
+      "scene": "Waterways_02",
+      "rawScene": "Waterways_02",
+      "cn": "腐臭蛋 · 皇家水道 Main",
+      "en": "Rancid_Egg-Waterways_Main"
+    },
+    {
+      "id": "Rancid_Egg-Waterways_West_Bluggsac",
+      "cat": "relic",
+      "scene": "Waterways_04",
+      "rawScene": "Waterways_04",
+      "cn": "腐臭蛋 · 皇家水道 West Bluggsac",
+      "en": "Rancid_Egg-Waterways_West_Bluggsac"
+    },
+    {
+      "id": "Rancid_Egg-Waterways_West_Pickup",
+      "cat": "relic",
+      "scene": "Waterways_04b",
+      "rawScene": "Waterways_04b",
+      "cn": "腐臭蛋 · 皇家水道 West Pickup",
+      "en": "Rancid_Egg-Waterways_West_Pickup"
+    },
+    {
+      "id": "Rancid_Egg-Tuk_Defender's_Crest",
+      "cat": "relic",
+      "scene": "Waterways_03",
+      "rawScene": "Waterways_03",
+      "cn": "腐臭蛋 · Tuk Defender's Crest",
+      "en": "Rancid_Egg-Tuk_Defender's_Crest"
+    },
+    {
+      "id": "Wanderer's_Journal-Cliffs",
+      "cat": "relic",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "漫游者日记 (卖200吉欧) · 呼啸悬崖",
+      "en": "Wanderer's_Journal-Cliffs"
+    },
+    {
+      "id": "Wanderer's_Journal-Greenpath_Stag",
+      "cat": "relic",
+      "scene": "Fungus1_22",
+      "rawScene": "Fungus1_22",
+      "cn": "漫游者日记 (卖200吉欧) · 苍绿之径 Stag",
+      "en": "Wanderer's_Journal-Greenpath_Stag"
+    },
+    {
+      "id": "Wanderer's_Journal-Greenpath_Lower",
+      "cat": "relic",
+      "scene": "Fungus1_11",
+      "rawScene": "Fungus1_11",
+      "cn": "漫游者日记 (卖200吉欧) · 苍绿之径 Lower",
+      "en": "Wanderer's_Journal-Greenpath_Lower"
+    },
+    {
+      "id": "Wanderer's_Journal-Fungal_Wastes_Thorns_Gauntlet",
+      "cat": "relic",
+      "scene": "Fungus2_04",
+      "rawScene": "Fungus2_04",
+      "cn": "漫游者日记 (卖200吉欧) · 真菌荒地 Thorns Gauntlet",
+      "en": "Wanderer's_Journal-Fungal_Wastes_Thorns_Gauntlet"
+    },
+    {
+      "id": "Wanderer's_Journal-Above_Mantis_Village",
+      "cat": "relic",
+      "scene": "Fungus2_17",
+      "rawScene": "Fungus2_17",
+      "cn": "漫游者日记 (卖200吉欧) · Above 螳螂村",
+      "en": "Wanderer's_Journal-Above_Mantis_Village"
+    },
+    {
+      "id": "Wanderer's_Journal-Crystal_Peak_Crawlers",
+      "cat": "relic",
+      "scene": "Mines_20",
+      "rawScene": "Mines_20",
+      "cn": "漫游者日记 (卖200吉欧) · 水晶山峰 Crawlers",
+      "en": "Wanderer's_Journal-Crystal_Peak_Crawlers"
+    },
+    {
+      "id": "Wanderer's_Journal-Resting_Grounds_Catacombs",
+      "cat": "relic",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "漫游者日记 (卖200吉欧) · 安息之地 Catacombs",
+      "en": "Wanderer's_Journal-Resting_Grounds_Catacombs"
+    },
+    {
+      "id": "Wanderer's_Journal-King's_Station",
+      "cat": "relic",
+      "scene": "Ruins2_05",
+      "rawScene": "Ruins2_05",
+      "cn": "漫游者日记 (卖200吉欧) · 国王驿站",
+      "en": "Wanderer's_Journal-King's_Station"
+    },
+    {
+      "id": "Wanderer's_Journal-Pleasure_House",
+      "cat": "relic",
+      "scene": "Ruins_Elevator",
+      "rawScene": "Ruins_Elevator",
+      "cn": "漫游者日记 (卖200吉欧) · 欢乐之屋",
+      "en": "Wanderer's_Journal-Pleasure_House"
+    },
+    {
+      "id": "Wanderer's_Journal-City_Storerooms",
+      "cat": "relic",
+      "scene": "Ruins1_28",
+      "rawScene": "Ruins1_28",
+      "cn": "漫游者日记 (卖200吉欧) · 城市仓库",
+      "en": "Wanderer's_Journal-City_Storerooms"
+    },
+    {
+      "id": "Wanderer's_Journal-Ancient_Basin",
+      "cat": "relic",
+      "scene": "Abyss_02",
+      "rawScene": "Abyss_02",
+      "cn": "漫游者日记 (卖200吉欧) · 古老盆地",
+      "en": "Wanderer's_Journal-Ancient_Basin"
+    },
+    {
+      "id": "Wanderer's_Journal-Kingdom's_Edge_Entrance",
+      "cat": "relic",
+      "scene": "Deepnest_East_07",
+      "rawScene": "Deepnest_East_07",
+      "cn": "漫游者日记 (卖200吉欧) · 王国边缘 Entrance",
+      "en": "Wanderer's_Journal-Kingdom's_Edge_Entrance"
+    },
+    {
+      "id": "Wanderer's_Journal-Kingdom's_Edge_Camp",
+      "cat": "relic",
+      "scene": "Deepnest_East_13",
+      "rawScene": "Deepnest_East_13",
+      "cn": "漫游者日记 (卖200吉欧) · 王国边缘 Camp",
+      "en": "Wanderer's_Journal-Kingdom's_Edge_Camp"
+    },
+    {
+      "id": "Wanderer's_Journal-Kingdom's_Edge_Requires_Dive",
+      "cat": "relic",
+      "scene": "Deepnest_East_18",
+      "rawScene": "Deepnest_East_18",
+      "cn": "漫游者日记 (卖200吉欧) · 王国边缘 Requires Dive",
+      "en": "Wanderer's_Journal-Kingdom's_Edge_Requires_Dive"
+    },
+    {
+      "id": "Hallownest_Seal-Crossroads_Well",
+      "cat": "relic",
+      "scene": "Crossroads_01",
+      "rawScene": "Crossroads_01",
+      "cn": "圣巢印章 (卖450吉欧) · 遗忘十字路 Well",
+      "en": "Hallownest_Seal-Crossroads_Well"
+    },
+    {
+      "id": "Hallownest_Seal-Greenpath",
+      "cat": "relic",
+      "scene": "Fungus1_10",
+      "rawScene": "Fungus1_10",
+      "cn": "圣巢印章 (卖450吉欧) · 苍绿之径",
+      "en": "Hallownest_Seal-Greenpath"
+    },
+    {
+      "id": "Hallownest_Seal-Fog_Canyon_West",
+      "cat": "relic",
+      "scene": "Fungus3_30",
+      "rawScene": "Fungus3_30",
+      "cn": "圣巢印章 (卖450吉欧) · 雾之峡谷 West",
+      "en": "Hallownest_Seal-Fog_Canyon_West"
+    },
+    {
+      "id": "Hallownest_Seal-Fog_Canyon_East",
+      "cat": "relic",
+      "scene": "Fungus3_26",
+      "rawScene": "Fungus3_26",
+      "cn": "圣巢印章 (卖450吉欧) · 雾之峡谷 East",
+      "en": "Hallownest_Seal-Fog_Canyon_East"
+    },
+    {
+      "id": "Hallownest_Seal-Queen's_Station",
+      "cat": "relic",
+      "scene": "Fungus2_34",
+      "rawScene": "Fungus2_34",
+      "cn": "圣巢印章 (卖450吉欧) · 王后驿站",
+      "en": "Hallownest_Seal-Queen's_Station"
+    },
+    {
+      "id": "Hallownest_Seal-Fungal_Wastes_Sporgs",
+      "cat": "relic",
+      "scene": "Fungus2_03",
+      "rawScene": "Fungus2_03",
+      "cn": "圣巢印章 (卖450吉欧) · 真菌荒地 Sporgs",
+      "en": "Hallownest_Seal-Fungal_Wastes_Sporgs"
+    },
+    {
+      "id": "Hallownest_Seal-Mantis_Lords",
+      "cat": "relic",
+      "scene": "Fungus2_31",
+      "rawScene": "Fungus2_31",
+      "cn": "圣巢印章 (卖450吉欧) · 螳螂领主",
+      "en": "Hallownest_Seal-Mantis_Lords"
+    },
+    {
+      "id": "Hallownest_Seal-Resting_Grounds_Catacombs",
+      "cat": "relic",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "圣巢印章 (卖450吉欧) · 安息之地 Catacombs",
+      "en": "Hallownest_Seal-Resting_Grounds_Catacombs"
+    },
+    {
+      "id": "Hallownest_Seal-King's_Station",
+      "cat": "relic",
+      "scene": "Ruins2_08",
+      "rawScene": "Ruins2_08",
+      "cn": "圣巢印章 (卖450吉欧) · 国王驿站",
+      "en": "Hallownest_Seal-King's_Station"
+    },
+    {
+      "id": "Hallownest_Seal-City_Rafters",
+      "cat": "relic",
+      "scene": "Ruins1_03",
+      "rawScene": "Ruins1_03",
+      "cn": "圣巢印章 (卖450吉欧) · 泪水之城 Rafters",
+      "en": "Hallownest_Seal-City_Rafters"
+    },
+    {
+      "id": "Hallownest_Seal-Soul_Sanctum",
+      "cat": "relic",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "圣巢印章 (卖450吉欧) · 灵魂圣所",
+      "en": "Hallownest_Seal-Soul_Sanctum"
+    },
+    {
+      "id": "Hallownest_Seal-Watcher_Knight",
+      "cat": "relic",
+      "scene": "Ruins2_03",
+      "rawScene": "Ruins2_03",
+      "cn": "圣巢印章 (卖450吉欧) · Watcher Knight",
+      "en": "Hallownest_Seal-Watcher_Knight"
+    },
+    {
+      "id": "Hallownest_Seal-Deepnest_By_Mantis_Lords",
+      "cat": "relic",
+      "scene": "Deepnest_16",
+      "rawScene": "Deepnest_16",
+      "cn": "圣巢印章 (卖450吉欧) · 深邃巢穴 By 螳螂领主",
+      "en": "Hallownest_Seal-Deepnest_By_Mantis_Lords"
+    },
+    {
+      "id": "Hallownest_Seal-Beast's_Den",
+      "cat": "relic",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "圣巢印章 (卖450吉欧) · 野兽巢穴",
+      "en": "Hallownest_Seal-Beast's_Den"
+    },
+    {
+      "id": "Hallownest_Seal-Queen's_Gardens",
+      "cat": "relic",
+      "scene": "Fungus3_48",
+      "rawScene": "Fungus3_48",
+      "cn": "圣巢印章 (卖450吉欧) · 王后花园",
+      "en": "Hallownest_Seal-Queen's_Gardens"
+    },
+    {
+      "id": "King's_Idol-Cliffs",
+      "cat": "relic",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "国王神像 (卖800吉欧) · 呼啸悬崖",
+      "en": "King's_Idol-Cliffs"
+    },
+    {
+      "id": "King's_Idol-Crystal_Peak",
+      "cat": "relic",
+      "scene": "Mines_30",
+      "rawScene": "Mines_30",
+      "cn": "国王神像 (卖800吉欧) · 水晶山峰",
+      "en": "King's_Idol-Crystal_Peak"
+    },
+    {
+      "id": "King's_Idol-Glade_of_Hope",
+      "cat": "relic",
+      "scene": "RestingGrounds_08",
+      "rawScene": "RestingGrounds_08",
+      "cn": "国王神像 (卖800吉欧) · Glade of Hope",
+      "en": "King's_Idol-Glade_of_Hope"
+    },
+    {
+      "id": "King's_Idol-Dung_Defender",
+      "cat": "relic",
+      "scene": "Waterways_15",
+      "rawScene": "Waterways_15",
+      "cn": "国王神像 (卖800吉欧) · 粪虫防御者",
+      "en": "King's_Idol-Dung_Defender"
+    },
+    {
+      "id": "King's_Idol-Great_Hopper",
+      "cat": "relic",
+      "scene": "Deepnest_East_08",
+      "rawScene": "Deepnest_East_08",
+      "cn": "国王神像 (卖800吉欧) · Great Hopper",
+      "en": "King's_Idol-Great_Hopper"
+    },
+    {
+      "id": "King's_Idol-Pale_Lurker",
+      "cat": "relic",
+      "scene": "GG_Lurker",
+      "rawScene": "GG_Lurker",
+      "cn": "国王神像 (卖800吉欧) · 苍白潜伏者",
+      "en": "King's_Idol-Pale_Lurker"
+    },
+    {
+      "id": "King's_Idol-Deepnest",
+      "cat": "relic",
+      "scene": "Deepnest_33",
+      "rawScene": "Deepnest_33",
+      "cn": "国王神像 (卖800吉欧) · 深邃巢穴",
+      "en": "King's_Idol-Deepnest"
+    },
+    {
+      "id": "Arcane_Egg-Lifeblood_Core",
+      "cat": "relic",
+      "scene": "Abyss_08",
+      "rawScene": "Abyss_08",
+      "cn": "神秘蛋 (卖1200吉欧) · Lifeblood Core",
+      "en": "Arcane_Egg-Lifeblood_Core"
+    },
+    {
+      "id": "Arcane_Egg-Shade_Cloak",
+      "cat": "relic",
+      "scene": "Abyss_10",
+      "rawScene": "Abyss_10",
+      "cn": "神秘蛋 (卖1200吉欧) · Shade Cloak",
+      "en": "Arcane_Egg-Shade_Cloak"
+    },
+    {
+      "id": "Arcane_Egg-Birthplace",
+      "cat": "relic",
+      "scene": "Abyss_06_Core",
+      "rawScene": "Abyss_15",
+      "cn": "神秘蛋 (卖1200吉欧) · 深渊出生地",
+      "en": "Arcane_Egg-Birthplace"
+    },
+    {
+      "id": "Whispering_Root-Crossroads",
+      "cat": "root",
+      "scene": "Crossroads_07",
+      "rawScene": "Crossroads_07",
+      "cn": "低语之根 (梦树) · 遗忘十字路",
+      "en": "Whispering_Root-Crossroads"
+    },
+    {
+      "id": "Whispering_Root-Greenpath",
+      "cat": "root",
+      "scene": "Fungus1_13",
+      "rawScene": "Fungus1_13",
+      "cn": "低语之根 (梦树) · 苍绿之径",
+      "en": "Whispering_Root-Greenpath"
+    },
+    {
+      "id": "Whispering_Root-Leg_Eater",
+      "cat": "root",
+      "scene": "Fungus2_33",
+      "rawScene": "Fungus2_33",
+      "cn": "低语之根 (梦树) · 食腿者旁",
+      "en": "Whispering_Root-Leg_Eater"
+    },
+    {
+      "id": "Whispering_Root-Mantis_Village",
+      "cat": "root",
+      "scene": "Fungus2_17",
+      "rawScene": "Fungus2_17",
+      "cn": "低语之根 (梦树) · 螳螂村",
+      "en": "Whispering_Root-Mantis_Village"
+    },
+    {
+      "id": "Whispering_Root-Deepnest",
+      "cat": "root",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_39",
+      "cn": "低语之根 (梦树) · 深邃巢穴",
+      "en": "Whispering_Root-Deepnest"
+    },
+    {
+      "id": "Whispering_Root-Queens_Gardens",
+      "cat": "root",
+      "scene": "Fungus3_11",
+      "rawScene": "Fungus3_11",
+      "cn": "低语之根 (梦树) · 王后花园",
+      "en": "Whispering_Root-Queens_Gardens"
+    },
+    {
+      "id": "Whispering_Root-Kingdoms_Edge",
+      "cat": "root",
+      "scene": "Deepnest_East_07",
+      "rawScene": "Deepnest_East_07",
+      "cn": "低语之根 (梦树) · 王国边缘",
+      "en": "Whispering_Root-Kingdoms_Edge"
+    },
+    {
+      "id": "Whispering_Root-Waterways",
+      "cat": "root",
+      "scene": "Abyss_01",
+      "rawScene": "Abyss_01",
+      "cn": "低语之根 (梦树) · 皇家水道",
+      "en": "Whispering_Root-Waterways"
+    },
+    {
+      "id": "Whispering_Root-City",
+      "cat": "root",
+      "scene": "Ruins1_17",
+      "rawScene": "Ruins1_17",
+      "cn": "低语之根 (梦树) · 泪水之城",
+      "en": "Whispering_Root-City"
+    },
+    {
+      "id": "Whispering_Root-Resting_Grounds",
+      "cat": "root",
+      "scene": "RestingGrounds_05",
+      "rawScene": "RestingGrounds_05",
+      "cn": "低语之根 (梦树) · 安息之地",
+      "en": "Whispering_Root-Resting_Grounds"
+    },
+    {
+      "id": "Whispering_Root-Spirits_Glade",
+      "cat": "root",
+      "scene": "RestingGrounds_08",
+      "rawScene": "RestingGrounds_08",
+      "cn": "低语之根 (梦树) · 灵魂沼地",
+      "en": "Whispering_Root-Spirits_Glade"
+    },
+    {
+      "id": "Whispering_Root-Crystal_Peak",
+      "cat": "root",
+      "scene": "Mines_23",
+      "rawScene": "Mines_23",
+      "cn": "低语之根 (梦树) · 水晶山峰",
+      "en": "Whispering_Root-Crystal_Peak"
+    },
+    {
+      "id": "Whispering_Root-Howling_Cliffs",
+      "cat": "root",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "低语之根 (梦树) · 呼啸悬崖",
+      "en": "Whispering_Root-Howling_Cliffs"
+    },
+    {
+      "id": "Whispering_Root-Ancestral_Mound",
+      "cat": "root",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "低语之根 (梦树) · 先祖山丘",
+      "en": "Whispering_Root-Ancestral_Mound"
+    },
+    {
+      "id": "Whispering_Root-Hive",
+      "cat": "root",
+      "scene": "Hive_02",
+      "rawScene": "Hive_02",
+      "cn": "低语之根 (梦树) · 蜂巢",
+      "en": "Whispering_Root-Hive"
+    },
+    {
+      "id": "Boss_Essence-Elder_Hu",
+      "cat": "boss",
+      "scene": "Fungus2_32",
+      "rawScene": "Fungus2_32",
+      "cn": "梦境战士 · 胡长老",
+      "en": "Boss_Essence-Elder_Hu"
+    },
+    {
+      "id": "Boss_Essence-Xero",
+      "cat": "boss",
+      "scene": "RestingGrounds_02",
+      "rawScene": "RestingGrounds_02",
+      "cn": "梦境战士 · 泽若",
+      "en": "Boss_Essence-Xero"
+    },
+    {
+      "id": "Boss_Essence-Gorb",
+      "cat": "boss",
+      "scene": "Cliffs_02",
+      "rawScene": "Cliffs_02",
+      "cn": "梦境战士 · 戈布",
+      "en": "Boss_Essence-Gorb"
+    },
+    {
+      "id": "Boss_Essence-Marmu",
+      "cat": "boss",
+      "scene": "Fungus3_40",
+      "rawScene": "Fungus3_40",
+      "cn": "梦境战士 · 马穆",
+      "en": "Boss_Essence-Marmu"
+    },
+    {
+      "id": "Boss_Essence-No_Eyes",
+      "cat": "boss",
+      "scene": "Fungus1_37",
+      "rawScene": "Fungus1_35",
+      "cn": "梦境战士 · 无眼",
+      "en": "Boss_Essence-No_Eyes"
+    },
+    {
+      "id": "Boss_Essence-Galien",
+      "cat": "boss",
+      "scene": "Deepnest_40",
+      "rawScene": "Deepnest_40",
+      "cn": "梦境战士 · 加利安",
+      "en": "Boss_Essence-Galien"
+    },
+    {
+      "id": "Boss_Essence-Markoth",
+      "cat": "boss",
+      "scene": "Deepnest_East_10",
+      "rawScene": "Deepnest_East_10",
+      "cn": "梦境战士 · 马科斯",
+      "en": "Boss_Essence-Markoth"
+    },
+    {
+      "id": "Boss_Essence-Failed_Champion",
+      "cat": "boss",
+      "scene": "Crossroads_10",
+      "rawScene": "Crossroads_10",
+      "cn": "梦境 Boss · 失败冠军",
+      "en": "Boss_Essence-Failed_Champion"
+    },
+    {
+      "id": "Boss_Essence-Soul_Tyrant",
+      "cat": "boss",
+      "scene": "Ruins1_24",
+      "rawScene": "Ruins1_24",
+      "cn": "梦境 Boss · 灵魂暴君",
+      "en": "Boss_Essence-Soul_Tyrant"
+    },
+    {
+      "id": "Boss_Essence-Lost_Kin",
+      "cat": "boss",
+      "scene": "Abyss_19",
+      "rawScene": "Abyss_19",
+      "cn": "梦境 Boss · 失落近亲",
+      "en": "Boss_Essence-Lost_Kin"
+    },
+    {
+      "id": "Boss_Essence-White_Defender",
+      "cat": "boss",
+      "scene": "Waterways_15",
+      "rawScene": "Waterways_15",
+      "cn": "梦境 Boss · 白色防御者",
+      "en": "Boss_Essence-White_Defender"
+    },
+    {
+      "id": "Boss_Essence-Grey_Prince_Zote",
+      "cat": "boss",
+      "scene": "Town",
+      "rawScene": "Room_Bretta",
+      "cn": "梦境 Boss · 灰色王子左特",
+      "en": "Boss_Essence-Grey_Prince_Zote"
+    },
+    {
+      "id": "Grub-Crossroads_Acid",
+      "cat": "grub",
+      "scene": "Crossroads_35",
+      "rawScene": "Crossroads_35",
+      "cn": "幼虫 (毛毛虫) · 遗忘十字路 Acid",
+      "en": "Grub-Crossroads_Acid"
+    },
+    {
+      "id": "Grub-Crossroads_Center",
+      "cat": "grub",
+      "scene": "Crossroads_05",
+      "rawScene": "Crossroads_05",
+      "cn": "幼虫 (毛毛虫) · 遗忘十字路 Center",
+      "en": "Grub-Crossroads_Center"
+    },
+    {
+      "id": "Grub-Crossroads_Stag",
+      "cat": "grub",
+      "scene": "Crossroads_03",
+      "rawScene": "Crossroads_03",
+      "cn": "幼虫 (毛毛虫) · 遗忘十字路 Stag",
+      "en": "Grub-Crossroads_Stag"
+    },
+    {
+      "id": "Grub-Crossroads_Spike",
+      "cat": "grub",
+      "scene": "Crossroads_31",
+      "rawScene": "Crossroads_31",
+      "cn": "幼虫 (毛毛虫) · 遗忘十字路 Spike",
+      "en": "Grub-Crossroads_Spike"
+    },
+    {
+      "id": "Grub-Crossroads_Guarded",
+      "cat": "grub",
+      "scene": "Crossroads_48",
+      "rawScene": "Crossroads_48",
+      "cn": "幼虫 (毛毛虫) · 遗忘十字路 Guarded",
+      "en": "Grub-Crossroads_Guarded"
+    },
+    {
+      "id": "Grub-Greenpath_Cornifer",
+      "cat": "grub",
+      "scene": "Fungus1_06",
+      "rawScene": "Fungus1_06",
+      "cn": "幼虫 (毛毛虫) · 苍绿之径 Cornifer",
+      "en": "Grub-Greenpath_Cornifer"
+    },
+    {
+      "id": "Grub-Greenpath_Journal",
+      "cat": "grub",
+      "scene": "Fungus1_07",
+      "rawScene": "Fungus1_07",
+      "cn": "幼虫 (毛毛虫) · 苍绿之径 Journal",
+      "en": "Grub-Greenpath_Journal"
+    },
+    {
+      "id": "Grub-Greenpath_MMC",
+      "cat": "grub",
+      "scene": "Fungus1_13",
+      "rawScene": "Fungus1_13",
+      "cn": "幼虫 (毛毛虫) · 苍绿之径 MMC",
+      "en": "Grub-Greenpath_MMC"
+    },
+    {
+      "id": "Grub-Greenpath_Stag",
+      "cat": "grub",
+      "scene": "Fungus1_21",
+      "rawScene": "Fungus1_21",
+      "cn": "幼虫 (毛毛虫) · 苍绿之径 Stag",
+      "en": "Grub-Greenpath_Stag"
+    },
+    {
+      "id": "Grub-Fog_Canyon",
+      "cat": "grub",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_47",
+      "cn": "幼虫 (毛毛虫) · 雾之峡谷",
+      "en": "Grub-Fog_Canyon"
+    },
+    {
+      "id": "Grub-Fungal_Bouncy",
+      "cat": "grub",
+      "scene": "Fungus2_18",
+      "rawScene": "Fungus2_18",
+      "cn": "幼虫 (毛毛虫) · 真菌荒地 Bouncy",
+      "en": "Grub-Fungal_Bouncy"
+    },
+    {
+      "id": "Grub-Fungal_Spore_Shroom",
+      "cat": "grub",
+      "scene": "Fungus2_20",
+      "rawScene": "Fungus2_20",
+      "cn": "幼虫 (毛毛虫) · 真菌荒地 Spore Shroom",
+      "en": "Grub-Fungal_Spore_Shroom"
+    },
+    {
+      "id": "Grub-Deepnest_Mimic",
+      "cat": "grub",
+      "scene": "Deepnest_36",
+      "rawScene": "Deepnest_36",
+      "cn": "幼虫 (毛毛虫) · 深邃巢穴 Mimic",
+      "en": "Grub-Deepnest_Mimic"
+    },
+    {
+      "id": "Grub-Deepnest_Nosk",
+      "cat": "grub",
+      "scene": "Deepnest_31",
+      "rawScene": "Deepnest_31",
+      "cn": "幼虫 (毛毛虫) · 深邃巢穴 Boss 诺斯克",
+      "en": "Grub-Deepnest_Nosk"
+    },
+    {
+      "id": "Grub-Deepnest_Spike",
+      "cat": "grub",
+      "scene": "Deepnest_03",
+      "rawScene": "Deepnest_03",
+      "cn": "幼虫 (毛毛虫) · 深邃巢穴 Spike",
+      "en": "Grub-Deepnest_Spike"
+    },
+    {
+      "id": "Grub-Dark_Deepnest",
+      "cat": "grub",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_39",
+      "cn": "幼虫 (毛毛虫) · Dark 深邃巢穴",
+      "en": "Grub-Dark_Deepnest"
+    },
+    {
+      "id": "Grub-Beast's_Den",
+      "cat": "grub",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "幼虫 (毛毛虫) · 野兽巢穴",
+      "en": "Grub-Beast's_Den"
+    },
+    {
+      "id": "Grub-Kingdom's_Edge_Oro",
+      "cat": "grub",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_14",
+      "cn": "幼虫 (毛毛虫) · 王国边缘 Oro",
+      "en": "Grub-Kingdom's_Edge_Oro"
+    },
+    {
+      "id": "Grub-Kingdom's_Edge_Camp",
+      "cat": "grub",
+      "scene": "Deepnest_East_11",
+      "rawScene": "Deepnest_East_11",
+      "cn": "幼虫 (毛毛虫) · 王国边缘 Camp",
+      "en": "Grub-Kingdom's_Edge_Camp"
+    },
+    {
+      "id": "Grub-Hive_External",
+      "cat": "grub",
+      "scene": "Hive_03",
+      "rawScene": "Hive_03",
+      "cn": "幼虫 (毛毛虫) · 蜂巢 External",
+      "en": "Grub-Hive_External"
+    },
+    {
+      "id": "Grub-Hive_Internal",
+      "cat": "grub",
+      "scene": "Hive_04",
+      "rawScene": "Hive_04",
+      "cn": "幼虫 (毛毛虫) · 蜂巢 Internal",
+      "en": "Grub-Hive_Internal"
+    },
+    {
+      "id": "Grub-Basin_Requires_Wings",
+      "cat": "grub",
+      "scene": "Abyss_19",
+      "rawScene": "Abyss_19",
+      "cn": "幼虫 (毛毛虫) · 古老盆地 Requires Wings",
+      "en": "Grub-Basin_Requires_Wings"
+    },
+    {
+      "id": "Grub-Basin_Requires_Dive",
+      "cat": "grub",
+      "scene": "Abyss_17",
+      "rawScene": "Abyss_17",
+      "cn": "幼虫 (毛毛虫) · 古老盆地 Requires Dive",
+      "en": "Grub-Basin_Requires_Dive"
+    },
+    {
+      "id": "Grub-Waterways_Main",
+      "cat": "grub",
+      "scene": "Waterways_04",
+      "rawScene": "Waterways_04",
+      "cn": "幼虫 (毛毛虫) · 皇家水道 Main",
+      "en": "Grub-Waterways_Main"
+    },
+    {
+      "id": "Grub-Isma's_Grove",
+      "cat": "grub",
+      "scene": "Waterways_13",
+      "rawScene": "Waterways_13",
+      "cn": "幼虫 (毛毛虫) · 伊斯玛的树林",
+      "en": "Grub-Isma's_Grove"
+    },
+    {
+      "id": "Grub-Waterways_Requires_Tram",
+      "cat": "grub",
+      "scene": "Waterways_14",
+      "rawScene": "Waterways_14",
+      "cn": "幼虫 (毛毛虫) · 皇家水道 Requires Tram",
+      "en": "Grub-Waterways_Requires_Tram"
+    },
+    {
+      "id": "Grub-City_of_Tears_Left",
+      "cat": "grub",
+      "scene": "Ruins1_05",
+      "rawScene": "Ruins1_05",
+      "cn": "幼虫 (毛毛虫) · 泪水之城 Left",
+      "en": "Grub-City_of_Tears_Left"
+    },
+    {
+      "id": "Grub-Soul_Sanctum",
+      "cat": "grub",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "幼虫 (毛毛虫) · 灵魂圣所",
+      "en": "Grub-Soul_Sanctum"
+    },
+    {
+      "id": "Grub-Watcher's_Spire",
+      "cat": "grub",
+      "scene": "Ruins2_03",
+      "rawScene": "Ruins2_03",
+      "cn": "幼虫 (毛毛虫) · Watcher's Spire",
+      "en": "Grub-Watcher's_Spire"
+    },
+    {
+      "id": "Grub-City_of_Tears_Guarded",
+      "cat": "grub",
+      "scene": "Ruins2_04",
+      "rawScene": "Ruins_House_01",
+      "cn": "幼虫 (毛毛虫) · 泪水之城 Guarded",
+      "en": "Grub-City_of_Tears_Guarded"
+    },
+    {
+      "id": "Grub-King's_Station",
+      "cat": "grub",
+      "scene": "Ruins2_07",
+      "rawScene": "Ruins2_07",
+      "cn": "幼虫 (毛毛虫) · 国王驿站",
+      "en": "Grub-King's_Station"
+    },
+    {
+      "id": "Grub-Resting_Grounds",
+      "cat": "grub",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "幼虫 (毛毛虫) · 安息之地",
+      "en": "Grub-Resting_Grounds"
+    },
+    {
+      "id": "Grub-Crystal_Peak_Below_Chest",
+      "cat": "grub",
+      "scene": "Mines_04",
+      "rawScene": "Mines_04",
+      "cn": "幼虫 (毛毛虫) · 水晶山峰 Below Chest",
+      "en": "Grub-Crystal_Peak_Below_Chest"
+    },
+    {
+      "id": "Grub-Crystallized_Mound",
+      "cat": "grub",
+      "scene": "Mines_28",
+      "rawScene": "Mines_35",
+      "cn": "幼虫 (毛毛虫) · 结晶山丘",
+      "en": "Grub-Crystallized_Mound"
+    },
+    {
+      "id": "Grub-Crystal_Peak_Spike",
+      "cat": "grub",
+      "scene": "Mines_03",
+      "rawScene": "Mines_03",
+      "cn": "幼虫 (毛毛虫) · 水晶山峰 Spike",
+      "en": "Grub-Crystal_Peak_Spike"
+    },
+    {
+      "id": "Grub-Crystal_Peak_Mimic",
+      "cat": "grub",
+      "scene": "Mines_16",
+      "rawScene": "Mines_16",
+      "cn": "幼虫 (毛毛虫) · 水晶山峰 Mimic",
+      "en": "Grub-Crystal_Peak_Mimic"
+    },
+    {
+      "id": "Grub-Crystal_Peak_Crushers",
+      "cat": "grub",
+      "scene": "Mines_19",
+      "rawScene": "Mines_19",
+      "cn": "幼虫 (毛毛虫) · 水晶山峰 Crushers",
+      "en": "Grub-Crystal_Peak_Crushers"
+    },
+    {
+      "id": "Grub-Crystal_Heart",
+      "cat": "grub",
+      "scene": "Mines_31",
+      "rawScene": "Mines_31",
+      "cn": "幼虫 (毛毛虫) · Crystal Heart",
+      "en": "Grub-Crystal_Heart"
+    },
+    {
+      "id": "Grub-Hallownest_Crown",
+      "cat": "grub",
+      "scene": "Mines_24",
+      "rawScene": "Mines_24",
+      "cn": "幼虫 (毛毛虫) · 圣巢之冠",
+      "en": "Grub-Hallownest_Crown"
+    },
+    {
+      "id": "Grub-Howling_Cliffs",
+      "cat": "grub",
+      "scene": "Fungus1_28",
+      "rawScene": "Fungus1_28",
+      "cn": "幼虫 (毛毛虫) · 呼啸悬崖",
+      "en": "Grub-Howling_Cliffs"
+    },
+    {
+      "id": "Grub-Queen's_Gardens_Stag",
+      "cat": "grub",
+      "scene": "Fungus3_10",
+      "rawScene": "Fungus3_10",
+      "cn": "幼虫 (毛毛虫) · 王后花园 Stag",
+      "en": "Grub-Queen's_Gardens_Stag"
+    },
+    {
+      "id": "Grub-Queen's_Gardens_Marmu",
+      "cat": "grub",
+      "scene": "Fungus3_48",
+      "rawScene": "Fungus3_48",
+      "cn": "幼虫 (毛毛虫) · 王后花园 Marmu",
+      "en": "Grub-Queen's_Gardens_Marmu"
+    },
+    {
+      "id": "Grub-Queen's_Gardens_Top",
+      "cat": "grub",
+      "scene": "Fungus3_22",
+      "rawScene": "Fungus3_22",
+      "cn": "幼虫 (毛毛虫) · 王后花园 Top",
+      "en": "Grub-Queen's_Gardens_Top"
+    },
+    {
+      "id": "Grub-Collector_1",
+      "cat": "grub",
+      "scene": "Ruins2_11",
+      "rawScene": "Ruins2_11",
+      "cn": "幼虫 (毛毛虫) · Collector 1",
+      "en": "Grub-Collector_1"
+    },
+    {
+      "id": "Grub-Collector_2",
+      "cat": "grub",
+      "scene": "Ruins2_11",
+      "rawScene": "Ruins2_11",
+      "cn": "幼虫 (毛毛虫) · Collector 2",
+      "en": "Grub-Collector_2"
+    },
+    {
+      "id": "Grub-Collector_3",
+      "cat": "grub",
+      "scene": "Ruins2_11",
+      "rawScene": "Ruins2_11",
+      "cn": "幼虫 (毛毛虫) · Collector 3",
+      "en": "Grub-Collector_3"
+    },
+    {
+      "id": "Mimic_Grub-Deepnest_1",
+      "cat": "grub",
+      "scene": "Deepnest_36",
+      "rawScene": "Deepnest_36",
+      "cn": "拟态幼虫 (假虫小心!) · 深邃巢穴 1",
+      "en": "Mimic_Grub-Deepnest_1"
+    },
+    {
+      "id": "Mimic_Grub-Deepnest_2",
+      "cat": "grub",
+      "scene": "Deepnest_36",
+      "rawScene": "Deepnest_36",
+      "cn": "拟态幼虫 (假虫小心!) · 深邃巢穴 2",
+      "en": "Mimic_Grub-Deepnest_2"
+    },
+    {
+      "id": "Mimic_Grub-Deepnest_3",
+      "cat": "grub",
+      "scene": "Deepnest_36",
+      "rawScene": "Deepnest_36",
+      "cn": "拟态幼虫 (假虫小心!) · 深邃巢穴 3",
+      "en": "Mimic_Grub-Deepnest_3"
+    },
+    {
+      "id": "Mimic_Grub-Crystal_Peak",
+      "cat": "grub",
+      "scene": "Mines_16",
+      "rawScene": "Mines_16",
+      "cn": "拟态幼虫 (假虫小心!) · 水晶山峰",
+      "en": "Mimic_Grub-Crystal_Peak"
+    },
+    {
+      "id": "Crossroads_Map",
+      "cat": "npc",
+      "scene": "Crossroads_33",
+      "rawScene": "Crossroads_33",
+      "cn": "柯尼法 (地图商) · 遗忘十字路",
+      "en": "Crossroads_Map"
+    },
+    {
+      "id": "Greenpath_Map",
+      "cat": "npc",
+      "scene": "Fungus1_06",
+      "rawScene": "Fungus1_06",
+      "cn": "柯尼法 (地图商) · 苍绿之径",
+      "en": "Greenpath_Map"
+    },
+    {
+      "id": "Fog_Canyon_Map",
+      "cat": "npc",
+      "scene": "Fungus3_25",
+      "rawScene": "Fungus3_25",
+      "cn": "柯尼法 (地图商) · 雾之峡谷",
+      "en": "Fog_Canyon_Map"
+    },
+    {
+      "id": "Fungal_Wastes_Map",
+      "cat": "npc",
+      "scene": "Fungus2_18",
+      "rawScene": "Fungus2_18",
+      "cn": "柯尼法 (地图商) · 真菌荒地",
+      "en": "Fungal_Wastes_Map"
+    },
+    {
+      "id": "Deepnest_Map-Upper",
+      "cat": "npc",
+      "scene": "Deepnest_01b",
+      "rawScene": "Deepnest_01b",
+      "cn": "柯尼法 (地图商) · 深邃巢穴上层",
+      "en": "Deepnest_Map-Upper"
+    },
+    {
+      "id": "Deepnest_Map-Right",
+      "cat": "npc",
+      "scene": "Fungus2_25",
+      "rawScene": "Fungus2_25",
+      "cn": "柯尼法 (地图商) · 深邃巢穴右侧",
+      "en": "Deepnest_Map-Right"
+    },
+    {
+      "id": "Ancient_Basin_Map",
+      "cat": "npc",
+      "scene": "Abyss_04",
+      "rawScene": "Abyss_04",
+      "cn": "柯尼法 (地图商) · 古老盆地",
+      "en": "Ancient_Basin_Map"
+    },
+    {
+      "id": "Kingdom's_Edge_Map",
+      "cat": "npc",
+      "scene": "Deepnest_East_03",
+      "rawScene": "Deepnest_East_03",
+      "cn": "柯尼法 (地图商) · 王国边缘",
+      "en": "Kingdom's_Edge_Map"
+    },
+    {
+      "id": "City_of_Tears_Map",
+      "cat": "npc",
+      "scene": "Ruins1_31",
+      "rawScene": "Ruins1_31",
+      "cn": "柯尼法 (地图商) · 泪水之城",
+      "en": "City_of_Tears_Map"
+    },
+    {
+      "id": "Royal_Waterways_Map",
+      "cat": "npc",
+      "scene": "Waterways_09",
+      "rawScene": "Waterways_09",
+      "cn": "柯尼法 (地图商) · 皇家水道",
+      "en": "Royal_Waterways_Map"
+    },
+    {
+      "id": "Howling_Cliffs_Map",
+      "cat": "npc",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "柯尼法 (地图商) · 呼啸悬崖",
+      "en": "Howling_Cliffs_Map"
+    },
+    {
+      "id": "Crystal_Peak_Map",
+      "cat": "npc",
+      "scene": "Mines_30",
+      "rawScene": "Mines_30",
+      "cn": "柯尼法 (地图商) · 水晶山峰",
+      "en": "Crystal_Peak_Map"
+    },
+    {
+      "id": "Queen's_Gardens_Map",
+      "cat": "npc",
+      "scene": "Fungus1_24",
+      "rawScene": "Fungus1_24",
+      "cn": "柯尼法 (地图商) · 王后花园",
+      "en": "Queen's_Gardens_Map"
+    },
+    {
+      "id": "Resting_Grounds_Map",
+      "cat": "npc",
+      "scene": "RestingGrounds_09",
+      "rawScene": "RestingGrounds_09",
+      "cn": "柯尼法 (地图商) · 安息之地",
+      "en": "Resting_Grounds_Map"
+    },
+    {
+      "id": "Dirtmouth_Stag",
+      "cat": "stag",
+      "scene": "Town",
+      "rawScene": "Room_Town_Stag_Station",
+      "cn": "鹿角虫站 · 德特茅斯",
+      "en": "Dirtmouth_Stag"
+    },
+    {
+      "id": "Crossroads_Stag",
+      "cat": "stag",
+      "scene": "Crossroads_47",
+      "rawScene": "Crossroads_47",
+      "cn": "鹿角虫站 · 遗忘十字路",
+      "en": "Crossroads_Stag"
+    },
+    {
+      "id": "Greenpath_Stag",
+      "cat": "stag",
+      "scene": "Fungus1_16_alt",
+      "rawScene": "Fungus1_16_alt",
+      "cn": "鹿角虫站 · 苍绿之径",
+      "en": "Greenpath_Stag"
+    },
+    {
+      "id": "Queen's_Station_Stag",
+      "cat": "stag",
+      "scene": "Fungus2_02",
+      "rawScene": "Fungus2_02",
+      "cn": "鹿角虫站 · 王后驿站",
+      "en": "Queen's_Station_Stag"
+    },
+    {
+      "id": "Queen's_Gardens_Stag",
+      "cat": "stag",
+      "scene": "Fungus3_40",
+      "rawScene": "Fungus3_40",
+      "cn": "鹿角虫站 · 王后花园",
+      "en": "Queen's_Gardens_Stag"
+    },
+    {
+      "id": "City_Storerooms_Stag",
+      "cat": "stag",
+      "scene": "Ruins1_29",
+      "rawScene": "Ruins1_29",
+      "cn": "鹿角虫站 · 城市仓库",
+      "en": "City_Storerooms_Stag"
+    },
+    {
+      "id": "King's_Station_Stag",
+      "cat": "stag",
+      "scene": "Ruins2_08",
+      "rawScene": "Ruins2_08",
+      "cn": "鹿角虫站 · 国王驿站",
+      "en": "King's_Station_Stag"
+    },
+    {
+      "id": "Resting_Grounds_Stag",
+      "cat": "stag",
+      "scene": "RestingGrounds_09",
+      "rawScene": "RestingGrounds_09",
+      "cn": "鹿角虫站 · 安息之地",
+      "en": "Resting_Grounds_Stag"
+    },
+    {
+      "id": "Distant_Village_Stag",
+      "cat": "stag",
+      "scene": "Deepnest_09",
+      "rawScene": "Deepnest_09",
+      "cn": "鹿角虫站 · 遥远村庄",
+      "en": "Distant_Village_Stag"
+    },
+    {
+      "id": "Hidden_Station_Stag",
+      "cat": "stag",
+      "scene": "Abyss_22",
+      "rawScene": "Abyss_22",
+      "cn": "鹿角虫站 · 隐藏的驿站",
+      "en": "Hidden_Station_Stag"
+    },
+    {
+      "id": "Stag_Nest_Stag",
+      "cat": "stag",
+      "scene": "Cliffs_02",
+      "rawScene": "Cliffs_03",
+      "cn": "鹿角虫站 · 鹿角虫巢穴",
+      "en": "Stag_Nest_Stag"
+    },
+    {
+      "id": "Lifeblood_Cocoon-King's_Pass",
+      "cat": "relic",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "生命血茧 (蓝血) · 国王山道",
+      "en": "Lifeblood_Cocoon-King's_Pass"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Ancestral_Mound",
+      "cat": "relic",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "生命血茧 (蓝血) · 先祖山丘",
+      "en": "Lifeblood_Cocoon-Ancestral_Mound"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Greenpath",
+      "cat": "relic",
+      "scene": "Fungus1_32",
+      "rawScene": "Fungus1_32",
+      "cn": "生命血茧 (蓝血) · 苍绿之径",
+      "en": "Lifeblood_Cocoon-Greenpath"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Fog_Canyon_West",
+      "cat": "relic",
+      "scene": "Fungus3_30",
+      "rawScene": "Fungus3_30",
+      "cn": "生命血茧 (蓝血) · 雾之峡谷 West",
+      "en": "Lifeblood_Cocoon-Fog_Canyon_West"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Mantis_Village",
+      "cat": "relic",
+      "scene": "Fungus2_15",
+      "rawScene": "Fungus2_15",
+      "cn": "生命血茧 (蓝血) · 螳螂村",
+      "en": "Lifeblood_Cocoon-Mantis_Village"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Failed_Tramway",
+      "cat": "relic",
+      "scene": "Deepnest_26",
+      "rawScene": "Deepnest_26",
+      "cn": "生命血茧 (蓝血) · 失败电车",
+      "en": "Lifeblood_Cocoon-Failed_Tramway"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Galien",
+      "cat": "relic",
+      "scene": "Deepnest_40",
+      "rawScene": "Deepnest_40",
+      "cn": "生命血茧 (蓝血) · Galien",
+      "en": "Lifeblood_Cocoon-Galien"
+    },
+    {
+      "id": "Lifeblood_Cocoon-Kingdom's_Edge",
+      "cat": "relic",
+      "scene": "Deepnest_East_15",
+      "rawScene": "Deepnest_East_15",
+      "cn": "生命血茧 (蓝血) · 王国边缘",
+      "en": "Lifeblood_Cocoon-Kingdom's_Edge"
+    },
+    {
+      "id": "Grimmkin_Flame-City_Storerooms",
+      "cat": "root",
+      "scene": "Ruins1_28",
+      "rawScene": "Ruins1_28",
+      "cn": "格林剧团火焰 · 城市仓库",
+      "en": "Grimmkin_Flame-City_Storerooms"
+    },
+    {
+      "id": "Grimmkin_Flame-Greenpath",
+      "cat": "root",
+      "scene": "Fungus1_10",
+      "rawScene": "Fungus1_10",
+      "cn": "格林剧团火焰 · 苍绿之径",
+      "en": "Grimmkin_Flame-Greenpath"
+    },
+    {
+      "id": "Grimmkin_Flame-Crystal_Peak",
+      "cat": "root",
+      "scene": "Mines_10",
+      "rawScene": "Mines_10",
+      "cn": "格林剧团火焰 · 水晶山峰",
+      "en": "Grimmkin_Flame-Crystal_Peak"
+    },
+    {
+      "id": "Grimmkin_Flame-King's_Pass",
+      "cat": "root",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "格林剧团火焰 · 国王山道",
+      "en": "Grimmkin_Flame-King's_Pass"
+    },
+    {
+      "id": "Grimmkin_Flame-Resting_Grounds",
+      "cat": "root",
+      "scene": "RestingGrounds_06",
+      "rawScene": "RestingGrounds_06",
+      "cn": "格林剧团火焰 · 安息之地",
+      "en": "Grimmkin_Flame-Resting_Grounds"
+    },
+    {
+      "id": "Grimmkin_Flame-Kingdom's_Edge",
+      "cat": "root",
+      "scene": "Deepnest_East_03",
+      "rawScene": "Deepnest_East_03",
+      "cn": "格林剧团火焰 · 王国边缘",
+      "en": "Grimmkin_Flame-Kingdom's_Edge"
+    },
+    {
+      "id": "Grimmkin_Flame-Fungal_Core",
+      "cat": "root",
+      "scene": "Fungus2_30",
+      "rawScene": "Fungus2_30",
+      "cn": "格林剧团火焰 · 真菌荒地 Core",
+      "en": "Grimmkin_Flame-Fungal_Core"
+    },
+    {
+      "id": "Grimmkin_Flame-Ancient_Basin",
+      "cat": "root",
+      "scene": "Abyss_02",
+      "rawScene": "Abyss_02",
+      "cn": "格林剧团火焰 · 古老盆地",
+      "en": "Grimmkin_Flame-Ancient_Basin"
+    },
+    {
+      "id": "Grimmkin_Flame-Hive",
+      "cat": "root",
+      "scene": "Hive_03",
+      "rawScene": "Hive_03",
+      "cn": "格林剧团火焰 · 蜂巢",
+      "en": "Grimmkin_Flame-Hive"
+    },
+    {
+      "id": "Grimmkin_Flame-Brumm",
+      "cat": "root",
+      "scene": "Deepnest_10",
+      "rawScene": "Room_spider_small",
+      "cn": "格林剧团火焰 · Brumm",
+      "en": "Grimmkin_Flame-Brumm"
+    },
+    {
+      "id": "Hunter's_Journal",
+      "cat": "npc",
+      "scene": "Fungus1_08",
+      "rawScene": "Fungus1_08",
+      "cn": "猎人日志 (苍绿之径 · 猎人)",
+      "en": "Hunter's_Journal"
+    },
+    {
+      "id": "Journal_Entry-Void_Tendrils",
+      "cat": "relic",
+      "scene": "Abyss_09",
+      "rawScene": "Abyss_09",
+      "cn": "特殊图鉴/收集 · Void Tendrils",
+      "en": "Journal_Entry-Void_Tendrils"
+    },
+    {
+      "id": "Journal_Entry-Charged_Lumafly",
+      "cat": "relic",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive_02",
+      "cn": "特殊图鉴/收集 · Charged Lumafly",
+      "en": "Journal_Entry-Charged_Lumafly"
+    },
+    {
+      "id": "Journal_Entry-Goam",
+      "cat": "relic",
+      "scene": "Crossroads_52",
+      "rawScene": "Crossroads_52",
+      "cn": "特殊图鉴/收集 · Goam",
+      "en": "Journal_Entry-Goam"
+    },
+    {
+      "id": "Journal_Entry-Garpede",
+      "cat": "relic",
+      "scene": "Deepnest_44",
+      "rawScene": "Deepnest_44",
+      "cn": "特殊图鉴/收集 · Garpede",
+      "en": "Journal_Entry-Garpede"
+    },
+    {
+      "id": "Journal_Entry-Seal_of_Binding",
+      "cat": "relic",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_20",
+      "cn": "特殊图鉴/收集 · Seal of Binding",
+      "en": "Journal_Entry-Seal_of_Binding"
+    },
+    {
+      "id": "Elevator_Pass",
+      "cat": "stag",
+      "scene": "Crossroads_49b",
+      "rawScene": "Crossroads_49b",
+      "cn": "泪水之城大电梯",
+      "en": "Elevator_Pass"
+    },
+    {
+      "id": "Geo_Rock-Broken_Elevator_1",
+      "cat": "geo_soul",
+      "scene": "Abyss_01",
+      "rawScene": "Abyss_01",
+      "cn": "吉欧矿石 · Broken Elevator 1",
+      "en": "Geo_Rock-Broken_Elevator_1"
+    },
+    {
+      "id": "Geo_Rock-Broken_Elevator_2",
+      "cat": "geo_soul",
+      "scene": "Abyss_01",
+      "rawScene": "Abyss_01",
+      "cn": "吉欧矿石 · Broken Elevator 2",
+      "en": "Geo_Rock-Broken_Elevator_2"
+    },
+    {
+      "id": "Geo_Rock-Broken_Elevator_3",
+      "cat": "geo_soul",
+      "scene": "Abyss_01",
+      "rawScene": "Abyss_01",
+      "cn": "吉欧矿石 · Broken Elevator 3",
+      "en": "Geo_Rock-Broken_Elevator_3"
+    },
+    {
+      "id": "Geo_Rock-Broken_Bridge_Upper",
+      "cat": "geo_soul",
+      "scene": "Abyss_02",
+      "rawScene": "Abyss_02",
+      "cn": "吉欧矿石 · Broken Bridge Upper",
+      "en": "Geo_Rock-Broken_Bridge_Upper"
+    },
+    {
+      "id": "Geo_Rock-Broken_Bridge_Lower",
+      "cat": "geo_soul",
+      "scene": "Abyss_02",
+      "rawScene": "Abyss_02",
+      "cn": "吉欧矿石 · Broken Bridge Lower",
+      "en": "Geo_Rock-Broken_Bridge_Lower"
+    },
+    {
+      "id": "Geo_Rock-Broken_Bridge_Lower_Dupe",
+      "cat": "geo_soul",
+      "scene": "Abyss_02",
+      "rawScene": "Abyss_02",
+      "cn": "吉欧矿石 · Broken Bridge Lower Dupe",
+      "en": "Geo_Rock-Broken_Bridge_Lower_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Abyss_1",
+      "cat": "geo_soul",
+      "scene": "Abyss_06_Core",
+      "rawScene": "Abyss_06_Core",
+      "cn": "吉欧矿石 · Abyss 1",
+      "en": "Geo_Rock-Abyss_1"
+    },
+    {
+      "id": "Geo_Rock-Abyss_2",
+      "cat": "geo_soul",
+      "scene": "Abyss_06_Core",
+      "rawScene": "Abyss_06_Core",
+      "cn": "吉欧矿石 · Abyss 2",
+      "en": "Geo_Rock-Abyss_2"
+    },
+    {
+      "id": "Geo_Rock-Abyss_3",
+      "cat": "geo_soul",
+      "scene": "Abyss_06_Core",
+      "rawScene": "Abyss_06_Core",
+      "cn": "吉欧矿石 · Abyss 3",
+      "en": "Geo_Rock-Abyss_3"
+    },
+    {
+      "id": "Geo_Rock-Basin_Tunnel",
+      "cat": "geo_soul",
+      "scene": "Abyss_18",
+      "rawScene": "Abyss_18",
+      "cn": "吉欧矿石 · 古老盆地 Tunnel",
+      "en": "Geo_Rock-Basin_Tunnel"
+    },
+    {
+      "id": "Geo_Rock-Basin_Grub",
+      "cat": "geo_soul",
+      "scene": "Abyss_19",
+      "rawScene": "Abyss_19",
+      "cn": "吉欧矿石 · 古老盆地 Grub",
+      "en": "Geo_Rock-Basin_Grub"
+    },
+    {
+      "id": "Geo_Rock-Basin_Before_Broken_Vessel",
+      "cat": "geo_soul",
+      "scene": "Abyss_19",
+      "rawScene": "Abyss_19",
+      "cn": "吉欧矿石 · 古老盆地 Before Broken Vessel",
+      "en": "Geo_Rock-Basin_Before_Broken_Vessel"
+    },
+    {
+      "id": "Geo_Rock-Cliffs_Main_1",
+      "cat": "geo_soul",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "吉欧矿石 · 呼啸悬崖 Main 1",
+      "en": "Geo_Rock-Cliffs_Main_1"
+    },
+    {
+      "id": "Geo_Rock-Cliffs_Main_2",
+      "cat": "geo_soul",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "吉欧矿石 · 呼啸悬崖 Main 2",
+      "en": "Geo_Rock-Cliffs_Main_2"
+    },
+    {
+      "id": "Geo_Rock-Cliffs_Main_3",
+      "cat": "geo_soul",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "吉欧矿石 · 呼啸悬崖 Main 3",
+      "en": "Geo_Rock-Cliffs_Main_3"
+    },
+    {
+      "id": "Geo_Rock-Cliffs_Main_4",
+      "cat": "geo_soul",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "吉欧矿石 · 呼啸悬崖 Main 4",
+      "en": "Geo_Rock-Cliffs_Main_4"
+    },
+    {
+      "id": "Geo_Rock-Below_Gorb_Dupe",
+      "cat": "geo_soul",
+      "scene": "Cliffs_02",
+      "rawScene": "Cliffs_02",
+      "cn": "吉欧矿石 · Below Gorb Dupe",
+      "en": "Geo_Rock-Below_Gorb_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Below_Gorb",
+      "cat": "geo_soul",
+      "scene": "Cliffs_02",
+      "rawScene": "Cliffs_02",
+      "cn": "吉欧矿石 · Below Gorb",
+      "en": "Geo_Rock-Below_Gorb"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Well",
+      "cat": "geo_soul",
+      "scene": "Crossroads_01",
+      "rawScene": "Crossroads_01",
+      "cn": "吉欧矿石 · 遗忘十字路 Well",
+      "en": "Geo_Rock-Crossroads_Well"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Center_Grub",
+      "cat": "geo_soul",
+      "scene": "Crossroads_05",
+      "rawScene": "Crossroads_05",
+      "cn": "吉欧矿石 · 遗忘十字路 Center Grub",
+      "en": "Geo_Rock-Crossroads_Center_Grub"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Root",
+      "cat": "geo_soul",
+      "scene": "Crossroads_07",
+      "rawScene": "Crossroads_07",
+      "cn": "吉欧矿石 · 遗忘十字路 Root",
+      "en": "Geo_Rock-Crossroads_Root"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Root_Dupe_1",
+      "cat": "geo_soul",
+      "scene": "Crossroads_07",
+      "rawScene": "Crossroads_07",
+      "cn": "吉欧矿石 · 遗忘十字路 Root Dupe 1",
+      "en": "Geo_Rock-Crossroads_Root_Dupe_1"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Root_Dupe_2",
+      "cat": "geo_soul",
+      "scene": "Crossroads_07",
+      "rawScene": "Crossroads_07",
+      "cn": "吉欧矿石 · 遗忘十字路 Root Dupe 2",
+      "en": "Geo_Rock-Crossroads_Root_Dupe_2"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Aspid_Arena",
+      "cat": "geo_soul",
+      "scene": "Crossroads_08",
+      "rawScene": "Crossroads_08",
+      "cn": "吉欧矿石 · 遗忘十字路 Aspid Arena",
+      "en": "Geo_Rock-Crossroads_Aspid_Arena"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Aspid_Arena_Dupe_1",
+      "cat": "geo_soul",
+      "scene": "Crossroads_08",
+      "rawScene": "Crossroads_08",
+      "cn": "吉欧矿石 · 遗忘十字路 Aspid Arena Dupe 1",
+      "en": "Geo_Rock-Crossroads_Aspid_Arena_Dupe_1"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Aspid_Arena_Dupe_2",
+      "cat": "geo_soul",
+      "scene": "Crossroads_08",
+      "rawScene": "Crossroads_08",
+      "cn": "吉欧矿石 · 遗忘十字路 Aspid Arena Dupe 2",
+      "en": "Geo_Rock-Crossroads_Aspid_Arena_Dupe_2"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Aspid_Arena_Hidden",
+      "cat": "geo_soul",
+      "scene": "Crossroads_08",
+      "rawScene": "Crossroads_08",
+      "cn": "吉欧矿石 · 遗忘十字路 Aspid Arena Hidden",
+      "en": "Geo_Rock-Crossroads_Aspid_Arena_Hidden"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Above_False_Knight",
+      "cat": "geo_soul",
+      "scene": "Crossroads_10",
+      "rawScene": "Crossroads_10",
+      "cn": "吉欧矿石 · 遗忘十字路 Above False Knight",
+      "en": "Geo_Rock-Crossroads_Above_False_Knight"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Before_Acid_Grub",
+      "cat": "geo_soul",
+      "scene": "Crossroads_12",
+      "rawScene": "Crossroads_12",
+      "cn": "吉欧矿石 · 遗忘十字路 Before Acid Grub",
+      "en": "Geo_Rock-Crossroads_Before_Acid_Grub"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Below_Goam_Mask_Shard",
+      "cat": "geo_soul",
+      "scene": "Crossroads_13",
+      "rawScene": "Crossroads_13",
+      "cn": "吉欧矿石 · 遗忘十字路 Below Goam Mask Shard",
+      "en": "Geo_Rock-Crossroads_Below_Goam_Mask_Shard"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_After_Goam_Mask_Shard",
+      "cat": "geo_soul",
+      "scene": "Crossroads_13",
+      "rawScene": "Crossroads_13",
+      "cn": "吉欧矿石 · 遗忘十字路 After Goam Mask Shard",
+      "en": "Geo_Rock-Crossroads_After_Goam_Mask_Shard"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Above_Lever",
+      "cat": "geo_soul",
+      "scene": "Crossroads_16",
+      "rawScene": "Crossroads_16",
+      "cn": "吉欧矿石 · 遗忘十字路 Above Lever",
+      "en": "Geo_Rock-Crossroads_Above_Lever"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Before_Fungal",
+      "cat": "geo_soul",
+      "scene": "Crossroads_18",
+      "rawScene": "Crossroads_18",
+      "cn": "吉欧矿石 · 遗忘十字路 Before 真菌荒地",
+      "en": "Geo_Rock-Crossroads_Before_Fungal"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Before_Fungal_Dupe_1",
+      "cat": "geo_soul",
+      "scene": "Crossroads_18",
+      "rawScene": "Crossroads_18",
+      "cn": "吉欧矿石 · 遗忘十字路 Before 真菌荒地 Dupe 1",
+      "en": "Geo_Rock-Crossroads_Before_Fungal_Dupe_1"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Before_Fungal_Dupe_2",
+      "cat": "geo_soul",
+      "scene": "Crossroads_18",
+      "rawScene": "Crossroads_18",
+      "cn": "吉欧矿石 · 遗忘十字路 Before 真菌荒地 Dupe 2",
+      "en": "Geo_Rock-Crossroads_Before_Fungal_Dupe_2"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Before_Shops",
+      "cat": "geo_soul",
+      "scene": "Crossroads_19",
+      "rawScene": "Crossroads_19",
+      "cn": "吉欧矿石 · 遗忘十字路 Before Shops",
+      "en": "Geo_Rock-Crossroads_Before_Shops"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Before_Glowing_Womb",
+      "cat": "geo_soul",
+      "scene": "Crossroads_21",
+      "rawScene": "Crossroads_21",
+      "cn": "吉欧矿石 · 遗忘十字路 Before Glowing Womb",
+      "en": "Geo_Rock-Crossroads_Before_Glowing_Womb"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Above_Tram",
+      "cat": "geo_soul",
+      "scene": "Crossroads_27",
+      "rawScene": "Crossroads_27",
+      "cn": "吉欧矿石 · 遗忘十字路 Above Tram",
+      "en": "Geo_Rock-Crossroads_Above_Tram"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Above_Mawlek",
+      "cat": "geo_soul",
+      "scene": "Crossroads_36",
+      "rawScene": "Crossroads_36",
+      "cn": "吉欧矿石 · 遗忘十字路 Above Mawlek",
+      "en": "Geo_Rock-Crossroads_Above_Mawlek"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Vessel_Fragment",
+      "cat": "geo_soul",
+      "scene": "Crossroads_37",
+      "rawScene": "Crossroads_37",
+      "cn": "吉欧矿石 · 遗忘十字路 Vessel Fragment",
+      "en": "Geo_Rock-Crossroads_Vessel_Fragment"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Goam_Alcove",
+      "cat": "geo_soul",
+      "scene": "Crossroads_42",
+      "rawScene": "Crossroads_42",
+      "cn": "吉欧矿石 · 遗忘十字路 Goam Alcove",
+      "en": "Geo_Rock-Crossroads_Goam_Alcove"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Goam_Damage_Boost",
+      "cat": "geo_soul",
+      "scene": "Crossroads_42",
+      "rawScene": "Crossroads_42",
+      "cn": "吉欧矿石 · 遗忘十字路 Goam Damage Boost",
+      "en": "Geo_Rock-Crossroads_Goam_Damage_Boost"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Tram",
+      "cat": "geo_soul",
+      "scene": "Crossroads_46",
+      "rawScene": "Crossroads_46",
+      "cn": "吉欧矿石 · 遗忘十字路 Tram",
+      "en": "Geo_Rock-Crossroads_Tram"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Goam_Journal",
+      "cat": "geo_soul",
+      "scene": "Crossroads_52",
+      "rawScene": "Crossroads_52",
+      "cn": "吉欧矿石 · 遗忘十字路 Goam Journal",
+      "en": "Geo_Rock-Crossroads_Goam_Journal"
+    },
+    {
+      "id": "Geo_Rock-Crossroads_Goam_Journal_Dupe",
+      "cat": "geo_soul",
+      "scene": "Crossroads_52",
+      "rawScene": "Crossroads_52",
+      "cn": "吉欧矿石 · 遗忘十字路 Goam Journal Dupe",
+      "en": "Geo_Rock-Crossroads_Goam_Journal_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Ancestral_Mound",
+      "cat": "geo_soul",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "吉欧矿石 · 先祖山丘",
+      "en": "Geo_Rock-Ancestral_Mound"
+    },
+    {
+      "id": "Geo_Rock-Ancestral_Mound_Dupe",
+      "cat": "geo_soul",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "吉欧矿石 · 先祖山丘 Dupe",
+      "en": "Geo_Rock-Ancestral_Mound_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Ancestral_Mound_Tree",
+      "cat": "geo_soul",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "吉欧矿石 · 先祖山丘 Tree",
+      "en": "Geo_Rock-Ancestral_Mound_Tree"
+    },
+    {
+      "id": "Geo_Rock-Ancestral_Mound_Tree_Dupe",
+      "cat": "geo_soul",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "吉欧矿石 · 先祖山丘 Tree Dupe",
+      "en": "Geo_Rock-Ancestral_Mound_Tree_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Moss_Prophet",
+      "cat": "geo_soul",
+      "scene": "Deepnest_01",
+      "rawScene": "Deepnest_01",
+      "cn": "吉欧矿石 · Moss Prophet",
+      "en": "Geo_Rock-Moss_Prophet"
+    },
+    {
+      "id": "Geo_Rock-Moss_Prophet_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_01",
+      "rawScene": "Deepnest_01",
+      "cn": "吉欧矿石 · Moss Prophet Dupe",
+      "en": "Geo_Rock-Moss_Prophet_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Below_Mimics",
+      "cat": "geo_soul",
+      "scene": "Deepnest_02",
+      "rawScene": "Deepnest_02",
+      "cn": "吉欧矿石 · 深邃巢穴 Below Mimics",
+      "en": "Geo_Rock-Deepnest_Below_Mimics"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Below_Mimics_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_02",
+      "rawScene": "Deepnest_02",
+      "cn": "吉欧矿石 · 深邃巢穴 Below Mimics Dupe",
+      "en": "Geo_Rock-Deepnest_Below_Mimics_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Below_Spike_Grub",
+      "cat": "geo_soul",
+      "scene": "Deepnest_03",
+      "rawScene": "Deepnest_03",
+      "cn": "吉欧矿石 · 深邃巢穴 Below Spike Grub",
+      "en": "Geo_Rock-Deepnest_Below_Spike_Grub"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Below_Spike_Grub_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_03",
+      "rawScene": "Deepnest_03",
+      "cn": "吉欧矿石 · 深邃巢穴 Below Spike Grub Dupe",
+      "en": "Geo_Rock-Deepnest_Below_Spike_Grub_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Spike_Grub_Right",
+      "cat": "geo_soul",
+      "scene": "Deepnest_03",
+      "rawScene": "Deepnest_03",
+      "cn": "吉欧矿石 · 深邃巢穴 Spike Grub Right",
+      "en": "Geo_Rock-Deepnest_Spike_Grub_Right"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_Garpede_Pogo",
+      "cat": "geo_soul",
+      "scene": "Deepnest_16",
+      "rawScene": "Deepnest_16",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 Garpede Pogo",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_Garpede_Pogo"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_Garpede_Pogo_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_16",
+      "rawScene": "Deepnest_16",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 Garpede Pogo Dupe",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_Garpede_Pogo_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_Requires_Claw_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_16",
+      "rawScene": "Deepnest_16",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 Requires Claw 1",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_Requires_Claw_1"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_Requires_Claw_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_16",
+      "rawScene": "Deepnest_16",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 Requires Claw 2",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_Requires_Claw_2"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_Requires_Claw_3",
+      "cat": "geo_soul",
+      "scene": "Deepnest_16",
+      "rawScene": "Deepnest_16",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 Requires Claw 3",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_Requires_Claw_3"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Nosk_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_31",
+      "rawScene": "Deepnest_31",
+      "cn": "吉欧矿石 · 深邃巢穴 Boss 诺斯克 1",
+      "en": "Geo_Rock-Deepnest_Nosk_1"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Nosk_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_31",
+      "rawScene": "Deepnest_31",
+      "cn": "吉欧矿石 · 深邃巢穴 Boss 诺斯克 2",
+      "en": "Geo_Rock-Deepnest_Nosk_2"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Nosk_3",
+      "cat": "geo_soul",
+      "scene": "Deepnest_31",
+      "rawScene": "Deepnest_31",
+      "cn": "吉欧矿石 · 深邃巢穴 Boss 诺斯克 3",
+      "en": "Geo_Rock-Deepnest_Nosk_3"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Above_Galien",
+      "cat": "geo_soul",
+      "scene": "Deepnest_35",
+      "rawScene": "Deepnest_35",
+      "cn": "吉欧矿石 · 深邃巢穴 Above Galien",
+      "en": "Geo_Rock-Deepnest_Above_Galien"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Galien_Spike",
+      "cat": "geo_soul",
+      "scene": "Deepnest_35",
+      "rawScene": "Deepnest_35",
+      "cn": "吉欧矿石 · 深邃巢穴 Galien Spike",
+      "en": "Geo_Rock-Deepnest_Galien_Spike"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Garpede_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_37",
+      "rawScene": "Deepnest_37",
+      "cn": "吉欧矿石 · 深邃巢穴 Garpede 1",
+      "en": "Geo_Rock-Deepnest_Garpede_1"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Garpede_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_37",
+      "rawScene": "Deepnest_37",
+      "cn": "吉欧矿石 · 深邃巢穴 Garpede 2",
+      "en": "Geo_Rock-Deepnest_Garpede_2"
+    },
+    {
+      "id": "Geo_Rock-Dark_Deepnest_Above_Grub_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_39",
+      "cn": "吉欧矿石 · Dark 深邃巢穴 Above Grub 1",
+      "en": "Geo_Rock-Dark_Deepnest_Above_Grub_1"
+    },
+    {
+      "id": "Geo_Rock-Dark_Deepnest_Above_Grub_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_39",
+      "cn": "吉欧矿石 · Dark 深邃巢穴 Above Grub 2",
+      "en": "Geo_Rock-Dark_Deepnest_Above_Grub_2"
+    },
+    {
+      "id": "Geo_Rock-Dark_Deepnest_Bottom_Left",
+      "cat": "geo_soul",
+      "scene": "Deepnest_39",
+      "rawScene": "Deepnest_39",
+      "cn": "吉欧矿石 · Dark 深邃巢穴 Bottom Left",
+      "en": "Geo_Rock-Dark_Deepnest_Bottom_Left"
+    },
+    {
+      "id": "Geo_Rock-Above_Mask_Maker_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_43",
+      "rawScene": "Deepnest_43",
+      "cn": "吉欧矿石 · Above Mask Maker 1",
+      "en": "Geo_Rock-Above_Mask_Maker_1"
+    },
+    {
+      "id": "Geo_Rock-Above_Mask_Maker_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_43",
+      "rawScene": "Deepnest_43",
+      "cn": "吉欧矿石 · Above Mask Maker 2",
+      "en": "Geo_Rock-Above_Mask_Maker_2"
+    },
+    {
+      "id": "Geo_Rock-Lower_Kingdom's_Edge_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_01",
+      "rawScene": "Deepnest_East_01",
+      "cn": "吉欧矿石 · Lower 王国边缘 1",
+      "en": "Geo_Rock-Lower_Kingdom's_Edge_1"
+    },
+    {
+      "id": "Geo_Rock-Lower_Kingdom's_Edge_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_01",
+      "rawScene": "Deepnest_East_01",
+      "cn": "吉欧矿石 · Lower 王国边缘 2",
+      "en": "Geo_Rock-Lower_Kingdom's_Edge_2"
+    },
+    {
+      "id": "Geo_Rock-Lower_Kingdom's_Edge_3",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_02",
+      "rawScene": "Deepnest_East_02",
+      "cn": "吉欧矿石 · Lower 王国边缘 3",
+      "en": "Geo_Rock-Lower_Kingdom's_Edge_3"
+    },
+    {
+      "id": "Geo_Rock-Lower_Kingdom's_Edge_Dive",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_02",
+      "rawScene": "Deepnest_East_02",
+      "cn": "吉欧矿石 · Lower 王国边缘 Dive",
+      "en": "Geo_Rock-Lower_Kingdom's_Edge_Dive"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Below_Bardoon",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_04",
+      "rawScene": "Deepnest_East_04",
+      "cn": "吉欧矿石 · 王国边缘 Below Bardoon",
+      "en": "Geo_Rock-Kingdom's_Edge_Below_Bardoon"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Oro_Far_Left",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_06",
+      "rawScene": "Deepnest_East_06",
+      "cn": "吉欧矿石 · 王国边缘 Oro Far Left",
+      "en": "Geo_Rock-Kingdom's_Edge_Oro_Far_Left"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Oro_Middle_Left",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_06",
+      "rawScene": "Deepnest_East_06",
+      "cn": "吉欧矿石 · 王国边缘 Oro Middle Left",
+      "en": "Geo_Rock-Kingdom's_Edge_Oro_Middle_Left"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Above_Root",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_07",
+      "rawScene": "Deepnest_East_07",
+      "cn": "吉欧矿石 · 王国边缘 Above Root",
+      "en": "Geo_Rock-Kingdom's_Edge_Above_Root"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Above_Tower",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_07",
+      "rawScene": "Deepnest_East_07",
+      "cn": "吉欧矿石 · 王国边缘 Above Tower",
+      "en": "Geo_Rock-Kingdom's_Edge_Above_Tower"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Below_Colosseum",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_08",
+      "rawScene": "Deepnest_East_08",
+      "cn": "吉欧矿石 · 王国边缘 Below 愚人斗兽场",
+      "en": "Geo_Rock-Kingdom's_Edge_Below_Colosseum"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_Above_420_Geo_Rock",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_17",
+      "cn": "吉欧矿石 · 王国边缘 Above 420 Geo Rock",
+      "en": "Geo_Rock-Kingdom's_Edge_Above_420_Geo_Rock"
+    },
+    {
+      "id": "Geo_Rock-Kingdom's_Edge_420_Geo_Rock",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_17",
+      "cn": "吉欧矿石 · 王国边缘 420 Geo Rock",
+      "en": "Geo_Rock-Kingdom's_Edge_420_Geo_Rock"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Above_Trilobite",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Above Trilobite",
+      "en": "Geo_Rock-Beast's_Den_Above_Trilobite"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Above_Trilobite_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Above Trilobite Dupe",
+      "en": "Geo_Rock-Beast's_Den_Above_Trilobite_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Below_Herrah",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Below Herrah",
+      "en": "Geo_Rock-Beast's_Den_Below_Herrah"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Below_Egg",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Below Egg",
+      "en": "Geo_Rock-Beast's_Den_Below_Egg"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Below_Egg_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Below Egg Dupe",
+      "en": "Geo_Rock-Beast's_Den_Below_Egg_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Bottom",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Bottom",
+      "en": "Geo_Rock-Beast's_Den_Bottom"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_Bottom_Dupe",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 Bottom Dupe",
+      "en": "Geo_Rock-Beast's_Den_Bottom_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Beast's_Den_After_Herrah",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "吉欧矿石 · 野兽巢穴 After Herrah",
+      "en": "Geo_Rock-Beast's_Den_After_Herrah"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Entrance",
+      "cat": "geo_soul",
+      "scene": "Fungus1_01",
+      "rawScene": "Fungus1_01",
+      "cn": "吉欧矿石 · 苍绿之径 Entrance",
+      "en": "Geo_Rock-Greenpath_Entrance"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Waterfall",
+      "cat": "geo_soul",
+      "scene": "Fungus1_01b",
+      "rawScene": "Fungus1_01b",
+      "cn": "吉欧矿石 · 苍绿之径 Waterfall",
+      "en": "Geo_Rock-Greenpath_Waterfall"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Below_Skip_Squit",
+      "cat": "geo_soul",
+      "scene": "Fungus1_02",
+      "rawScene": "Fungus1_02",
+      "cn": "吉欧矿石 · 苍绿之径 Below Skip Squit",
+      "en": "Geo_Rock-Greenpath_Below_Skip_Squit"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Skip_Squit",
+      "cat": "geo_soul",
+      "scene": "Fungus1_02",
+      "rawScene": "Fungus1_02",
+      "cn": "吉欧矿石 · 苍绿之径 Skip Squit",
+      "en": "Geo_Rock-Greenpath_Skip_Squit"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Second_Skip_Fool_Eater",
+      "cat": "geo_soul",
+      "scene": "Fungus1_03",
+      "rawScene": "Fungus1_03",
+      "cn": "吉欧矿石 · 苍绿之径 Second Skip Fool Eater",
+      "en": "Geo_Rock-Greenpath_Second_Skip_Fool_Eater"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Second_Skip_Fool_Eater_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus1_03",
+      "rawScene": "Fungus1_03",
+      "cn": "吉欧矿石 · 苍绿之径 Second Skip Fool Eater Dupe",
+      "en": "Geo_Rock-Greenpath_Second_Skip_Fool_Eater_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Second_Skip_Lower",
+      "cat": "geo_soul",
+      "scene": "Fungus1_03",
+      "rawScene": "Fungus1_03",
+      "cn": "吉欧矿石 · 苍绿之径 Second Skip Lower",
+      "en": "Geo_Rock-Greenpath_Second_Skip_Lower"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Below_Hornet",
+      "cat": "geo_soul",
+      "scene": "Fungus1_04",
+      "rawScene": "Fungus1_04",
+      "cn": "吉欧矿石 · 苍绿之径 Below Hornet",
+      "en": "Geo_Rock-Greenpath_Below_Hornet"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Above_Thorns",
+      "cat": "geo_soul",
+      "scene": "Fungus1_05",
+      "rawScene": "Fungus1_05",
+      "cn": "吉欧矿石 · 苍绿之径 Above Thorns",
+      "en": "Geo_Rock-Greenpath_Above_Thorns"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Hunter's_Journal",
+      "cat": "geo_soul",
+      "scene": "Fungus1_07",
+      "rawScene": "Fungus1_07",
+      "cn": "吉欧矿石 · 苍绿之径 Hunter's Journal",
+      "en": "Geo_Rock-Greenpath_Hunter's_Journal"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Acid_Bridge",
+      "cat": "geo_soul",
+      "scene": "Fungus1_10",
+      "rawScene": "Fungus1_10",
+      "cn": "吉欧矿石 · 苍绿之径 Acid Bridge",
+      "en": "Geo_Rock-Greenpath_Acid_Bridge"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_After_MMC_Hidden",
+      "cat": "geo_soul",
+      "scene": "Fungus1_12",
+      "rawScene": "Fungus1_12",
+      "cn": "吉欧矿石 · 苍绿之径 After MMC Hidden",
+      "en": "Geo_Rock-Greenpath_After_MMC_Hidden"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_After_MMC",
+      "cat": "geo_soul",
+      "scene": "Fungus1_12",
+      "rawScene": "Fungus1_12",
+      "cn": "吉欧矿石 · 苍绿之径 After MMC",
+      "en": "Geo_Rock-Greenpath_After_MMC"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_After_MMC_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus1_12",
+      "rawScene": "Fungus1_12",
+      "cn": "吉欧矿石 · 苍绿之径 After MMC Dupe",
+      "en": "Geo_Rock-Greenpath_After_MMC_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Obbles_Fool_Eater",
+      "cat": "geo_soul",
+      "scene": "Fungus1_19",
+      "rawScene": "Fungus1_19",
+      "cn": "吉欧矿石 · 苍绿之径 Obbles Fool Eater",
+      "en": "Geo_Rock-Greenpath_Obbles_Fool_Eater"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Moss_Knights",
+      "cat": "geo_soul",
+      "scene": "Fungus1_21",
+      "rawScene": "Fungus1_21",
+      "cn": "吉欧矿石 · 苍绿之径 Moss Knights",
+      "en": "Geo_Rock-Greenpath_Moss_Knights"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Moss_Knights_Dupe_1",
+      "cat": "geo_soul",
+      "scene": "Fungus1_21",
+      "rawScene": "Fungus1_21",
+      "cn": "吉欧矿石 · 苍绿之径 Moss Knights Dupe 1",
+      "en": "Geo_Rock-Greenpath_Moss_Knights_Dupe_1"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Moss_Knights_Dupe_2",
+      "cat": "geo_soul",
+      "scene": "Fungus1_21",
+      "rawScene": "Fungus1_21",
+      "cn": "吉欧矿石 · 苍绿之径 Moss Knights Dupe 2",
+      "en": "Geo_Rock-Greenpath_Moss_Knights_Dupe_2"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Below_Stag",
+      "cat": "geo_soul",
+      "scene": "Fungus1_22",
+      "rawScene": "Fungus1_22",
+      "cn": "吉欧矿石 · 苍绿之径 Below Stag",
+      "en": "Geo_Rock-Greenpath_Below_Stag"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Below_Stag_Fool_Eater",
+      "cat": "geo_soul",
+      "scene": "Fungus1_22",
+      "rawScene": "Fungus1_22",
+      "cn": "吉欧矿石 · 苍绿之径 Below Stag Fool Eater",
+      "en": "Geo_Rock-Greenpath_Below_Stag_Fool_Eater"
+    },
+    {
+      "id": "Geo_Rock-Baldur_Shell_Top_Left",
+      "cat": "geo_soul",
+      "scene": "Fungus1_28",
+      "rawScene": "Fungus1_28",
+      "cn": "吉欧矿石 · Baldur Shell Top Left",
+      "en": "Geo_Rock-Baldur_Shell_Top_Left"
+    },
+    {
+      "id": "Geo_Rock-Baldur_Shell_Alcove",
+      "cat": "geo_soul",
+      "scene": "Fungus1_28",
+      "rawScene": "Fungus1_28",
+      "cn": "吉欧矿石 · Baldur Shell Alcove",
+      "en": "Geo_Rock-Baldur_Shell_Alcove"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_MMC",
+      "cat": "geo_soul",
+      "scene": "Fungus1_29",
+      "rawScene": "Fungus1_29",
+      "cn": "吉欧矿石 · 苍绿之径 MMC",
+      "en": "Geo_Rock-Greenpath_MMC"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Below_Toll",
+      "cat": "geo_soul",
+      "scene": "Fungus1_31",
+      "rawScene": "Fungus1_31",
+      "cn": "吉欧矿石 · 苍绿之径 Below Toll",
+      "en": "Geo_Rock-Greenpath_Below_Toll"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Toll_Hidden",
+      "cat": "geo_soul",
+      "scene": "Fungus1_31",
+      "rawScene": "Fungus1_31",
+      "cn": "吉欧矿石 · 苍绿之径 Toll Hidden",
+      "en": "Geo_Rock-Greenpath_Toll_Hidden"
+    },
+    {
+      "id": "Geo_Rock-Greenpath_Toll_Hidden_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus1_31",
+      "rawScene": "Fungus1_31",
+      "cn": "吉欧矿石 · 苍绿之径 Toll Hidden Dupe",
+      "en": "Geo_Rock-Greenpath_Toll_Hidden_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Below_Shrumal_Ogres",
+      "cat": "geo_soul",
+      "scene": "Fungus2_04",
+      "rawScene": "Fungus2_04",
+      "cn": "吉欧矿石 · 真菌荒地 Below 双蘑菇巨怪",
+      "en": "Geo_Rock-Fungal_Below_Shrumal_Ogres"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Above_Cloth",
+      "cat": "geo_soul",
+      "scene": "Fungus2_08",
+      "rawScene": "Fungus2_08",
+      "cn": "吉欧矿石 · 真菌荒地 Above Cloth",
+      "en": "Geo_Rock-Fungal_Above_Cloth"
+    },
+    {
+      "id": "Geo_Rock-Fungal_After_Cloth",
+      "cat": "geo_soul",
+      "scene": "Fungus2_10",
+      "rawScene": "Fungus2_10",
+      "cn": "吉欧矿石 · 真菌荒地 After Cloth",
+      "en": "Geo_Rock-Fungal_After_Cloth"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Below_Pilgrim's_Way",
+      "cat": "geo_soul",
+      "scene": "Fungus2_11",
+      "rawScene": "Fungus2_11",
+      "cn": "吉欧矿石 · 真菌荒地 Below Pilgrim's Way",
+      "en": "Geo_Rock-Fungal_Below_Pilgrim's_Way"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Below_Pilgrim's_Way_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus2_11",
+      "rawScene": "Fungus2_11",
+      "cn": "吉欧矿石 · 真菌荒地 Below Pilgrim's Way Dupe",
+      "en": "Geo_Rock-Fungal_Below_Pilgrim's_Way_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Outskirts_Guarded",
+      "cat": "geo_soul",
+      "scene": "Fungus2_13",
+      "rawScene": "Fungus2_13",
+      "cn": "吉欧矿石 · Mantis Outskirts Guarded",
+      "en": "Geo_Rock-Mantis_Outskirts_Guarded"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Outskirts_Guarded_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus2_13",
+      "rawScene": "Fungus2_13",
+      "cn": "吉欧矿石 · Mantis Outskirts Guarded Dupe",
+      "en": "Geo_Rock-Mantis_Outskirts_Guarded_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Outskirts_Alcove",
+      "cat": "geo_soul",
+      "scene": "Fungus2_13",
+      "rawScene": "Fungus2_13",
+      "cn": "吉欧矿石 · Mantis Outskirts Alcove",
+      "en": "Geo_Rock-Mantis_Outskirts_Alcove"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Village_After_Lever",
+      "cat": "geo_soul",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "吉欧矿石 · 螳螂村 After Lever",
+      "en": "Geo_Rock-Mantis_Village_After_Lever"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Village_Above_Claw",
+      "cat": "geo_soul",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "吉欧矿石 · 螳螂村 Above Claw",
+      "en": "Geo_Rock-Mantis_Village_Above_Claw"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Village_Above_Claw_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "吉欧矿石 · 螳螂村 Above Claw Dupe",
+      "en": "Geo_Rock-Mantis_Village_Above_Claw_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Village_Below_Lore",
+      "cat": "geo_soul",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "吉欧矿石 · 螳螂村 Below Lore",
+      "en": "Geo_Rock-Mantis_Village_Below_Lore"
+    },
+    {
+      "id": "Geo_Rock-Mantis_Village_Above_Lever",
+      "cat": "geo_soul",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "吉欧矿石 · 螳螂村 Above Lever",
+      "en": "Geo_Rock-Mantis_Village_Above_Lever"
+    },
+    {
+      "id": "Geo_Rock-Above_Mantis_Lords_1",
+      "cat": "geo_soul",
+      "scene": "Fungus2_15",
+      "rawScene": "Fungus2_15",
+      "cn": "吉欧矿石 · Above 螳螂领主 1",
+      "en": "Geo_Rock-Above_Mantis_Lords_1"
+    },
+    {
+      "id": "Geo_Rock-Above_Mantis_Lords_2",
+      "cat": "geo_soul",
+      "scene": "Fungus2_15",
+      "rawScene": "Fungus2_15",
+      "cn": "吉欧矿石 · Above 螳螂领主 2",
+      "en": "Geo_Rock-Above_Mantis_Lords_2"
+    },
+    {
+      "id": "Geo_Rock-Fungal_After_Bouncy_Grub",
+      "cat": "geo_soul",
+      "scene": "Fungus2_18",
+      "rawScene": "Fungus2_18",
+      "cn": "吉欧矿石 · 真菌荒地 After Bouncy Grub",
+      "en": "Geo_Rock-Fungal_After_Bouncy_Grub"
+    },
+    {
+      "id": "Geo_Rock-Fungal_After_Bouncy_Grub_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus2_18",
+      "rawScene": "Fungus2_18",
+      "cn": "吉欧矿石 · 真菌荒地 After Bouncy Grub Dupe",
+      "en": "Geo_Rock-Fungal_After_Bouncy_Grub_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Bouncy_Grub_Lever",
+      "cat": "geo_soul",
+      "scene": "Fungus2_18",
+      "rawScene": "Fungus2_18",
+      "cn": "吉欧矿石 · 真菌荒地 Bouncy Grub Lever",
+      "en": "Geo_Rock-Fungal_Bouncy_Grub_Lever"
+    },
+    {
+      "id": "Geo_Rock-Fungal_After_Cornifer",
+      "cat": "geo_soul",
+      "scene": "Fungus2_18",
+      "rawScene": "Fungus2_18",
+      "cn": "吉欧矿石 · 真菌荒地 After Cornifer",
+      "en": "Geo_Rock-Fungal_After_Cornifer"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Above_City_Entrance",
+      "cat": "geo_soul",
+      "scene": "Fungus2_21",
+      "rawScene": "Fungus2_21",
+      "cn": "吉欧矿石 · 真菌荒地 Above 泪水之城 Entrance",
+      "en": "Geo_Rock-Fungal_Above_City_Entrance"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_1",
+      "cat": "geo_soul",
+      "scene": "Fungus2_25",
+      "rawScene": "Fungus2_25",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 1",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_1"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_By_Mantis_Lords_2",
+      "cat": "geo_soul",
+      "scene": "Fungus2_25",
+      "rawScene": "Fungus2_25",
+      "cn": "吉欧矿石 · 深邃巢穴 By 螳螂领主 2",
+      "en": "Geo_Rock-Deepnest_By_Mantis_Lords_2"
+    },
+    {
+      "id": "Geo_Rock-Deepnest_Lower_Cornifer",
+      "cat": "geo_soul",
+      "scene": "Fungus2_25",
+      "rawScene": "Fungus2_25",
+      "cn": "吉欧矿石 · 深邃巢穴 Lower Cornifer",
+      "en": "Geo_Rock-Deepnest_Lower_Cornifer"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Core_Entrance",
+      "cat": "geo_soul",
+      "scene": "Fungus2_29",
+      "rawScene": "Fungus2_29",
+      "cn": "吉欧矿石 · 真菌荒地 Core Entrance",
+      "en": "Geo_Rock-Fungal_Core_Entrance"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Core_Hidden",
+      "cat": "geo_soul",
+      "scene": "Fungus2_30",
+      "rawScene": "Fungus2_30",
+      "cn": "吉欧矿石 · 真菌荒地 Core Hidden",
+      "en": "Geo_Rock-Fungal_Core_Hidden"
+    },
+    {
+      "id": "Geo_Rock-Fungal_Core_Above_Elder",
+      "cat": "geo_soul",
+      "scene": "Fungus2_30",
+      "rawScene": "Fungus2_30",
+      "cn": "吉欧矿石 · 真菌荒地 Core Above Elder",
+      "en": "Geo_Rock-Fungal_Core_Above_Elder"
+    },
+    {
+      "id": "Geo_Rock-Queen's_Gardens_Acid_Entrance",
+      "cat": "geo_soul",
+      "scene": "Fungus3_03",
+      "rawScene": "Fungus3_03",
+      "cn": "吉欧矿石 · 王后花园 Acid Entrance",
+      "en": "Geo_Rock-Queen's_Gardens_Acid_Entrance"
+    },
+    {
+      "id": "Geo_Rock-Queen's_Gardens_Below_Stag",
+      "cat": "geo_soul",
+      "scene": "Fungus3_10",
+      "rawScene": "Fungus3_10",
+      "cn": "吉欧矿石 · 王后花园 Below Stag",
+      "en": "Geo_Rock-Queen's_Gardens_Below_Stag"
+    },
+    {
+      "id": "Geo_Rock-Fog_Canyon_East",
+      "cat": "geo_soul",
+      "scene": "Fungus3_26",
+      "rawScene": "Fungus3_26",
+      "cn": "吉欧矿石 · 雾之峡谷 East",
+      "en": "Geo_Rock-Fog_Canyon_East"
+    },
+    {
+      "id": "Geo_Rock-Love_Key",
+      "cat": "geo_soul",
+      "scene": "Fungus3_39",
+      "rawScene": "Fungus3_39",
+      "cn": "吉欧矿石 · Love Key",
+      "en": "Geo_Rock-Love_Key"
+    },
+    {
+      "id": "Geo_Rock-Love_Key_Dupe",
+      "cat": "geo_soul",
+      "scene": "Fungus3_39",
+      "rawScene": "Fungus3_39",
+      "cn": "吉欧矿石 · Love Key Dupe",
+      "en": "Geo_Rock-Love_Key_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Queen's_Gardens_Above_Marmu",
+      "cat": "geo_soul",
+      "scene": "Fungus3_48",
+      "rawScene": "Fungus3_48",
+      "cn": "吉欧矿石 · 王后花园 Above Marmu",
+      "en": "Geo_Rock-Queen's_Gardens_Above_Marmu"
+    },
+    {
+      "id": "Geo_Rock-Pale_Lurker",
+      "cat": "geo_soul",
+      "scene": "GG_Lurker",
+      "rawScene": "GG_Lurker",
+      "cn": "吉欧矿石 · 苍白潜伏者",
+      "en": "Geo_Rock-Pale_Lurker"
+    },
+    {
+      "id": "Geo_Rock-Godhome_Pipeway",
+      "cat": "geo_soul",
+      "scene": "GG_Pipeway",
+      "rawScene": "GG_Pipeway",
+      "cn": "吉欧矿石 · Godhome Pipeway",
+      "en": "Geo_Rock-Godhome_Pipeway"
+    },
+    {
+      "id": "Geo_Rock-Hive_Entrance",
+      "cat": "geo_soul",
+      "scene": "Hive_01",
+      "rawScene": "Hive_01",
+      "cn": "吉欧矿石 · 蜂巢 Entrance",
+      "en": "Geo_Rock-Hive_Entrance"
+    },
+    {
+      "id": "Geo_Rock-Hive_Outside_Bench",
+      "cat": "geo_soul",
+      "scene": "Hive_02",
+      "rawScene": "Hive_02",
+      "cn": "吉欧矿石 · 蜂巢 Outside Bench",
+      "en": "Geo_Rock-Hive_Outside_Bench"
+    },
+    {
+      "id": "Geo_Rock-Hive_Below_Root",
+      "cat": "geo_soul",
+      "scene": "Hive_02",
+      "rawScene": "Hive_02",
+      "cn": "吉欧矿石 · 蜂巢 Below Root",
+      "en": "Geo_Rock-Hive_Below_Root"
+    },
+    {
+      "id": "Geo_Rock-Hive_After_Root",
+      "cat": "geo_soul",
+      "scene": "Hive_02",
+      "rawScene": "Hive_02",
+      "cn": "吉欧矿石 · 蜂巢 After Root",
+      "en": "Geo_Rock-Hive_After_Root"
+    },
+    {
+      "id": "Geo_Rock-Hive_Below_Stash",
+      "cat": "geo_soul",
+      "scene": "Hive_03",
+      "rawScene": "Hive_03",
+      "cn": "吉欧矿石 · 蜂巢 Below Stash",
+      "en": "Geo_Rock-Hive_Below_Stash"
+    },
+    {
+      "id": "Geo_Rock-Hive_Stash",
+      "cat": "geo_soul",
+      "scene": "Hive_03",
+      "rawScene": "Hive_03",
+      "cn": "吉欧矿石 · 蜂巢 Stash",
+      "en": "Geo_Rock-Hive_Stash"
+    },
+    {
+      "id": "Geo_Rock-Hive_Stash_Dupe",
+      "cat": "geo_soul",
+      "scene": "Hive_03",
+      "rawScene": "Hive_03",
+      "cn": "吉欧矿石 · 蜂巢 Stash Dupe",
+      "en": "Geo_Rock-Hive_Stash_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Hive_Below_Grub",
+      "cat": "geo_soul",
+      "scene": "Hive_04",
+      "rawScene": "Hive_04",
+      "cn": "吉欧矿石 · 蜂巢 Below Grub",
+      "en": "Geo_Rock-Hive_Below_Grub"
+    },
+    {
+      "id": "Geo_Rock-Hive_Above_Mask",
+      "cat": "geo_soul",
+      "scene": "Hive_04",
+      "rawScene": "Hive_04",
+      "cn": "吉欧矿石 · 蜂巢 Above Mask",
+      "en": "Geo_Rock-Hive_Above_Mask"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Lower_Middle",
+      "cat": "geo_soul",
+      "scene": "Mines_02",
+      "rawScene": "Mines_02",
+      "cn": "吉欧矿石 · 水晶山峰 Lower Middle",
+      "en": "Geo_Rock-Crystal_Peak_Lower_Middle"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Lower_Conveyer_1",
+      "cat": "geo_soul",
+      "scene": "Mines_02",
+      "rawScene": "Mines_02",
+      "cn": "吉欧矿石 · 水晶山峰 Lower Conveyer 1",
+      "en": "Geo_Rock-Crystal_Peak_Lower_Conveyer_1"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Lower_Conveyer_2",
+      "cat": "geo_soul",
+      "scene": "Mines_02",
+      "rawScene": "Mines_02",
+      "cn": "吉欧矿石 · 水晶山峰 Lower Conveyer 2",
+      "en": "Geo_Rock-Crystal_Peak_Lower_Conveyer_2"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Before_Dark_Room",
+      "cat": "geo_soul",
+      "scene": "Mines_04",
+      "rawScene": "Mines_04",
+      "cn": "吉欧矿石 · 水晶山峰 Before Dark Room",
+      "en": "Geo_Rock-Crystal_Peak_Before_Dark_Room"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Before_Dark_Room_Dupe",
+      "cat": "geo_soul",
+      "scene": "Mines_04",
+      "rawScene": "Mines_04",
+      "cn": "吉欧矿石 · 水晶山峰 Before Dark Room Dupe",
+      "en": "Geo_Rock-Crystal_Peak_Before_Dark_Room_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Above_Spike_Grub",
+      "cat": "geo_soul",
+      "scene": "Mines_05",
+      "rawScene": "Mines_05",
+      "cn": "吉欧矿石 · 水晶山峰 Above Spike Grub",
+      "en": "Geo_Rock-Crystal_Peak_Above_Spike_Grub"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Mimic_Grub",
+      "cat": "geo_soul",
+      "scene": "Mines_16",
+      "rawScene": "Mines_16",
+      "cn": "吉欧矿石 · 水晶山峰 Mimic Grub",
+      "en": "Geo_Rock-Crystal_Peak_Mimic_Grub"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Dive_Egg",
+      "cat": "geo_soul",
+      "scene": "Mines_20",
+      "rawScene": "Mines_20",
+      "cn": "吉欧矿石 · 水晶山峰 Dive Egg",
+      "en": "Geo_Rock-Crystal_Peak_Dive_Egg"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Dive_Egg_Dupe",
+      "cat": "geo_soul",
+      "scene": "Mines_20",
+      "rawScene": "Mines_20",
+      "cn": "吉欧矿石 · 水晶山峰 Dive Egg Dupe",
+      "en": "Geo_Rock-Crystal_Peak_Dive_Egg_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Conga_Line",
+      "cat": "geo_soul",
+      "scene": "Mines_20",
+      "rawScene": "Mines_20",
+      "cn": "吉欧矿石 · 水晶山峰 Conga Line",
+      "en": "Geo_Rock-Crystal_Peak_Conga_Line"
+    },
+    {
+      "id": "Geo_Rock-Hallownest_Crown_Dive",
+      "cat": "geo_soul",
+      "scene": "Mines_25",
+      "rawScene": "Mines_25",
+      "cn": "吉欧矿石 · 圣巢之冠 Dive",
+      "en": "Geo_Rock-Hallownest_Crown_Dive"
+    },
+    {
+      "id": "Geo_Rock-Hallownest_Crown_Dive_Dupe",
+      "cat": "geo_soul",
+      "scene": "Mines_25",
+      "rawScene": "Mines_25",
+      "cn": "吉欧矿石 · 圣巢之冠 Dive Dupe",
+      "en": "Geo_Rock-Hallownest_Crown_Dive_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Hallownest_Crown_Hidden",
+      "cat": "geo_soul",
+      "scene": "Mines_25",
+      "rawScene": "Mines_25",
+      "cn": "吉欧矿石 · 圣巢之冠 Hidden",
+      "en": "Geo_Rock-Hallownest_Crown_Hidden"
+    },
+    {
+      "id": "Geo_Rock-Hallownest_Crown_Hidden_Dupe_1",
+      "cat": "geo_soul",
+      "scene": "Mines_25",
+      "rawScene": "Mines_25",
+      "cn": "吉欧矿石 · 圣巢之冠 Hidden Dupe 1",
+      "en": "Geo_Rock-Hallownest_Crown_Hidden_Dupe_1"
+    },
+    {
+      "id": "Geo_Rock-Hallownest_Crown_Hidden_Dupe_2",
+      "cat": "geo_soul",
+      "scene": "Mines_25",
+      "rawScene": "Mines_25",
+      "cn": "吉欧矿石 · 圣巢之冠 Hidden Dupe 2",
+      "en": "Geo_Rock-Hallownest_Crown_Hidden_Dupe_2"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Before_Crystal_Heart",
+      "cat": "geo_soul",
+      "scene": "Mines_31",
+      "rawScene": "Mines_31",
+      "cn": "吉欧矿石 · 水晶山峰 Before Crystal Heart",
+      "en": "Geo_Rock-Crystal_Peak_Before_Crystal_Heart"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Entrance",
+      "cat": "geo_soul",
+      "scene": "Mines_33",
+      "rawScene": "Mines_33",
+      "cn": "吉欧矿石 · 水晶山峰 Entrance",
+      "en": "Geo_Rock-Crystal_Peak_Entrance"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Entrance_Dupe_1",
+      "cat": "geo_soul",
+      "scene": "Mines_33",
+      "rawScene": "Mines_33",
+      "cn": "吉欧矿石 · 水晶山峰 Entrance Dupe 1",
+      "en": "Geo_Rock-Crystal_Peak_Entrance_Dupe_1"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Entrance_Dupe_2",
+      "cat": "geo_soul",
+      "scene": "Mines_33",
+      "rawScene": "Mines_33",
+      "cn": "吉欧矿石 · 水晶山峰 Entrance Dupe 2",
+      "en": "Geo_Rock-Crystal_Peak_Entrance_Dupe_2"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Above_Crushers_Lower",
+      "cat": "geo_soul",
+      "scene": "Mines_37",
+      "rawScene": "Mines_37",
+      "cn": "吉欧矿石 · 水晶山峰 Above Crushers Lower",
+      "en": "Geo_Rock-Crystal_Peak_Above_Crushers_Lower"
+    },
+    {
+      "id": "Geo_Rock-Crystal_Peak_Above_Crushers_Higher",
+      "cat": "geo_soul",
+      "scene": "Mines_37",
+      "rawScene": "Mines_37",
+      "cn": "吉欧矿石 · 水晶山峰 Above Crushers Higher",
+      "en": "Geo_Rock-Crystal_Peak_Above_Crushers_Higher"
+    },
+    {
+      "id": "Geo_Rock-Resting_Grounds_Catacombs_Grub",
+      "cat": "geo_soul",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "吉欧矿石 · 安息之地 Catacombs Grub",
+      "en": "Geo_Rock-Resting_Grounds_Catacombs_Grub"
+    },
+    {
+      "id": "Geo_Rock-Resting_Grounds_Catacombs_Left_Dupe",
+      "cat": "geo_soul",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "吉欧矿石 · 安息之地 Catacombs Left Dupe",
+      "en": "Geo_Rock-Resting_Grounds_Catacombs_Left_Dupe"
+    },
+    {
+      "id": "Geo_Rock-Resting_Grounds_Catacombs_Left",
+      "cat": "geo_soul",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "吉欧矿石 · 安息之地 Catacombs Left",
+      "en": "Geo_Rock-Resting_Grounds_Catacombs_Left"
+    },
+    {
+      "id": "Geo_Rock-Overgrown_Mound",
+      "cat": "geo_soul",
+      "scene": "Fungus3_44",
+      "rawScene": "Room_Fungus_Shaman",
+      "cn": "吉欧矿石 · Overgrown Mound",
+      "en": "Geo_Rock-Overgrown_Mound"
+    },
+    {
+      "id": "Geo_Rock-Fluke_Hermit",
+      "cat": "geo_soul",
+      "scene": "GG_Waterways",
+      "rawScene": "Room_GG_Shortcut",
+      "cn": "吉欧矿石 · Fluke Hermit",
+      "en": "Geo_Rock-Fluke_Hermit"
+    },
+    {
+      "id": "Geo_Rock-Pleasure_House",
+      "cat": "geo_soul",
+      "scene": "Ruins_Elevator",
+      "rawScene": "Ruins_Elevator",
+      "cn": "吉欧矿石 · 欢乐之屋",
+      "en": "Geo_Rock-Pleasure_House"
+    },
+    {
+      "id": "Geo_Rock-City_of_Tears_Quirrel",
+      "cat": "geo_soul",
+      "scene": "Ruins1_03",
+      "rawScene": "Ruins1_03",
+      "cn": "吉欧矿石 · 泪水之城 Quirrel",
+      "en": "Geo_Rock-City_of_Tears_Quirrel"
+    },
+    {
+      "id": "Geo_Rock-City_of_Tears_Lemm",
+      "cat": "geo_soul",
+      "scene": "Ruins1_05b",
+      "rawScene": "Ruins1_05b",
+      "cn": "吉欧矿石 · 泪水之城 Lemm",
+      "en": "Geo_Rock-City_of_Tears_Lemm"
+    },
+    {
+      "id": "Geo_Rock-City_of_Tears_Above_Lemm",
+      "cat": "geo_soul",
+      "scene": "Ruins1_05c",
+      "rawScene": "Ruins1_05c",
+      "cn": "吉欧矿石 · 泪水之城 Above Lemm",
+      "en": "Geo_Rock-City_of_Tears_Above_Lemm"
+    },
+    {
+      "id": "Geo_Rock-Soul_Sanctum",
+      "cat": "geo_soul",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "吉欧矿石 · 灵魂圣所",
+      "en": "Geo_Rock-Soul_Sanctum"
+    },
+    {
+      "id": "Geo_Rock-Watcher's_Spire",
+      "cat": "geo_soul",
+      "scene": "Ruins2_01",
+      "rawScene": "Ruins2_01",
+      "cn": "吉欧矿石 · Watcher's Spire",
+      "en": "Geo_Rock-Watcher's_Spire"
+    },
+    {
+      "id": "Geo_Rock-Above_King's_Station",
+      "cat": "geo_soul",
+      "scene": "Ruins2_05",
+      "rawScene": "Ruins2_05",
+      "cn": "吉欧矿石 · Above 国王驿站",
+      "en": "Geo_Rock-Above_King's_Station"
+    },
+    {
+      "id": "Geo_Rock-King's_Station",
+      "cat": "geo_soul",
+      "scene": "Ruins2_06",
+      "rawScene": "Ruins2_06",
+      "cn": "吉欧矿石 · 国王驿站",
+      "en": "Geo_Rock-King's_Station"
+    },
+    {
+      "id": "Geo_Rock-King's_Pass_Left",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "吉欧矿石 · 国王山道 Left",
+      "en": "Geo_Rock-King's_Pass_Left"
+    },
+    {
+      "id": "Geo_Rock-King's_Pass_Below_Fury",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "吉欧矿石 · 国王山道 Below Fury",
+      "en": "Geo_Rock-King's_Pass_Below_Fury"
+    },
+    {
+      "id": "Geo_Rock-King's_Pass_Hidden",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "吉欧矿石 · 国王山道 Hidden",
+      "en": "Geo_Rock-King's_Pass_Hidden"
+    },
+    {
+      "id": "Geo_Rock-King's_Pass_Collapse",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "吉欧矿石 · 国王山道 Collapse",
+      "en": "Geo_Rock-King's_Pass_Collapse"
+    },
+    {
+      "id": "Geo_Rock-King's_Pass_Above_Fury",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "吉欧矿石 · 国王山道 Above Fury",
+      "en": "Geo_Rock-King's_Pass_Above_Fury"
+    },
+    {
+      "id": "Geo_Rock-Waterways_Tuk",
+      "cat": "geo_soul",
+      "scene": "Waterways_01",
+      "rawScene": "Waterways_01",
+      "cn": "吉欧矿石 · 皇家水道 Tuk",
+      "en": "Geo_Rock-Waterways_Tuk"
+    },
+    {
+      "id": "Geo_Rock-Waterways_Tuk_Alcove",
+      "cat": "geo_soul",
+      "scene": "Waterways_01",
+      "rawScene": "Waterways_01",
+      "cn": "吉欧矿石 · 皇家水道 Tuk Alcove",
+      "en": "Geo_Rock-Waterways_Tuk_Alcove"
+    },
+    {
+      "id": "Geo_Rock-Waterways_Left",
+      "cat": "geo_soul",
+      "scene": "Waterways_04b",
+      "rawScene": "Waterways_04b",
+      "cn": "吉欧矿石 · 皇家水道 Left",
+      "en": "Geo_Rock-Waterways_Left"
+    },
+    {
+      "id": "Geo_Rock-Waterways_East",
+      "cat": "geo_soul",
+      "scene": "Waterways_07",
+      "rawScene": "Waterways_07",
+      "cn": "吉欧矿石 · 皇家水道 East",
+      "en": "Geo_Rock-Waterways_East"
+    },
+    {
+      "id": "Geo_Rock-Waterways_Flukemarm",
+      "cat": "geo_soul",
+      "scene": "Waterways_08",
+      "rawScene": "Waterways_08",
+      "cn": "吉欧矿石 · 皇家水道 Flukemarm",
+      "en": "Geo_Rock-Waterways_Flukemarm"
+    },
+    {
+      "id": "Boss_Geo-Massive_Moss_Charger",
+      "cat": "boss",
+      "scene": "Fungus1_29",
+      "rawScene": "Fungus1_29",
+      "cn": "Boss · 大型苔藓冲锋者",
+      "en": "Boss_Geo-Massive_Moss_Charger"
+    },
+    {
+      "id": "Boss_Geo-Gorgeous_Husk",
+      "cat": "boss",
+      "scene": "Ruins2_04",
+      "rawScene": "Ruins_House_02",
+      "cn": "精英怪 · 华丽躯壳 (420吉欧)",
+      "en": "Boss_Geo-Gorgeous_Husk"
+    },
+    {
+      "id": "Boss_Geo-Sanctum_Soul_Warrior",
+      "cat": "boss",
+      "scene": "Ruins1_23",
+      "rawScene": "Ruins1_23",
+      "cn": "小 Boss · 灵魂战士",
+      "en": "Boss_Geo-Sanctum_Soul_Warrior"
+    },
+    {
+      "id": "Boss_Geo-Elegant_Soul_Warrior",
+      "cat": "boss",
+      "scene": "Ruins1_31b",
+      "rawScene": "Ruins1_31b",
+      "cn": "小 Boss · 优雅钥匙灵魂战士",
+      "en": "Boss_Geo-Elegant_Soul_Warrior"
+    },
+    {
+      "id": "Boss_Geo-Crystal_Guardian",
+      "cat": "boss",
+      "scene": "Mines_18",
+      "rawScene": "Mines_18",
+      "cn": "Boss · 水晶守卫 (长椅)",
+      "en": "Boss_Geo-Crystal_Guardian"
+    },
+    {
+      "id": "Boss_Geo-Enraged_Guardian",
+      "cat": "boss",
+      "scene": "Mines_32",
+      "rawScene": "Mines_32",
+      "cn": "Boss · 暴怒守卫 (面具碎片)",
+      "en": "Boss_Geo-Enraged_Guardian"
+    },
+    {
+      "id": "Boss_Geo-Gruz_Mother",
+      "cat": "boss",
+      "scene": "Crossroads_04",
+      "rawScene": "Crossroads_04",
+      "cn": "Boss · 格鲁兹之母",
+      "en": "Boss_Geo-Gruz_Mother"
+    },
+    {
+      "id": "Boss_Geo-Vengefly_King",
+      "cat": "boss",
+      "scene": "Fungus1_20_v02",
+      "rawScene": "Fungus1_20_v02",
+      "cn": "Boss · 复仇蝇之王 (救左特)",
+      "en": "Boss_Geo-Vengefly_King"
+    },
+    {
+      "id": "Soul_Totem-Basin",
+      "cat": "geo_soul",
+      "scene": "Abyss_04",
+      "rawScene": "Abyss_04",
+      "cn": "灵魂图腾 · 古老盆地",
+      "en": "Soul_Totem-Basin"
+    },
+    {
+      "id": "Soul_Totem-Cliffs_Main",
+      "cat": "geo_soul",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "灵魂图腾 · 呼啸悬崖 Main",
+      "en": "Soul_Totem-Cliffs_Main"
+    },
+    {
+      "id": "Soul_Totem-Cliffs_Gorb",
+      "cat": "geo_soul",
+      "scene": "Cliffs_02",
+      "rawScene": "Cliffs_02",
+      "cn": "灵魂图腾 · 呼啸悬崖 Gorb",
+      "en": "Soul_Totem-Cliffs_Gorb"
+    },
+    {
+      "id": "Soul_Totem-Cliffs_Joni's",
+      "cat": "geo_soul",
+      "scene": "Cliffs_04",
+      "rawScene": "Cliffs_04",
+      "cn": "灵魂图腾 · 呼啸悬崖 Joni's",
+      "en": "Soul_Totem-Cliffs_Joni's"
+    },
+    {
+      "id": "Soul_Totem-Crossroads_Goam_Journal",
+      "cat": "geo_soul",
+      "scene": "Crossroads_18",
+      "rawScene": "Crossroads_18",
+      "cn": "灵魂图腾 · 遗忘十字路 Goam Journal",
+      "en": "Soul_Totem-Crossroads_Goam_Journal"
+    },
+    {
+      "id": "Soul_Totem-Crossroads_Shops",
+      "cat": "geo_soul",
+      "scene": "Crossroads_19",
+      "rawScene": "Crossroads_19",
+      "cn": "灵魂图腾 · 遗忘十字路 Shops",
+      "en": "Soul_Totem-Crossroads_Shops"
+    },
+    {
+      "id": "Soul_Totem-Crossroads_Mawlek_Upper",
+      "cat": "geo_soul",
+      "scene": "Crossroads_25",
+      "rawScene": "Crossroads_25",
+      "cn": "灵魂图腾 · 遗忘十字路 Mawlek Upper",
+      "en": "Soul_Totem-Crossroads_Mawlek_Upper"
+    },
+    {
+      "id": "Soul_Totem-Crossroads_Acid",
+      "cat": "geo_soul",
+      "scene": "Crossroads_35",
+      "rawScene": "Crossroads_35",
+      "cn": "灵魂图腾 · 遗忘十字路 Acid",
+      "en": "Soul_Totem-Crossroads_Acid"
+    },
+    {
+      "id": "Soul_Totem-Crossroads_Mawlek_Lower",
+      "cat": "geo_soul",
+      "scene": "Crossroads_36",
+      "rawScene": "Crossroads_36",
+      "cn": "灵魂图腾 · 遗忘十字路 Mawlek Lower",
+      "en": "Soul_Totem-Crossroads_Mawlek_Lower"
+    },
+    {
+      "id": "Soul_Totem-Crossroads_Myla",
+      "cat": "geo_soul",
+      "scene": "Crossroads_45",
+      "rawScene": "Crossroads_45",
+      "cn": "灵魂图腾 · 遗忘十字路 Myla",
+      "en": "Soul_Totem-Crossroads_Myla"
+    },
+    {
+      "id": "Soul_Totem-Ancestral_Mound",
+      "cat": "geo_soul",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "灵魂图腾 · 先祖山丘",
+      "en": "Soul_Totem-Ancestral_Mound"
+    },
+    {
+      "id": "Soul_Totem-Distant_Village",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_10",
+      "cn": "灵魂图腾 · Distant Village",
+      "en": "Soul_Totem-Distant_Village"
+    },
+    {
+      "id": "Soul_Totem-Deepnest_Vessel",
+      "cat": "geo_soul",
+      "scene": "Deepnest_38",
+      "rawScene": "Deepnest_38",
+      "cn": "灵魂图腾 · 深邃巢穴 Vessel",
+      "en": "Soul_Totem-Deepnest_Vessel"
+    },
+    {
+      "id": "Soul_Totem-Mask_Maker",
+      "cat": "geo_soul",
+      "scene": "Deepnest_42",
+      "rawScene": "Deepnest_42",
+      "cn": "灵魂图腾 · Mask Maker",
+      "en": "Soul_Totem-Mask_Maker"
+    },
+    {
+      "id": "Soul_Totem-Lower_Kingdom's_Edge_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_01",
+      "rawScene": "Deepnest_East_01",
+      "cn": "灵魂图腾 · Lower 王国边缘 1",
+      "en": "Soul_Totem-Lower_Kingdom's_Edge_1"
+    },
+    {
+      "id": "Soul_Totem-Lower_Kingdom's_Edge_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_02",
+      "rawScene": "Deepnest_East_02",
+      "cn": "灵魂图腾 · Lower 王国边缘 2",
+      "en": "Soul_Totem-Lower_Kingdom's_Edge_2"
+    },
+    {
+      "id": "Soul_Totem-Upper_Kingdom's_Edge",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_07",
+      "rawScene": "Deepnest_East_07",
+      "cn": "灵魂图腾 · Upper 王国边缘",
+      "en": "Soul_Totem-Upper_Kingdom's_Edge"
+    },
+    {
+      "id": "Soul_Totem-Kingdom's_Edge_Camp",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_11",
+      "rawScene": "Deepnest_East_11",
+      "cn": "灵魂图腾 · 王国边缘 Camp",
+      "en": "Soul_Totem-Kingdom's_Edge_Camp"
+    },
+    {
+      "id": "Soul_Totem-Oro_Dive_2",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_14",
+      "cn": "灵魂图腾 · Oro Dive 2",
+      "en": "Soul_Totem-Oro_Dive_2"
+    },
+    {
+      "id": "Soul_Totem-Oro_Dive_1",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_14",
+      "cn": "灵魂图腾 · Oro Dive 1",
+      "en": "Soul_Totem-Oro_Dive_1"
+    },
+    {
+      "id": "Soul_Totem-Oro",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_16",
+      "rawScene": "Deepnest_East_16",
+      "cn": "灵魂图腾 · Oro",
+      "en": "Soul_Totem-Oro"
+    },
+    {
+      "id": "Soul_Totem-420_Geo_Rock",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_17",
+      "cn": "灵魂图腾 · 420 Geo Rock",
+      "en": "Soul_Totem-420_Geo_Rock"
+    },
+    {
+      "id": "Soul_Totem-Beast's_Den",
+      "cat": "geo_soul",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "灵魂图腾 · 野兽巢穴",
+      "en": "Soul_Totem-Beast's_Den"
+    },
+    {
+      "id": "Soul_Totem-Greenpath_Hunter's_Journal",
+      "cat": "geo_soul",
+      "scene": "Fungus1_07",
+      "rawScene": "Fungus1_07",
+      "cn": "灵魂图腾 · 苍绿之径 Hunter's Journal",
+      "en": "Soul_Totem-Greenpath_Hunter's_Journal"
+    },
+    {
+      "id": "Soul_Totem-Greenpath_MMC",
+      "cat": "geo_soul",
+      "scene": "Fungus1_29",
+      "rawScene": "Fungus1_29",
+      "cn": "灵魂图腾 · 苍绿之径 MMC",
+      "en": "Soul_Totem-Greenpath_MMC"
+    },
+    {
+      "id": "Soul_Totem-Greenpath_Below_Toll",
+      "cat": "geo_soul",
+      "scene": "Fungus1_30",
+      "rawScene": "Fungus1_30",
+      "cn": "灵魂图腾 · 苍绿之径 Below Toll",
+      "en": "Soul_Totem-Greenpath_Below_Toll"
+    },
+    {
+      "id": "Soul_Totem-Before_Pilgrim's_Way",
+      "cat": "geo_soul",
+      "scene": "Fungus2_10",
+      "rawScene": "Fungus2_10",
+      "cn": "灵魂图腾 · Before Pilgrim's Way",
+      "en": "Soul_Totem-Before_Pilgrim's_Way"
+    },
+    {
+      "id": "Soul_Totem-Pilgrim's_Way",
+      "cat": "geo_soul",
+      "scene": "Fungus2_21",
+      "rawScene": "Fungus2_21",
+      "cn": "灵魂图腾 · Pilgrim's Way",
+      "en": "Soul_Totem-Pilgrim's_Way"
+    },
+    {
+      "id": "Soul_Totem-Fungal_Core",
+      "cat": "geo_soul",
+      "scene": "Fungus2_29",
+      "rawScene": "Fungus2_29",
+      "cn": "灵魂图腾 · 真菌荒地 Core",
+      "en": "Soul_Totem-Fungal_Core"
+    },
+    {
+      "id": "Soul_Totem-Top_Left_Queen's_Gardens",
+      "cat": "geo_soul",
+      "scene": "Fungus3_21",
+      "rawScene": "Fungus3_21",
+      "cn": "灵魂图腾 · Top Left 王后花园",
+      "en": "Soul_Totem-Top_Left_Queen's_Gardens"
+    },
+    {
+      "id": "Soul_Totem-Below_Marmu",
+      "cat": "geo_soul",
+      "scene": "Fungus3_40",
+      "rawScene": "Fungus3_40",
+      "cn": "灵魂图腾 · Below Marmu",
+      "en": "Soul_Totem-Below_Marmu"
+    },
+    {
+      "id": "Soul_Totem-Upper_Crystal_Peak",
+      "cat": "geo_soul",
+      "scene": "Mines_20",
+      "rawScene": "Mines_20",
+      "cn": "灵魂图腾 · Upper 水晶山峰",
+      "en": "Soul_Totem-Upper_Crystal_Peak"
+    },
+    {
+      "id": "Soul_Totem-Hallownest_Crown",
+      "cat": "geo_soul",
+      "scene": "Mines_25",
+      "rawScene": "Mines_25",
+      "cn": "灵魂图腾 · 圣巢之冠",
+      "en": "Soul_Totem-Hallownest_Crown"
+    },
+    {
+      "id": "Soul_Totem-Outside_Crystallized_Mound",
+      "cat": "geo_soul",
+      "scene": "Mines_28",
+      "rawScene": "Mines_28",
+      "cn": "灵魂图腾 · Outside 结晶山丘",
+      "en": "Soul_Totem-Outside_Crystallized_Mound"
+    },
+    {
+      "id": "Soul_Totem-Crystal_Heart_1",
+      "cat": "geo_soul",
+      "scene": "Mines_31",
+      "rawScene": "Mines_31",
+      "cn": "灵魂图腾 · Crystal Heart 1",
+      "en": "Soul_Totem-Crystal_Heart_1"
+    },
+    {
+      "id": "Soul_Totem-Crystal_Heart_2",
+      "cat": "geo_soul",
+      "scene": "Mines_31",
+      "rawScene": "Mines_31",
+      "cn": "灵魂图腾 · Crystal Heart 2",
+      "en": "Soul_Totem-Crystal_Heart_2"
+    },
+    {
+      "id": "Soul_Totem-Crystallized_Mound",
+      "cat": "geo_soul",
+      "scene": "Mines_28",
+      "rawScene": "Mines_35",
+      "cn": "灵魂图腾 · 结晶山丘",
+      "en": "Soul_Totem-Crystallized_Mound"
+    },
+    {
+      "id": "Soul_Totem-Resting_Grounds",
+      "cat": "geo_soul",
+      "scene": "RestingGrounds_05",
+      "rawScene": "RestingGrounds_05",
+      "cn": "灵魂图腾 · 安息之地",
+      "en": "Soul_Totem-Resting_Grounds"
+    },
+    {
+      "id": "Soul_Totem-Below_Xero",
+      "cat": "geo_soul",
+      "scene": "RestingGrounds_06",
+      "rawScene": "RestingGrounds_06",
+      "cn": "灵魂图腾 · Below Xero",
+      "en": "Soul_Totem-Below_Xero"
+    },
+    {
+      "id": "Soul_Totem-Sanctum_Below_Soul_Master",
+      "cat": "geo_soul",
+      "scene": "Ruins1_24",
+      "rawScene": "Ruins1_24",
+      "cn": "灵魂图腾 · Sanctum Below 灵魂大师",
+      "en": "Soul_Totem-Sanctum_Below_Soul_Master"
+    },
+    {
+      "id": "Soul_Totem-Sanctum_Below_Chest",
+      "cat": "geo_soul",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "灵魂图腾 · Sanctum Below Chest",
+      "en": "Soul_Totem-Sanctum_Below_Chest"
+    },
+    {
+      "id": "Soul_Totem-Sanctum_Above_Grub",
+      "cat": "geo_soul",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "灵魂图腾 · Sanctum Above Grub",
+      "en": "Soul_Totem-Sanctum_Above_Grub"
+    },
+    {
+      "id": "Soul_Totem-Waterways_Entrance",
+      "cat": "geo_soul",
+      "scene": "Waterways_01",
+      "rawScene": "Waterways_01",
+      "cn": "灵魂图腾 · 皇家水道 Entrance",
+      "en": "Soul_Totem-Waterways_Entrance"
+    },
+    {
+      "id": "Soul_Totem-Top_Left_Waterways",
+      "cat": "geo_soul",
+      "scene": "Waterways_04b",
+      "rawScene": "Waterways_04b",
+      "cn": "灵魂图腾 · Top Left 皇家水道",
+      "en": "Soul_Totem-Top_Left_Waterways"
+    },
+    {
+      "id": "Soul_Totem-Waterways_East",
+      "cat": "geo_soul",
+      "scene": "Waterways_07",
+      "rawScene": "Waterways_07",
+      "cn": "灵魂图腾 · 皇家水道 East",
+      "en": "Soul_Totem-Waterways_East"
+    },
+    {
+      "id": "Soul_Totem-Waterways_Flukemarm",
+      "cat": "geo_soul",
+      "scene": "Waterways_08",
+      "rawScene": "Waterways_08",
+      "cn": "灵魂图腾 · 皇家水道 Flukemarm",
+      "en": "Soul_Totem-Waterways_Flukemarm"
+    },
+    {
+      "id": "Soul_Totem-White_Palace_Entrance",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_02",
+      "cn": "灵魂图腾 · 白色宫殿 Entrance",
+      "en": "Soul_Totem-White_Palace_Entrance"
+    },
+    {
+      "id": "Soul_Totem-White_Palace_Hub",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_03_hub",
+      "cn": "灵魂图腾 · 白色宫殿 Hub",
+      "en": "Soul_Totem-White_Palace_Hub"
+    },
+    {
+      "id": "Soul_Totem-White_Palace_Left",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_04",
+      "cn": "灵魂图腾 · 白色宫殿 Left",
+      "en": "Soul_Totem-White_Palace_Left"
+    },
+    {
+      "id": "Soul_Totem-White_Palace_Final",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_09",
+      "cn": "灵魂图腾 · 白色宫殿 Final",
+      "en": "Soul_Totem-White_Palace_Final"
+    },
+    {
+      "id": "Soul_Totem-White_Palace_Right",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_15",
+      "cn": "灵魂图腾 · 白色宫殿 Right",
+      "en": "Soul_Totem-White_Palace_Right"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Below_Lever",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_17",
+      "cn": "灵魂图腾 · 苦痛之路 Below Lever",
+      "en": "Soul_Totem-Path_of_Pain_Below_Lever"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Left_of_Lever",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_17",
+      "cn": "灵魂图腾 · 苦痛之路 Left of Lever",
+      "en": "Soul_Totem-Path_of_Pain_Left_of_Lever"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Entrance",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_18",
+      "cn": "灵魂图腾 · 苦痛之路 Entrance",
+      "en": "Soul_Totem-Path_of_Pain_Entrance"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Second",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_18",
+      "cn": "灵魂图腾 · 苦痛之路 Second",
+      "en": "Soul_Totem-Path_of_Pain_Second"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Hidden",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_19",
+      "cn": "灵魂图腾 · 苦痛之路 Hidden",
+      "en": "Soul_Totem-Path_of_Pain_Hidden"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Below_Thornskip",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_19",
+      "cn": "灵魂图腾 · 苦痛之路 Below Thornskip",
+      "en": "Soul_Totem-Path_of_Pain_Below_Thornskip"
+    },
+    {
+      "id": "Soul_Totem-Path_of_Pain_Final",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_20",
+      "cn": "灵魂图腾 · 苦痛之路 Final",
+      "en": "Soul_Totem-Path_of_Pain_Final"
+    },
+    {
+      "id": "Soul_Totem-Pale_Lurker",
+      "cat": "geo_soul",
+      "scene": "GG_Lurker",
+      "rawScene": "GG_Lurker",
+      "cn": "灵魂图腾 · 苍白潜伏者",
+      "en": "Soul_Totem-Pale_Lurker"
+    },
+    {
+      "id": "Lore_Tablet-City_Entrance",
+      "cat": "geo_soul",
+      "scene": "Ruins1_02",
+      "rawScene": "Ruins1_02",
+      "cn": "背景石碑 · 泪水之城 Entrance",
+      "en": "Lore_Tablet-City_Entrance"
+    },
+    {
+      "id": "Lore_Tablet-Pleasure_House",
+      "cat": "geo_soul",
+      "scene": "Ruins_Elevator",
+      "rawScene": "Ruins_Elevator",
+      "cn": "背景石碑 · 欢乐之屋",
+      "en": "Lore_Tablet-Pleasure_House"
+    },
+    {
+      "id": "Lore_Tablet-Sanctum_Entrance",
+      "cat": "geo_soul",
+      "scene": "Ruins1_23",
+      "rawScene": "Ruins1_23",
+      "cn": "背景石碑 · Sanctum Entrance",
+      "en": "Lore_Tablet-Sanctum_Entrance"
+    },
+    {
+      "id": "Lore_Tablet-Sanctum_Past_Soul_Master",
+      "cat": "geo_soul",
+      "scene": "Ruins1_32",
+      "rawScene": "Ruins1_32",
+      "cn": "背景石碑 · Sanctum Past 灵魂大师",
+      "en": "Lore_Tablet-Sanctum_Past_Soul_Master"
+    },
+    {
+      "id": "Lore_Tablet-Watcher's_Spire",
+      "cat": "geo_soul",
+      "scene": "Ruins2_Watcher_Room",
+      "rawScene": "Ruins2_Watcher_Room",
+      "cn": "背景石碑 · Watcher's Spire",
+      "en": "Lore_Tablet-Watcher's_Spire"
+    },
+    {
+      "id": "Lore_Tablet-Archives_Upper",
+      "cat": "geo_soul",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive_02",
+      "cn": "背景石碑 · Archives Upper",
+      "en": "Lore_Tablet-Archives_Upper"
+    },
+    {
+      "id": "Lore_Tablet-Archives_Left",
+      "cat": "geo_soul",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive_02",
+      "cn": "背景石碑 · Archives Left",
+      "en": "Lore_Tablet-Archives_Left"
+    },
+    {
+      "id": "Lore_Tablet-Archives_Right",
+      "cat": "geo_soul",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive_02",
+      "cn": "背景石碑 · Archives Right",
+      "en": "Lore_Tablet-Archives_Right"
+    },
+    {
+      "id": "Lore_Tablet-Pilgrim's_Way_1",
+      "cat": "geo_soul",
+      "scene": "Crossroads_11_alt",
+      "rawScene": "Crossroads_11_alt",
+      "cn": "背景石碑 · Pilgrim's Way 1",
+      "en": "Lore_Tablet-Pilgrim's_Way_1"
+    },
+    {
+      "id": "Lore_Tablet-Pilgrim's_Way_2",
+      "cat": "geo_soul",
+      "scene": "Fungus2_21",
+      "rawScene": "Fungus2_21",
+      "cn": "背景石碑 · Pilgrim's Way 2",
+      "en": "Lore_Tablet-Pilgrim's_Way_2"
+    },
+    {
+      "id": "Lore_Tablet-Mantis_Outskirts",
+      "cat": "geo_soul",
+      "scene": "Fungus2_12",
+      "rawScene": "Fungus2_12",
+      "cn": "背景石碑 · Mantis Outskirts",
+      "en": "Lore_Tablet-Mantis_Outskirts"
+    },
+    {
+      "id": "Lore_Tablet-Mantis_Village",
+      "cat": "geo_soul",
+      "scene": "Fungus2_14",
+      "rawScene": "Fungus2_14",
+      "cn": "背景石碑 · 螳螂村",
+      "en": "Lore_Tablet-Mantis_Village"
+    },
+    {
+      "id": "Lore_Tablet-Greenpath_Upper_Hidden",
+      "cat": "geo_soul",
+      "scene": "Fungus1_17",
+      "rawScene": "Fungus1_17",
+      "cn": "背景石碑 · 苍绿之径 Upper Hidden",
+      "en": "Lore_Tablet-Greenpath_Upper_Hidden"
+    },
+    {
+      "id": "Lore_Tablet-Greenpath_Below_Toll",
+      "cat": "geo_soul",
+      "scene": "Fungus1_30",
+      "rawScene": "Fungus1_30",
+      "cn": "背景石碑 · 苍绿之径 Below Toll",
+      "en": "Lore_Tablet-Greenpath_Below_Toll"
+    },
+    {
+      "id": "Lore_Tablet-Greenpath_Lifeblood",
+      "cat": "geo_soul",
+      "scene": "Fungus1_32",
+      "rawScene": "Fungus1_32",
+      "cn": "背景石碑 · 苍绿之径 Lifeblood",
+      "en": "Lore_Tablet-Greenpath_Lifeblood"
+    },
+    {
+      "id": "Lore_Tablet-Greenpath_Stag",
+      "cat": "geo_soul",
+      "scene": "Fungus1_21",
+      "rawScene": "Fungus1_21",
+      "cn": "背景石碑 · 苍绿之径 Stag",
+      "en": "Lore_Tablet-Greenpath_Stag"
+    },
+    {
+      "id": "Lore_Tablet-Greenpath_QG",
+      "cat": "geo_soul",
+      "scene": "Fungus1_13",
+      "rawScene": "Fungus1_13",
+      "cn": "背景石碑 · 苍绿之径 QG",
+      "en": "Lore_Tablet-Greenpath_QG"
+    },
+    {
+      "id": "Lore_Tablet-Greenpath_Lower_Hidden",
+      "cat": "geo_soul",
+      "scene": "Fungus1_19",
+      "rawScene": "Fungus1_19",
+      "cn": "背景石碑 · 苍绿之径 Lower Hidden",
+      "en": "Lore_Tablet-Greenpath_Lower_Hidden"
+    },
+    {
+      "id": "Lore_Tablet-Dung_Defender",
+      "cat": "geo_soul",
+      "scene": "Waterways_07",
+      "rawScene": "Waterways_07",
+      "cn": "背景石碑 · 粪虫防御者",
+      "en": "Lore_Tablet-Dung_Defender"
+    },
+    {
+      "id": "Lore_Tablet-Spore_Shroom",
+      "cat": "geo_soul",
+      "scene": "Fungus2_20",
+      "rawScene": "Fungus2_20",
+      "cn": "背景石碑 · Spore Shroom",
+      "en": "Lore_Tablet-Spore_Shroom"
+    },
+    {
+      "id": "Lore_Tablet-Fungal_Wastes_Hidden",
+      "cat": "geo_soul",
+      "scene": "Fungus2_07",
+      "rawScene": "Fungus2_07",
+      "cn": "背景石碑 · 真菌荒地 Hidden",
+      "en": "Lore_Tablet-Fungal_Wastes_Hidden"
+    },
+    {
+      "id": "Lore_Tablet-Fungal_Wastes_Below_Shrumal_Ogres",
+      "cat": "geo_soul",
+      "scene": "Fungus2_04",
+      "rawScene": "Fungus2_04",
+      "cn": "背景石碑 · 真菌荒地 Below 双蘑菇巨怪",
+      "en": "Lore_Tablet-Fungal_Wastes_Below_Shrumal_Ogres"
+    },
+    {
+      "id": "Lore_Tablet-Fungal_Core",
+      "cat": "geo_soul",
+      "scene": "Fungus2_30",
+      "rawScene": "Fungus2_30",
+      "cn": "背景石碑 · 真菌荒地 Core",
+      "en": "Lore_Tablet-Fungal_Core"
+    },
+    {
+      "id": "Lore_Tablet-Ancient_Basin",
+      "cat": "geo_soul",
+      "scene": "Abyss_06_Core",
+      "rawScene": "Abyss_06_Core",
+      "cn": "背景石碑 · 古老盆地",
+      "en": "Lore_Tablet-Ancient_Basin"
+    },
+    {
+      "id": "Lore_Tablet-King's_Pass_Focus",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "背景石碑 · 国王山道 Focus",
+      "en": "Lore_Tablet-King's_Pass_Focus"
+    },
+    {
+      "id": "Lore_Tablet-King's_Pass_Fury",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "背景石碑 · 国王山道 Fury",
+      "en": "Lore_Tablet-King's_Pass_Fury"
+    },
+    {
+      "id": "Lore_Tablet-King's_Pass_Exit",
+      "cat": "geo_soul",
+      "scene": "Tutorial_01",
+      "rawScene": "Tutorial_01",
+      "cn": "背景石碑 · 国王山道 Exit",
+      "en": "Lore_Tablet-King's_Pass_Exit"
+    },
+    {
+      "id": "Lore_Tablet-World_Sense",
+      "cat": "geo_soul",
+      "scene": "Crossroads_02",
+      "rawScene": "Room_temple",
+      "cn": "背景石碑 · World Sense",
+      "en": "Lore_Tablet-World_Sense"
+    },
+    {
+      "id": "Lore_Tablet-Howling_Cliffs",
+      "cat": "geo_soul",
+      "scene": "Cliffs_01",
+      "rawScene": "Cliffs_01",
+      "cn": "背景石碑 · 呼啸悬崖",
+      "en": "Lore_Tablet-Howling_Cliffs"
+    },
+    {
+      "id": "Lore_Tablet-Kingdom's_Edge",
+      "cat": "geo_soul",
+      "scene": "Deepnest_East_14",
+      "rawScene": "Deepnest_East_17",
+      "cn": "背景石碑 · 王国边缘",
+      "en": "Lore_Tablet-Kingdom's_Edge"
+    },
+    {
+      "id": "Lore_Tablet-Palace_Workshop",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_08",
+      "cn": "背景石碑 · Palace Workshop",
+      "en": "Lore_Tablet-Palace_Workshop"
+    },
+    {
+      "id": "Lore_Tablet-Palace_Throne",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_09",
+      "cn": "背景石碑 · Palace Throne",
+      "en": "Lore_Tablet-Palace_Throne"
+    },
+    {
+      "id": "Lore_Tablet-Path_of_Pain_Entrance",
+      "cat": "geo_soul",
+      "scene": "Abyss_05",
+      "rawScene": "White_Palace_18",
+      "cn": "背景石碑 · 苦痛之路 Entrance",
+      "en": "Lore_Tablet-Path_of_Pain_Entrance"
+    },
+    {
+      "id": "Bench_Town",
+      "cat": "bench",
+      "scene": "Town",
+      "rawScene": "Town",
+      "cn": "德特茅斯 · 广场长椅",
+      "en": "Bench_Town"
+    },
+    {
+      "id": "Bench_Crossroads_Stag",
+      "cat": "bench",
+      "scene": "Crossroads_47",
+      "rawScene": "Crossroads_47",
+      "cn": "遗忘十字路 · 鹿角虫站长椅",
+      "en": "Bench_Crossroads_Stag"
+    },
+    {
+      "id": "Bench_Crossroads_Spa",
+      "cat": "bench",
+      "scene": "Crossroads_30",
+      "rawScene": "Crossroads_30",
+      "cn": "遗忘十字路 · 温泉 & 长椅",
+      "en": "Bench_Crossroads_Spa"
+    },
+    {
+      "id": "Bench_Crossroads_Salubra",
+      "cat": "bench",
+      "scene": "Crossroads_04",
+      "rawScene": "Crossroads_04",
+      "cn": "遗忘十字路 · 萨鲁巴护符店长椅",
+      "en": "Bench_Crossroads_Salubra"
+    },
+    {
+      "id": "Bench_Black_Egg",
+      "cat": "bench",
+      "scene": "Crossroads_02",
+      "rawScene": "Room_Final_Boss_Atrium",
+      "cn": "黑卵圣殿 · 长椅",
+      "en": "Bench_Black_Egg"
+    },
+    {
+      "id": "Bench_Ancestral_Mound",
+      "cat": "bench",
+      "scene": "Crossroads_06",
+      "rawScene": "Crossroads_ShamanTemple",
+      "cn": "先祖山丘 · 长椅",
+      "en": "Bench_Ancestral_Mound"
+    },
+    {
+      "id": "Bench_Greenpath_Entrance",
+      "cat": "bench",
+      "scene": "Fungus1_01b",
+      "rawScene": "Fungus1_01b",
+      "cn": "苍绿之径入口 · 长椅",
+      "en": "Bench_Greenpath_Entrance"
+    },
+    {
+      "id": "Bench_Greenpath_Lake",
+      "cat": "bench",
+      "scene": "Fungus1_26",
+      "rawScene": "Room_Slug_Shrine",
+      "cn": "乌恩之湖 · 长椅",
+      "en": "Bench_Greenpath_Lake"
+    },
+    {
+      "id": "Bench_Greenpath_Stone",
+      "cat": "bench",
+      "scene": "Fungus1_37",
+      "rawScene": "Fungus1_37",
+      "cn": "石之庇护所 · 长椅",
+      "en": "Bench_Greenpath_Stone"
+    },
+    {
+      "id": "Bench_Greenpath_Stag",
+      "cat": "bench",
+      "scene": "Fungus1_16_alt",
+      "rawScene": "Fungus1_16_alt",
+      "cn": "苍绿之径 · 鹿角虫站长椅",
+      "en": "Bench_Greenpath_Stag"
+    },
+    {
+      "id": "Bench_Greenpath_Toll",
+      "cat": "bench",
+      "scene": "Fungus1_31",
+      "rawScene": "Fungus1_31",
+      "cn": "苍绿之径下部 · 收费长椅",
+      "en": "Bench_Greenpath_Toll"
+    },
+    {
+      "id": "Bench_Nailmaster_Sheo",
+      "cat": "bench",
+      "scene": "Fungus1_15",
+      "rawScene": "Fungus1_15",
+      "cn": "骨钉大师席奥小屋 · 长椅",
+      "en": "Bench_Nailmaster_Sheo"
+    },
+    {
+      "id": "Bench_Nailmaster_Mato",
+      "cat": "bench",
+      "scene": "Cliffs_02",
+      "rawScene": "Room_nailmaster",
+      "cn": "呼啸悬崖 · 骨钉大师马托长椅",
+      "en": "Bench_Nailmaster_Mato"
+    },
+    {
+      "id": "Bench_Queens_Station",
+      "cat": "bench",
+      "scene": "Fungus2_02",
+      "rawScene": "Fungus2_02",
+      "cn": "王后驿站 · 长椅",
+      "en": "Bench_Queens_Station"
+    },
+    {
+      "id": "Bench_Leg_Eater",
+      "cat": "bench",
+      "scene": "Fungus2_26",
+      "rawScene": "Fungus2_26",
+      "cn": "真菌荒地 · 食腿者长椅",
+      "en": "Bench_Leg_Eater"
+    },
+    {
+      "id": "Bench_Mantis_Village",
+      "cat": "bench",
+      "scene": "Fungus2_31",
+      "rawScene": "Fungus2_31",
+      "cn": "螳螂村 · 长椅 (击败螳螂领主开启)",
+      "en": "Bench_Mantis_Village"
+    },
+    {
+      "id": "Bench_Bretta_Fungal",
+      "cat": "bench",
+      "scene": "Fungus2_13",
+      "rawScene": "Fungus2_13",
+      "cn": "真菌荒地下部 · 长椅",
+      "en": "Bench_Bretta_Fungal"
+    },
+    {
+      "id": "Bench_Archives",
+      "cat": "bench",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive",
+      "cn": "雾之峡谷 · 教师档案馆长椅",
+      "en": "Bench_Archives"
+    },
+    {
+      "id": "Bench_City_Quirrel",
+      "cat": "bench",
+      "scene": "Ruins1_02",
+      "rawScene": "Ruins1_02",
+      "cn": "泪水之城 · 奎若观景长椅",
+      "en": "Bench_City_Quirrel"
+    },
+    {
+      "id": "Bench_City_Toll",
+      "cat": "bench",
+      "scene": "Ruins1_31",
+      "rawScene": "Ruins1_31",
+      "cn": "泪水之城中部 · 收费长椅",
+      "en": "Bench_City_Toll"
+    },
+    {
+      "id": "Bench_City_Storerooms",
+      "cat": "bench",
+      "scene": "Ruins1_29",
+      "rawScene": "Ruins1_29",
+      "cn": "城市仓库 · 长椅",
+      "en": "Bench_City_Storerooms"
+    },
+    {
+      "id": "Bench_Watchers_Spire",
+      "cat": "bench",
+      "scene": "Ruins1_18",
+      "rawScene": "Ruins1_18",
+      "cn": "守望者尖塔 · 长椅",
+      "en": "Bench_Watchers_Spire"
+    },
+    {
+      "id": "Bench_Kings_Station",
+      "cat": "bench",
+      "scene": "Ruins2_08",
+      "rawScene": "Ruins2_08",
+      "cn": "国王驿站 · 长椅",
+      "en": "Bench_Kings_Station"
+    },
+    {
+      "id": "Bench_Pleasure_House",
+      "cat": "bench",
+      "scene": "Ruins_Bathhouse",
+      "rawScene": "Ruins_Bathhouse",
+      "cn": "欢乐之屋 · 温泉 & 长椅",
+      "en": "Bench_Pleasure_House"
+    },
+    {
+      "id": "Bench_Waterways",
+      "cat": "bench",
+      "scene": "Waterways_02",
+      "rawScene": "Waterways_02",
+      "cn": "皇家水道 · 中心长椅",
+      "en": "Bench_Waterways"
+    },
+    {
+      "id": "Bench_Godhome",
+      "cat": "bench",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Atrium",
+      "cn": "垃圾坑 / 神居 · 长椅",
+      "en": "Bench_Godhome"
+    },
+    {
+      "id": "Bench_Crystal_Dark",
+      "cat": "bench",
+      "scene": "Mines_18",
+      "rawScene": "Mines_18",
+      "cn": "水晶山峰 · 水晶守卫长椅",
+      "en": "Bench_Crystal_Dark"
+    },
+    {
+      "id": "Bench_Crystal_Main",
+      "cat": "bench",
+      "scene": "Mines_29",
+      "rawScene": "Mines_29",
+      "cn": "水晶山峰入口 · 长椅",
+      "en": "Bench_Crystal_Main"
+    },
+    {
+      "id": "Bench_Resting_Stag",
+      "cat": "bench",
+      "scene": "RestingGrounds_09",
+      "rawScene": "RestingGrounds_09",
+      "cn": "安息之地 · 鹿角虫站长椅",
+      "en": "Bench_Resting_Stag"
+    },
+    {
+      "id": "Bench_Grey_Mourner",
+      "cat": "bench",
+      "scene": "RestingGrounds_12",
+      "rawScene": "RestingGrounds_12",
+      "cn": "灰色哀悼者宅邸 · 长椅",
+      "en": "Bench_Grey_Mourner"
+    },
+    {
+      "id": "Bench_Spirits_Glade",
+      "cat": "bench",
+      "scene": "RestingGrounds_05",
+      "rawScene": "Room_Tram_RG",
+      "cn": "安息之地 · 上层电车长椅",
+      "en": "Bench_Spirits_Glade"
+    },
+    {
+      "id": "Bench_Deepnest_Spa",
+      "cat": "bench",
+      "scene": "Deepnest_30",
+      "rawScene": "Deepnest_30",
+      "cn": "深邃巢穴 · 温泉 & 长椅",
+      "en": "Bench_Deepnest_Spa"
+    },
+    {
+      "id": "Bench_Failed_Tram",
+      "cat": "bench",
+      "scene": "Deepnest_14",
+      "rawScene": "Deepnest_14",
+      "cn": "失败电车 · 长椅",
+      "en": "Bench_Failed_Tram"
+    },
+    {
+      "id": "Bench_Beasts_Den",
+      "cat": "bench",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_Spider_Town",
+      "cn": "遥远村庄 / 野兽巢穴 · 长椅",
+      "en": "Bench_Beasts_Den"
+    },
+    {
+      "id": "Bench_Basin_Toll",
+      "cat": "bench",
+      "scene": "Abyss_18",
+      "rawScene": "Abyss_18",
+      "cn": "古老盆地 · 收费长椅",
+      "en": "Bench_Basin_Toll"
+    },
+    {
+      "id": "Bench_Hidden_Station",
+      "cat": "bench",
+      "scene": "Abyss_22",
+      "rawScene": "Abyss_22",
+      "cn": "隐藏的驿站 · 长椅",
+      "en": "Bench_Hidden_Station"
+    },
+    {
+      "id": "Bench_Kingdoms_Camp",
+      "cat": "bench",
+      "scene": "Deepnest_East_13",
+      "rawScene": "Deepnest_East_13",
+      "cn": "王国边缘营地 · 长椅",
+      "en": "Bench_Kingdoms_Camp"
+    },
+    {
+      "id": "Bench_Nailmaster_Oro",
+      "cat": "bench",
+      "scene": "Deepnest_East_06",
+      "rawScene": "Deepnest_East_06",
+      "cn": "骨钉大师奥罗小屋 · 长椅",
+      "en": "Bench_Nailmaster_Oro"
+    },
+    {
+      "id": "Bench_Colosseum",
+      "cat": "bench",
+      "scene": "Deepnest_East_09",
+      "rawScene": "Room_Colosseum_02",
+      "cn": "愚人斗兽场地下 · 温泉 & 长椅",
+      "en": "Bench_Colosseum"
+    },
+    {
+      "id": "Bench_Hive",
+      "cat": "bench",
+      "scene": "Hive_01",
+      "rawScene": "Hive_01",
+      "cn": "蜂巢 · 长椅",
+      "en": "Bench_Hive"
+    },
+    {
+      "id": "Bench_QG_Toll",
+      "cat": "bench",
+      "scene": "Fungus3_50",
+      "rawScene": "Fungus3_50",
+      "cn": "王后花园 · 收费长椅",
+      "en": "Bench_QG_Toll"
+    },
+    {
+      "id": "Bench_QG_Center",
+      "cat": "bench",
+      "scene": "Fungus1_24",
+      "rawScene": "Fungus1_24",
+      "cn": "王后花园中部 · 长椅",
+      "en": "Bench_QG_Center"
+    },
+    {
+      "id": "Bench_QG_Stag",
+      "cat": "bench",
+      "scene": "Fungus3_40",
+      "rawScene": "Fungus3_40",
+      "cn": "王后花园 · 鹿角虫站长椅",
+      "en": "Bench_QG_Stag"
+    },
+    {
+      "id": "Tram_Upper_Crossroads",
+      "cat": "stag",
+      "scene": "Crossroads_46",
+      "rawScene": "Crossroads_46",
+      "cn": "上层电车 · 遗忘十字路站",
+      "en": "Tram_Upper_Crossroads"
+    },
+    {
+      "id": "Tram_Upper_Resting",
+      "cat": "stag",
+      "scene": "RestingGrounds_05",
+      "rawScene": "RestingGrounds_05",
+      "cn": "上层电车 · 安息之地站",
+      "en": "Tram_Upper_Resting"
+    },
+    {
+      "id": "Tram_Lower_Basin",
+      "cat": "stag",
+      "scene": "Abyss_03",
+      "rawScene": "Abyss_03",
+      "cn": "下层电车 · 古老盆地站",
+      "en": "Tram_Lower_Basin"
+    },
+    {
+      "id": "Tram_Lower_Edge",
+      "cat": "stag",
+      "scene": "Abyss_03_c",
+      "rawScene": "Abyss_03_c",
+      "cn": "下层电车 · 王国边缘/蜂巢站",
+      "en": "Tram_Lower_Edge"
+    },
+    {
+      "id": "NPC_Nailsmith",
+      "cat": "npc",
+      "scene": "Ruins1_04",
+      "rawScene": "Ruins1_04",
+      "cn": "骨钉铁匠 (消耗吉欧与苍白矿石强化骨钉)",
+      "en": "NPC_Nailsmith"
+    },
+    {
+      "id": "NPC_Lemm",
+      "cat": "npc",
+      "scene": "Ruins1_05b",
+      "rawScene": "Ruins1_05b",
+      "cn": "古董商里姆 (高价收购日记/印章/神像/神秘蛋)",
+      "en": "NPC_Lemm"
+    },
+    {
+      "id": "NPC_Millibelle",
+      "cat": "npc",
+      "scene": "Fungus3_35",
+      "rawScene": "Fungus3_35",
+      "cn": "银行家米莉贝儿 (雾之峡谷存款处)",
+      "en": "NPC_Millibelle"
+    },
+    {
+      "id": "NPC_Tuk",
+      "cat": "npc",
+      "scene": "Waterways_03",
+      "rawScene": "Waterways_03",
+      "cn": "塔克 (出售腐臭蛋)",
+      "en": "NPC_Tuk"
+    },
+    {
+      "id": "NPC_Mask_Maker",
+      "cat": "npc",
+      "scene": "Deepnest_10",
+      "rawScene": "Deepnest_10",
+      "cn": "面具制造师",
+      "en": "NPC_Mask_Maker"
+    },
+    {
+      "id": "NPC_Midwife",
+      "cat": "npc",
+      "scene": "Deepnest_41",
+      "rawScene": "Deepnest_41",
+      "cn": "助产士",
+      "en": "NPC_Midwife"
+    },
+    {
+      "id": "NPC_Bardoon",
+      "cat": "npc",
+      "scene": "Deepnest_East_04",
+      "rawScene": "Deepnest_East_04",
+      "cn": "巴冬",
+      "en": "NPC_Bardoon"
+    },
+    {
+      "id": "NPC_Grey_Mourner",
+      "cat": "npc",
+      "scene": "RestingGrounds_10",
+      "rawScene": "RestingGrounds_10",
+      "cn": "灰色哀悼者 (娇嫩的花任务)",
+      "en": "NPC_Grey_Mourner"
+    },
+    {
+      "id": "Ore_Seer_300",
+      "cat": "ore",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "苍白矿石 · 先知 300 梦境精华奖励",
+      "en": "Ore_Seer_300"
+    },
+    {
+      "id": "Ore_Grub_31",
+      "cat": "ore",
+      "scene": "Crossroads_38",
+      "rawScene": "Crossroads_38",
+      "cn": "苍白矿石 · 幼虫之父救出 31 只幼虫奖励",
+      "en": "Ore_Grub_31"
+    },
+    {
+      "id": "Boss_False_Knight",
+      "cat": "boss",
+      "scene": "Crossroads_10",
+      "rawScene": "Crossroads_10",
+      "cn": "Boss · 假骑士",
+      "en": "Boss_False_Knight"
+    },
+    {
+      "id": "Boss_Brooding_Mawlek",
+      "cat": "boss",
+      "scene": "Crossroads_09",
+      "rawScene": "Crossroads_09",
+      "cn": "Boss · 躁郁的毛里克",
+      "en": "Boss_Brooding_Mawlek"
+    },
+    {
+      "id": "Boss_Hornet_1",
+      "cat": "boss",
+      "scene": "Fungus1_04",
+      "rawScene": "Fungus1_04",
+      "cn": "Boss · 守护者大黄蜂 (一战)",
+      "en": "Boss_Hornet_1"
+    },
+    {
+      "id": "Boss_Mantis_Lords",
+      "cat": "boss",
+      "scene": "Fungus2_15",
+      "rawScene": "Fungus2_15",
+      "cn": "Boss · 螳螂领主",
+      "en": "Boss_Mantis_Lords"
+    },
+    {
+      "id": "Boss_Soul_Master",
+      "cat": "boss",
+      "scene": "Ruins1_24",
+      "rawScene": "Ruins1_24",
+      "cn": "Boss · 灵魂大师",
+      "en": "Boss_Soul_Master"
+    },
+    {
+      "id": "Boss_Watcher_Knights",
+      "cat": "boss",
+      "scene": "Ruins2_03",
+      "rawScene": "Ruins2_03",
+      "cn": "Boss · 守望者骑士",
+      "en": "Boss_Watcher_Knights"
+    },
+    {
+      "id": "Boss_Dung_Defender",
+      "cat": "boss",
+      "scene": "Waterways_05",
+      "rawScene": "Waterways_05",
+      "cn": "Boss · 粪虫防御者",
+      "en": "Boss_Dung_Defender"
+    },
+    {
+      "id": "Boss_Flukemarm",
+      "cat": "boss",
+      "scene": "Waterways_12",
+      "rawScene": "Waterways_12",
+      "cn": "Boss · 吸虫之母",
+      "en": "Boss_Flukemarm"
+    },
+    {
+      "id": "Boss_Broken_Vessel",
+      "cat": "boss",
+      "scene": "Abyss_19",
+      "rawScene": "Abyss_19",
+      "cn": "Boss · 残破容器",
+      "en": "Boss_Broken_Vessel"
+    },
+    {
+      "id": "Boss_Nosk",
+      "cat": "boss",
+      "scene": "Deepnest_32",
+      "rawScene": "Deepnest_32",
+      "cn": "Boss · 诺斯克",
+      "en": "Boss_Nosk"
+    },
+    {
+      "id": "Boss_Collector",
+      "cat": "boss",
+      "scene": "Ruins2_11",
+      "rawScene": "Ruins2_11",
+      "cn": "Boss · 收藏家 (爱之塔)",
+      "en": "Boss_Collector"
+    },
+    {
+      "id": "Boss_Hornet_2",
+      "cat": "boss",
+      "scene": "Deepnest_East_Hornet",
+      "rawScene": "Deepnest_East_Hornet",
+      "cn": "Boss · 岗哨大黄蜂 (二战)",
+      "en": "Boss_Hornet_2"
+    },
+    {
+      "id": "Boss_Uumuu",
+      "cat": "boss",
+      "scene": "Fungus3_47",
+      "rawScene": "Fungus3_archive_02",
+      "cn": "Boss · 乌姆 (教师档案馆)",
+      "en": "Boss_Uumuu"
+    },
+    {
+      "id": "Boss_Traitor_Lord",
+      "cat": "boss",
+      "scene": "Fungus3_23",
+      "rawScene": "Fungus3_23",
+      "cn": "Boss · 叛徒领主",
+      "en": "Boss_Traitor_Lord"
+    },
+    {
+      "id": "Boss_Hive_Knight",
+      "cat": "boss",
+      "scene": "Hive_05",
+      "rawScene": "Hive_05",
+      "cn": "Boss · 蜂巢骑士",
+      "en": "Boss_Hive_Knight"
+    },
+    {
+      "id": "Boss_Hollow_Knight",
+      "cat": "boss",
+      "scene": "Crossroads_02",
+      "rawScene": "Room_Final_Boss_Core",
+      "cn": "主线最终 Boss · 空洞骑士 (黑卵圣殿)",
+      "en": "Boss_Hollow_Knight"
+    },
+    {
+      "id": "Boss_Colosseum",
+      "cat": "boss",
+      "scene": "Deepnest_East_09",
+      "rawScene": "Room_Colosseum_Gold",
+      "cn": "斗兽场第3试炼 Boss · 神之驯兽师 (愚人试炼 +1%)",
+      "en": "Boss_Colosseum"
+    },
+    {
+      "id": "Wayward_Compass",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Room_mapper",
+      "cn": "护符 · 任性指南针 (地图店220吉欧)",
+      "en": "Wayward Compass"
+    },
+    {
+      "id": "Gathering_Swarm",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "护符 · 蜂群集结 (斯莱300吉欧·自动捡钱)",
+      "en": "Gathering Swarm"
+    },
+    {
+      "id": "Stalwart_Shell",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "护符 · 坚硬外壳 (斯莱200吉欧)",
+      "en": "Stalwart Shell"
+    },
+    {
+      "id": "Heavy_Blow",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "护符 · 沉重之击 (斯莱·店主钥匙350吉欧)",
+      "en": "Heavy Blow"
+    },
+    {
+      "id": "Sprintmaster",
+      "cat": "charm",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "护符 · 飞毛腿 (斯莱·店主钥匙400吉欧)",
+      "en": "Sprintmaster"
+    },
+    {
+      "id": "Shaman_Stone",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符 · 萨满之石 (萨鲁巴220吉欧·法术核心神符)",
+      "en": "Shaman Stone"
+    },
+    {
+      "id": "Longnail",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符 · 修长之钉 (萨鲁巴300吉欧)",
+      "en": "Longnail"
+    },
+    {
+      "id": "Steady_Body",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符 · 稳定之体 (萨鲁巴120吉欧)",
+      "en": "Steady Body"
+    },
+    {
+      "id": "Lifeblood_Heart",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符 · 生命血之心 (萨鲁巴250吉欧)",
+      "en": "Lifeblood Heart"
+    },
+    {
+      "id": "Quick_Focus",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符 · 快速聚集 (萨鲁巴800吉欧·回血神符)",
+      "en": "Quick Focus"
+    },
+    {
+      "id": "Fragile_Heart",
+      "cat": "charm",
+      "scene": "Fungus2_26",
+      "rawScene": "Fungus2_26",
+      "cn": "护符 · 易碎心脏 (食腿者·加2格血)",
+      "en": "Fragile Heart"
+    },
+    {
+      "id": "Fragile_Greed",
+      "cat": "charm",
+      "scene": "Fungus2_26",
+      "rawScene": "Fungus2_26",
+      "cn": "护符 · 易碎贪婪 (食腿者)",
+      "en": "Fragile Greed"
+    },
+    {
+      "id": "Fragile_Strength",
+      "cat": "charm",
+      "scene": "Fungus2_26",
+      "rawScene": "Fungus2_26",
+      "cn": "护符 · 易碎力量 (食腿者·平砍伤害+50%)",
+      "en": "Fragile Strength"
+    },
+    {
+      "id": "Grubsong",
+      "cat": "charm",
+      "scene": "Crossroads_38",
+      "rawScene": "Crossroads_38",
+      "cn": "护符 · 幼虫之歌 (救满10只幼虫领奖·挨打回魂)",
+      "en": "Grubsong"
+    },
+    {
+      "id": "Grubberfly's_Elegy",
+      "cat": "charm",
+      "scene": "Crossroads_38",
+      "rawScene": "Crossroads_38",
+      "cn": "护符 · 蜕变挽歌 (救齐46只幼虫终极奖)",
+      "en": "Grubberfly's Elegy"
+    },
+    {
+      "id": "Dream_Wielder",
+      "cat": "charm",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "护符 · 舞梦者 (先知500精华奖励)",
+      "en": "Dream Wielder"
+    },
+    {
+      "id": "Charm_Notch-Salubra_1",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符槽 · 萨鲁巴 #1 (拥有5护符·120吉欧)",
+      "en": "Charm Notch (Salubra 1)"
+    },
+    {
+      "id": "Charm_Notch-Salubra_2",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符槽 · 萨鲁巴 #2 (拥有10护符·500吉欧)",
+      "en": "Charm Notch (Salubra 2)"
+    },
+    {
+      "id": "Charm_Notch-Salubra_3",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符槽 · 萨鲁巴 #3 (拥有18护符·900吉欧)",
+      "en": "Charm Notch (Salubra 3)"
+    },
+    {
+      "id": "Charm_Notch-Salubra_4",
+      "cat": "charm",
+      "scene": "Crossroads_04",
+      "rawScene": "Room_Charm_Shop",
+      "cn": "护符槽 · 萨鲁巴 #4 (拥有25护符·1400吉欧)",
+      "en": "Charm Notch (Salubra 4)"
+    },
+    {
+      "id": "Mask_Shard-Sly_1",
+      "cat": "mask",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "面具碎片 · 斯莱商店 #1 (150吉欧)",
+      "en": "Mask Shard (Sly 1)"
+    },
+    {
+      "id": "Mask_Shard-Sly_2",
+      "cat": "mask",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "面具碎片 · 斯莱商店 #2 (500吉欧)",
+      "en": "Mask Shard (Sly 2)"
+    },
+    {
+      "id": "Mask_Shard-Sly_3",
+      "cat": "mask",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "面具碎片 · 斯莱商店 #3 (店主钥匙·800吉欧)",
+      "en": "Mask Shard (Sly 3)"
+    },
+    {
+      "id": "Mask_Shard-Sly_4",
+      "cat": "mask",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "面具碎片 · 斯莱商店 #4 (店主钥匙·1500吉欧)",
+      "en": "Mask Shard (Sly 4)"
+    },
+    {
+      "id": "Mask_Shard-Grub_5",
+      "cat": "mask",
+      "scene": "Crossroads_38",
+      "rawScene": "Crossroads_38",
+      "cn": "面具碎片 · 幼虫之父 (救满5只幼虫奖励)",
+      "en": "Mask Shard (5 Grubs)"
+    },
+    {
+      "id": "Mask_Shard-Seer_1500",
+      "cat": "mask",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "面具碎片 · 先知 (1500精华奖励)",
+      "en": "Mask Shard (Seer 1500)"
+    },
+    {
+      "id": "Vessel_Fragment-Sly_1",
+      "cat": "vessel",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "灵魂碎片 · 斯莱商店 #1 (550吉欧)",
+      "en": "Vessel Fragment (Sly 1)"
+    },
+    {
+      "id": "Vessel_Fragment-Sly_2",
+      "cat": "vessel",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "灵魂碎片 · 斯莱商店 #2 (店主钥匙·900吉欧)",
+      "en": "Vessel Fragment (Sly 2)"
+    },
+    {
+      "id": "Vessel_Fragment-Seer_700",
+      "cat": "vessel",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "灵魂碎片 · 先知 (700精华奖励)",
+      "en": "Vessel Fragment (Seer 700)"
+    },
+    {
+      "id": "Lumafly_Lantern",
+      "cat": "key",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "光蝇灯笼 (斯莱1800吉欧·暗室照明必买)",
+      "en": "Lumafly Lantern"
+    },
+    {
+      "id": "Simple_Key-Sly",
+      "cat": "key",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "简单钥匙 (斯莱950吉欧)",
+      "en": "Simple Key (Sly)"
+    },
+    {
+      "id": "Elegant_Key",
+      "cat": "key",
+      "scene": "Town",
+      "rawScene": "Room_shop",
+      "cn": "优雅的钥匙 (斯莱·店主钥匙800吉欧)",
+      "en": "Elegant Key"
+    },
+    {
+      "id": "Boss_Troupe_Master_Grimm",
+      "cat": "boss",
+      "scene": "Town",
+      "rawScene": "Grimm_Main_Tent",
+      "cn": "Boss · 剧团团长格林 (+1% & 第11格护符槽)",
+      "en": "Troupe Master Grimm"
+    },
+    {
+      "id": "Boss_Nightmare_King_Grimm",
+      "cat": "boss",
+      "scene": "Town",
+      "rawScene": "Grimm_Nightmare",
+      "cn": "梦境 Boss · 梦魇之王格林 (或呼啸悬崖放逐 +1%)",
+      "en": "Nightmare King Grimm"
+    },
+    {
+      "id": "NPC_Zote_Deepnest",
+      "cat": "npc",
+      "scene": "Deepnest_33",
+      "rawScene": "Deepnest_33",
+      "cn": "救出左特 #2 (深邃巢穴蛛网 · 解锁斗兽场与灰王子左特必救!)",
+      "en": "Rescue Zote (Deepnest)"
+    },
+    {
+      "id": "Boss_Colosseum_Bronze",
+      "cat": "boss",
+      "scene": "Deepnest_East_09",
+      "rawScene": "Room_Colosseum_Bronze",
+      "cn": "斗兽场第1试炼 Boss · 格鲁兹双母 & 大力士左特 (勇士试炼 +1%)",
+      "en": "Trial of the Warrior (Zote)"
+    },
+    {
+      "id": "Boss_Colosseum_Silver",
+      "cat": "boss",
+      "scene": "Deepnest_East_09",
+      "rawScene": "Room_Colosseum_Silver",
+      "cn": "斗兽场第2试炼 Boss · 奥波路波双子 (征服者试炼 +1%)",
+      "en": "Trial of the Conqueror (Oblobbles)"
+    },
+    {
+      "id": "Boss_Pale_Lurker",
+      "cat": "boss",
+      "scene": "GG_Lurker",
+      "rawScene": "GG_Lurker",
+      "cn": "隐藏小 Boss · 苍白潜伏者 (斗兽场右后方暗道)",
+      "en": "Pale Lurker"
+    },
+    {
+      "id": "Boss_Radiance",
+      "cat": "boss",
+      "scene": "Crossroads_02",
+      "rawScene": "Dream_Final_Boss",
+      "cn": "真结局最终 Boss · 辐光 (空洞骑士锁头时挥梦钉进入)",
+      "en": "The Radiance"
+    },
+    {
+      "id": "Boss_Pantheon_1",
+      "cat": "boss",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Atrium",
+      "cn": "神居第1门 · 大师万神殿 (守关Boss：骨钉大师奥罗与马托 +1%)",
+      "en": "Pantheon of the Master (Oro & Mato)"
+    },
+    {
+      "id": "Boss_Pantheon_2",
+      "cat": "boss",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Atrium",
+      "cn": "神居第2门 · 艺术家万神殿 (守关Boss：绘画大师席奥 +1%)",
+      "en": "Pantheon of the Artist (Paintmaster Sheo)"
+    },
+    {
+      "id": "Boss_Pantheon_3",
+      "cat": "boss",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Atrium",
+      "cn": "神居第3门 · 贤者万神殿 (守关Boss：骨钉贤者斯莱 +1%)",
+      "en": "Pantheon of the Sage (Great Nailsage Sly)"
+    },
+    {
+      "id": "Boss_Pantheon_4",
+      "cat": "boss",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Atrium",
+      "cn": "神居第4门 · 骑士万神殿 (守关Boss：纯粹容器 · 112%毕业 +1%)",
+      "en": "Pantheon of the Knight (Pure Vessel)"
+    },
+    {
+      "id": "Boss_Pantheon_5",
+      "cat": "boss",
+      "scene": "GG_Waterways",
+      "rawScene": "GG_Atrium_Roof",
+      "cn": "神居第5门 · 圣巢万神殿 (战斗姐妹 / 有翼诺斯克 / 无上辐光)",
+      "en": "Pantheon of Hallownest (Absolute Radiance)"
+    },
+    {
+      "id": "Nail_Upgrade_1",
+      "cat": "ability",
+      "scene": "Ruins1_04",
+      "rawScene": "Room_nailsmith",
+      "cn": "骨钉强化 Lv2 · 锋利骨钉 (250吉欧 · +1%)",
+      "en": "Sharpened Nail (+1%)"
+    },
+    {
+      "id": "Nail_Upgrade_2",
+      "cat": "ability",
+      "scene": "Ruins1_04",
+      "rawScene": "Room_nailsmith",
+      "cn": "骨钉强化 Lv3 · 开槽骨钉 (800吉欧+1矿石 · +1%)",
+      "en": "Channelled Nail (+1%)"
+    },
+    {
+      "id": "Nail_Upgrade_3",
+      "cat": "ability",
+      "scene": "Ruins1_04",
+      "rawScene": "Room_nailsmith",
+      "cn": "骨钉强化 Lv4 · 盘旋骨钉 (2000吉欧+2矿石 · +1%)",
+      "en": "Coiled Nail (+1%)"
+    },
+    {
+      "id": "Nail_Upgrade_4",
+      "cat": "ability",
+      "scene": "Ruins1_04",
+      "rawScene": "Room_nailsmith",
+      "cn": "骨钉强化 Lv5满级 · 纯粹骨钉 (4000吉欧+3矿石 · +1%)",
+      "en": "Pure Nail (+1%)"
+    },
+    {
+      "id": "Awoken_Dream_Nail",
+      "cat": "ability",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "觉醒的梦之钉 (先知 1800精华 · 可进白色宫殿 · +1%)",
+      "en": "Awoken Dream Nail (+1%)"
+    },
+    {
+      "id": "Seer_Ascension_2400",
+      "cat": "ability",
+      "scene": "RestingGrounds_04",
+      "rawScene": "RestingGrounds_04",
+      "cn": "先知飞升 · 倾听最后遗言 (先知 2400精华 · +1%)",
+      "en": "Seer Ascension 2400 Essence (+1%)"
+    },
+    {
+      "id": "Grimm_Nightmare_Lantern",
+      "cat": "key",
+      "scene": "Cliffs_06",
+      "rawScene": "Cliffs_06",
+      "cn": "梦魇火炬 · 点燃火盆召唤格林剧团 (呼啸悬崖暗洞)",
+      "en": "Nightmare Lantern (Summon Grimm Troupe)"
+    },
+    {
+      "id": "NPC_Bretta_Rescue",
+      "cat": "npc",
+      "scene": "Fungus2_23",
+      "rawScene": "Fungus2_23",
+      "cn": "救出迷妹布蕾塔 (开启德特茅斯布蕾塔小屋面具碎片 & 灰王子左特前置)",
+      "en": "Rescue Bretta"
+    }
+  ]
+}

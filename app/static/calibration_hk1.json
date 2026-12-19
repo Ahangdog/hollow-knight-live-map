@@ -1,0 +1,357 @@
+{
+  "lossyScale": 1.55,
+  "manualTilemaps": {
+    "Tutorial_01": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 310.0,
+      "sh": 95.0
+    },
+    "Town": {
+      "ox": 0.0,
+      "oy": 18.0,
+      "sw": 263.0,
+      "sh": 110.0
+    },
+    "Crossroads_35": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 70.0,
+      "sh": 50.0
+    },
+    "Crossroads_46": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 110.0,
+      "sh": 25.0
+    },
+    "Crossroads_46b": {
+      "ox": 30.0,
+      "oy": 0.0,
+      "sw": 79.0,
+      "sh": 25.0
+    },
+    "Crossroads_49": {
+      "ox": 0.0,
+      "oy": 5.0,
+      "sw": 30.0,
+      "sh": 180.0
+    },
+    "Crossroads_49b": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 30.0,
+      "sh": 86.0
+    },
+    "Ruins1_02": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 60.0,
+      "sh": 76.0
+    },
+    "Ruins1_06": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 100.0,
+      "sh": 40.0
+    },
+    "Ruins1_09": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 40.0,
+      "sh": 30.0
+    },
+    "Ruins1_25": {
+      "ox": 0.0,
+      "oy": 5.0,
+      "sw": 40.0,
+      "sh": 120.0
+    },
+    "Ruins1_27": {
+      "ox": 0.0,
+      "oy": 8.0,
+      "sw": 80.0,
+      "sh": 80.0
+    },
+    "Ruins2_04": {
+      "ox": 0.0,
+      "oy": 8.0,
+      "sw": 150.0,
+      "sh": 100.0
+    },
+    "Ruins2_08": {
+      "ox": 0.0,
+      "oy": 8.0,
+      "sw": 50.0,
+      "sh": 60.0
+    },
+    "Ruins2_09": {
+      "ox": 0.0,
+      "oy": 5.0,
+      "sw": 80.0,
+      "sh": 30.0
+    },
+    "Ruins2_10b": {
+      "ox": 0.0,
+      "oy": -5.0,
+      "sw": 30.0,
+      "sh": 205.0
+    },
+    "Ruins2_Watcher_Room": {
+      "ox": 0.0,
+      "oy": 5.0,
+      "sw": 80.0,
+      "sh": 160.0
+    },
+    "Fungus1_17": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 80.0,
+      "sh": 20.0
+    },
+    "Fungus1_26": {
+      "ox": -10.0,
+      "oy": 0.0,
+      "sw": 110.0,
+      "sh": 65.0
+    },
+    "Fungus1_28": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 165.0,
+      "sh": 65.0
+    },
+    "Fungus2_07": {
+      "ox": 0.0,
+      "oy": 5.0,
+      "sw": 70.0,
+      "sh": 30.0
+    },
+    "Fungus2_13": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 41.0,
+      "sh": 116.0
+    },
+    "Fungus3_22": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 31.0,
+      "sh": 128.0
+    },
+    "Fungus3_50": {
+      "ox": -15.0,
+      "oy": -65.0,
+      "sw": 20.0,
+      "sh": 133.0
+    },
+    "Cliffs_01": {
+      "ox": 40.0,
+      "oy": 0.0,
+      "sw": 170.0,
+      "sh": 185.0
+    },
+    "Cliffs_02": {
+      "ox": 0.0,
+      "oy": 82.0,
+      "sw": 240.0,
+      "sh": 160.0
+    },
+    "Mines_07": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 145.0,
+      "sh": 70.0
+    },
+    "Mines_11": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 160.0,
+      "sh": 30.0
+    },
+    "Mines_29": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 100.0,
+      "sh": 45.0
+    },
+    "Mines_37": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 60.0,
+      "sh": 20.0
+    },
+    "Deepnest_01b": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 100.0,
+      "sh": 61.0
+    },
+    "Deepnest_16": {
+      "ox": -10.0,
+      "oy": 10.0,
+      "sw": 210.0,
+      "sh": 110.0
+    },
+    "Abyss_02": {
+      "ox": 0.0,
+      "oy": 5.0,
+      "sw": 60.0,
+      "sh": 30.0
+    },
+    "Abyss_03": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 160.0,
+      "sh": 80.0
+    },
+    "Abyss_03_b": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 160.0,
+      "sh": 80.0
+    },
+    "Abyss_16": {
+      "ox": 15.0,
+      "oy": 0.0,
+      "sw": 220.0,
+      "sh": 25.0
+    },
+    "Abyss_17": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 350.0,
+      "sh": 25.0
+    },
+    "Abyss_18": {
+      "ox": 100.0,
+      "oy": 0.0,
+      "sw": 260.0,
+      "sh": 25.0
+    },
+    "Waterways_01": {
+      "ox": -30.0,
+      "oy": 0.0,
+      "sw": 160.0,
+      "sh": 30.0
+    },
+    "Waterways_04": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 170.0,
+      "sh": 60.0
+    },
+    "Cinematic_Ending_E": {
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 120.0,
+      "sh": 62.0
+    },
+    "End_Credits": {
+      "ox": -103.0,
+      "oy": 0.0,
+      "sw": 95.0,
+      "sh": 86.0
+    },
+    "Cinematic_MrMushroom": {
+      "ox": 0.0,
+      "oy": -63.0,
+      "sw": 140.0,
+      "sh": 90.0
+    },
+    "Menu_Credits": {
+      "ox": 0.0,
+      "oy": -63.0,
+      "sw": 140.0,
+      "sh": 90.0
+    },
+    "End_Game_Completion": {
+      "ox": -105.0,
+      "oy": -80.0,
+      "sw": 110.0,
+      "sh": 70.0
+    }
+  },
+  "customCompass": {
+    "Room_Town_Stag_Station": {
+      "doorScene": "Town",
+      "zone": "TOWN",
+      "doorX": 142.0,
+      "doorY": 11.5,
+      "ox": 0.0,
+      "oy": 3.0,
+      "sw": 263.0,
+      "sh": 100.0
+    },
+    "Room_Colosseum_01": {
+      "doorScene": "Deepnest_East_09",
+      "zone": "OUTSKIRTS",
+      "doorX": 173.86,
+      "doorY": 12.75,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 200.0,
+      "sh": 50.0
+    },
+    "Room_Colosseum_02": {
+      "doorScene": "Deepnest_East_09",
+      "zone": "OUTSKIRTS",
+      "doorX": 173.86,
+      "doorY": 12.75,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 200.0,
+      "sh": 50.0
+    },
+    "Room_Colosseum_Bronze": {
+      "doorScene": "Deepnest_East_09",
+      "zone": "OUTSKIRTS",
+      "doorX": 173.86,
+      "doorY": 12.75,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 200.0,
+      "sh": 50.0
+    },
+    "Room_Colosseum_Silver": {
+      "doorScene": "Deepnest_East_09",
+      "zone": "OUTSKIRTS",
+      "doorX": 173.86,
+      "doorY": 12.75,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 200.0,
+      "sh": 50.0
+    },
+    "Room_Colosseum_Gold": {
+      "doorScene": "Deepnest_East_09",
+      "zone": "OUTSKIRTS",
+      "doorX": 173.86,
+      "doorY": 12.75,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 200.0,
+      "sh": 50.0
+    },
+    "Room_Colosseum_Spectate": {
+      "doorScene": "Deepnest_East_09",
+      "zone": "OUTSKIRTS",
+      "doorX": 173.86,
+      "doorY": 12.75,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 200.0,
+      "sh": 50.0
+    },
+    "Mines_06": {
+      "doorScene": "RestingGrounds_05",
+      "zone": "RESTING_GROUNDS",
+      "doorX": 6.5,
+      "doorY": 40.0,
+      "ox": 0.0,
+      "oy": 0.0,
+      "sw": 95.0,
+      "sh": 45.0
+    }
+  }
+}

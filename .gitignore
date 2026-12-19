@@ -1,0 +1,25 @@
+# Build artifacts & releases
+dist/
+build/
+*.spec
+**/bin/
+**/obj/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# User saves, sessions, and runtime caches
+*.dat
+*.dat.bak
+session_*.json
+slot_gen.json
+.cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
