@@ -24,18 +24,15 @@ jobs:
 
       - name: Build single-file HKLiveMap.exe
         shell: pwsh
-        run: pyinstaller --onefile --name HKLiveMap --add-data "app\static;app\static" --add-data "assets\hk1;assets\hk1" app\server.py
+        run: pyinstaller --onefile --noconsole --name HKLiveMap --add-data "app\static;app\static" --add-data "assets\hk1;assets\hk1" --add-data "prebuilt\plugins;prebuilt\plugins" app\server.py
 
       - name: Package Windows release archive
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist\pkg\prebuilt\plugins | Out-Null
-          Copy-Item dist\HKLiveMap.exe dist\pkg\
-          Copy-Item prebuilt\plugins\*.dll dist\pkg\prebuilt\plugins\
-          Copy-Item scripts\windows\install-mods.bat dist\pkg\
-          Copy-Item scripts\windows\start.bat dist\pkg\
-          Copy-Item README.md, LICENSE dist\pkg\
-          Compress-Archive -Path dist\pkg\* -DestinationPath dist\HKLiveMap-Windows-x64.zip -Force
+          New-Item -ItemType Directory -Force -Path dist\HollowKnightLiveMap | Out-Null
+          Copy-Item dist\HKLiveMap.exe dist\HollowKnightLiveMap\
+          Copy-Item README.md, LICENSE dist\HollowKnightLiveMap\
+          Compress-Archive -Path dist\HollowKnightLiveMap -DestinationPath dist\HKLiveMap-Windows-x64.zip -Force
 
       - uses: actions/upload-artifact@v4
         with:

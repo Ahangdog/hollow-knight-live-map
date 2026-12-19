@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import heapq
 import json
 import math
@@ -14,9 +15,12 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
+import urllib.request
 import webbrowser
+import zipfile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -35,10 +39,12 @@ if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
     APP_DIR = _BUNDLE_ROOT / "app"
     STATIC_DIR = APP_DIR / "static"
     BUNDLED_ASSETS_DIR = _BUNDLE_ROOT / "assets"
+    BUNDLED_PLUGINS_DIR = _BUNDLE_ROOT / "prebuilt" / "plugins"
 else:
     APP_DIR = Path(__file__).resolve().parent
     STATIC_DIR = APP_DIR / "static"
     BUNDLED_ASSETS_DIR = APP_DIR.parent / "assets"
+    BUNDLED_PLUGINS_DIR = APP_DIR.parent / "prebuilt" / "plugins"
 
 if IS_WINDOWS:
     _local_app = os.environ.get("LOCALAPPDATA")
@@ -48,6 +54,49 @@ else:
 SPRITES_DIR = CACHE_DIR / "sprites"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 SPRITES_DIR.mkdir(parents=True, exist_ok=True)
+CONFIG_PATH = CACHE_DIR / "config.json"
+
+# Redirect stdout/stderr to a log file when running windowless (--noconsole) on Windows
+if sys.stdout is None or sys.stderr is None:
+    try:
+        _log_fh = open(CACHE_DIR / "server.log", "a", encoding="utf-8", buffering=1)
+        if sys.stdout is None:
+            sys.stdout = _log_fh  # type: ignore[assignment]
+        if sys.stderr is None:
+            sys.stderr = _log_fh  # type: ignore[assignment]
+    except OSError:
+        pass
+
+BEPINEX_WIN_X64_URL = (
+    "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip"
+)
+REQUIRED_PLUGIN_DLLS = ("HKLiveMapTelemetry.dll", "HKBenchBossRespawn.dll")
+
+
+def _load_config() -> dict[str, Any]:
+    if CONFIG_PATH.is_file():
+        try:
+            obj = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            pass
+    return {}
+
+
+def _save_config(cfg: dict[str, Any]) -> None:
+    try:
+        CONFIG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _asset_file(gid: str, filename: str) -> Path:
@@ -137,11 +186,84 @@ def _find_game_dir(folder_name: str, env_override: str = "") -> Path:
         ov = os.environ.get(env_override, "").strip()
         if ov:
             return Path(ov)
+    if folder_name == "Hollow Knight":
+        saved = str(_load_config().get("hk1GameDir") or "").strip()
+        if saved and Path(saved).is_dir():
+            return Path(saved)
     for lib in _steam_libraries():
         cand = lib / "steamapps" / "common" / folder_name
         if cand.is_dir():
             return cand
     return Path(folder_name)
+
+
+def ensure_windows_mods_installed(game_dir: Path | None = None, allow_prompt: bool = True) -> bool:
+    """Install BepInEx 5 + bundled HKLiveMap plugin DLLs on Windows if missing/outdated.
+
+    Returns True if mods are present and up to date (either newly installed or skipped).
+    """
+    target_dir = game_dir if game_dir is not None else GAMES["hk1"]["dir"]
+    if not (target_dir / "hollow_knight.exe").is_file():
+        if allow_prompt and IS_WINDOWS:
+            try:
+                import tkinter as tk
+                from tkinter import filedialog
+
+                root = tk.Tk()
+                root.withdraw()
+                root.attributes("-topmost", True)
+                picked = filedialog.askdirectory(title="请选择 Hollow Knight 游戏安装目录（含 hollow_knight.exe）")
+                root.destroy()
+                if picked and (Path(picked) / "hollow_knight.exe").is_file():
+                    target_dir = Path(picked)
+                    cfg = _load_config()
+                    cfg["hk1GameDir"] = str(target_dir)
+                    _save_config(cfg)
+                    if game_dir is None:
+                        GAMES["hk1"]["dir"] = target_dir
+            except Exception as exc:
+                print(f"[AutoInstall] Folder picker unavailable: {exc}", flush=True)
+        if not (target_dir / "hollow_knight.exe").is_file():
+            print(f"[AutoInstall] Hollow Knight directory not found: {target_dir}", flush=True)
+            return False
+
+    bep_ok = (target_dir / "winhttp.dll").is_file() and (target_dir / "BepInEx" / "core" / "BepInEx.dll").is_file()
+    plug_dir = target_dir / "BepInEx" / "plugins"
+    dlls_to_copy: list[tuple[Path, Path]] = []
+    if BUNDLED_PLUGINS_DIR.is_dir():
+        for name in REQUIRED_PLUGIN_DLLS:
+            src = BUNDLED_PLUGINS_DIR / name
+            dst = plug_dir / name
+            if src.is_file():
+                if (not dst.is_file()) or (_sha256_file(src) != _sha256_file(dst)):
+                    dlls_to_copy.append((src, dst))
+
+    if bep_ok and not dlls_to_copy:
+        print("[AutoInstall] Mods already installed and up to date; skipping install.", flush=True)
+        return True
+
+    if not bep_ok:
+        print(f"[AutoInstall] Downloading BepInEx 5 (win_x64) to {target_dir} ...", flush=True)
+        tmp_zip = Path(tempfile.mkstemp(suffix=".zip")[1])
+        try:
+            urllib.request.urlretrieve(BEPINEX_WIN_X64_URL, tmp_zip)
+            with zipfile.ZipFile(tmp_zip, "r") as zf:
+                zf.extractall(target_dir)
+        except Exception as exc:
+            print(f"[AutoInstall] Failed to install BepInEx 5: {exc}", flush=True)
+            return False
+        finally:
+            try:
+                tmp_zip.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+    if dlls_to_copy:
+        plug_dir.mkdir(parents=True, exist_ok=True)
+        for src, dst in dlls_to_copy:
+            shutil.copy2(src, dst)
+            print(f"[AutoInstall] Installed plugin: {dst.name}", flush=True)
+    return True
 
 
 def _discover_hk1_save_dirs() -> list[Path]:
@@ -2580,18 +2702,112 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "message": f"传送通信失败：{exc}"})
             return
 
+        if path == "/api/shutdown":
+            client_ip = (self.client_address[0] or "").strip()
+            if client_ip not in ("127.0.0.1", "::1"):
+                self._send_json({"ok": False, "error": "loopback only"}, HTTPStatus.FORBIDDEN)
+                return
+            self._send_json({"ok": True, "message": "正在退出…"})
+            threading.Thread(target=self.server.shutdown, daemon=True).start()
+            return
+
         self.send_error(HTTPStatus.NOT_FOUND)
+
+
+def _is_game_running() -> bool:
+    """Return True if Hollow Knight (or Silksong) appears to be running."""
+    if IS_WINDOWS:
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        for img in ("hollow_knight.exe", "Hollow Knight Silksong.exe"):
+            try:
+                out = subprocess.check_output(
+                    ["tasklist", "/FI", f"IMAGENAME eq {img}", "/NH"],
+                    stderr=subprocess.DEVNULL,
+                    timeout=3,
+                    creationflags=flags,
+                ).decode("utf-8", errors="ignore").lower()
+                if img.lower() in out:
+                    return True
+            except Exception:
+                pass
+        return False
+
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return False
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            comm = (entry / "comm").read_text(encoding="utf-8", errors="ignore").lower()
+            if "hollow_knight" in comm:
+                return True
+            cmdline = (entry / "cmdline").read_bytes().decode("utf-8", errors="ignore").lower()
+            if "hollow_knight.exe" in cmdline or "hollow knight silksong" in cmdline:
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _watch_game_exit(server: ThreadingHTTPServer, grace_sec: float = 6.0) -> None:
+    """Exit the companion server automatically shortly after the game closes."""
+    ever_seen = False
+    gone_since: float | None = None
+    while True:
+        time.sleep(2.0)
+        now = time.time()
+        with STATE.lock:
+            recent_pkt = any((now - rx) < 5.0 for rx in STATE.last_rx.values())
+        alive = recent_pkt or _is_game_running()
+        if alive:
+            ever_seen = True
+            gone_since = None
+        elif ever_seen:
+            if gone_since is None:
+                gone_since = now
+            elif now - gone_since >= grace_sec:
+                print("[AutoExit] Game closed; shutting down HK Live Map Companion.", flush=True)
+                try:
+                    server.shutdown()
+                    server.server_close()
+                finally:
+                    os._exit(0)
 
 
 def main() -> None:
     global HTTP_HOST, HTTP_PORT
+    is_frozen = bool(getattr(sys, "frozen", False))
     parser = argparse.ArgumentParser(description="Hollow Knight Live Map Companion Server")
     parser.add_argument("--host", default=os.environ.get("HK_MAP_HOST", HTTP_HOST), help="Bind host (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=int(os.environ.get("HK_MAP_PORT", str(HTTP_PORT))), help="Bind port (default: 41938)")
     parser.add_argument("--open", action="store_true", help="Open the live map in the default browser")
+    parser.add_argument("--no-open", action="store_true", help="Do not automatically open the browser")
+    parser.add_argument("--skip-install", action="store_true", help="Skip automatic Windows BepInEx/plugin installation check")
+    parser.add_argument("--auto-exit", action="store_true", help="Automatically exit when the game closes")
+    parser.add_argument("--no-auto-exit", action="store_true", help="Keep running after the game closes")
     args = parser.parse_args()
     HTTP_HOST = args.host
     HTTP_PORT = args.port
+    should_open = (args.open or is_frozen) and not args.no_open
+    should_auto_exit = (args.auto_exit or is_frozen) and not args.no_auto_exit
+    url = f"http://127.0.0.1:{HTTP_PORT}"
+
+    # Single-instance guard: if already running, just open the map page and exit cleanly
+    try:
+        with socket.create_connection(("127.0.0.1", HTTP_PORT), timeout=0.35):
+            print(f"HK Live Map Companion is already running on {url}; opening browser.", flush=True)
+            if should_open:
+                webbrowser.open(url)
+            return
+    except OSError:
+        pass
+
+    if IS_WINDOWS and not args.skip_install:
+        try:
+            ensure_windows_mods_installed()
+        except Exception as exc:
+            print(f"[AutoInstall] Unexpected error: {exc}", flush=True)
 
     for gid in GAMES:
         if (CACHE_DIR / f"map_image_{gid}.png").is_file() and not (CACHE_DIR / f"map_vector_{gid}.json").is_file():
@@ -2599,9 +2815,10 @@ def main() -> None:
     t = threading.Thread(target=udp_listener, daemon=True)
     t.start()
     server = ThreadingHTTPServer((HTTP_HOST, HTTP_PORT), Handler)
-    url = f"http://127.0.0.1:{HTTP_PORT}"
+    if should_auto_exit:
+        threading.Thread(target=_watch_game_exit, args=(server,), daemon=True).start()
     print(f"HK Live Map Companion running on {url} (bind {HTTP_HOST}:{HTTP_PORT}, UDP {UDP_PORT})", flush=True)
-    if args.open:
+    if should_open:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
