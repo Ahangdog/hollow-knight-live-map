@@ -404,56 +404,271 @@ def safe_sprite_name(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]", "_", name)
 
 
+HK1_BIOMES: list[dict[str, str]] = [
+    {"id": "TOWN",            "cn": "德特茅斯",   "fill": "#c28232", "stroke": "#fde09b"},
+    {"id": "CLIFFS",          "cn": "呼啸悬崖",   "fill": "#436b8e", "stroke": "#a6d1f5"},
+    {"id": "CROSSROADS",      "cn": "遗忘十字路", "fill": "#2563eb", "stroke": "#8cc8ff"},
+    {"id": "GREEN_PATH",      "cn": "苍绿之径",   "fill": "#16a34a", "stroke": "#86efac"},
+    {"id": "CRYSTAL_PEAK",    "cn": "水晶山峰",   "fill": "#c026d3", "stroke": "#f5c2ff"},
+    {"id": "RESTING_GROUNDS", "cn": "安息之地",   "fill": "#ea580c", "stroke": "#fdba74"},
+    {"id": "FOG_CANYON",      "cn": "雾之峡谷",   "fill": "#ec4899", "stroke": "#fbcfe8"},
+    {"id": "QUEENS_GARDENS",  "cn": "王后花园",   "fill": "#0d9488", "stroke": "#5eead4"},
+    {"id": "FUNGAL_WASTES",   "cn": "真菌荒地",   "fill": "#84b816", "stroke": "#d9f99d"},
+    {"id": "CITY_OF_TEARS",   "cn": "泪水之城",   "fill": "#5b4cf0", "stroke": "#bcb6ff"},
+    {"id": "WATERWAYS",       "cn": "皇家水道",   "fill": "#0891b2", "stroke": "#67e8f9"},
+    {"id": "KINGDOMS_EDGE",   "cn": "王国边缘",   "fill": "#a68e6e", "stroke": "#f1e3cc"},
+    {"id": "HIVE",            "cn": "蜂巢",       "fill": "#e08e0b", "stroke": "#fde047"},
+    {"id": "DEEPNEST",        "cn": "深邃巢穴",   "fill": "#cf1d48", "stroke": "#fda4af"},
+    {"id": "ANCIENT_BASIN",   "cn": "古老盆地",   "fill": "#64748b", "stroke": "#e2e8f0"},
+    {"id": "ABYSS",           "cn": "深渊",       "fill": "#7e22ce", "stroke": "#d8b4fe"},
+]
+HK1_BIOME_BY_ID: dict[str, dict[str, str]] = {b["id"]: b for b in HK1_BIOMES}
+
+
+def _hex_to_rgb(h: str) -> tuple[int, int, int]:
+    s = (h or "").lstrip("#")
+    if len(s) == 6:
+        try:
+            return int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+        except ValueError:
+            pass
+    return (180, 200, 230)
+
+
+def classify_hk1_room_biome(room: dict[str, Any]) -> str:
+    sc_low = str(room.get("scene") or "").strip().lower()
+    z = str(room.get("zone") or "").strip().lower()
+    orig_col = str(room.get("origColor") or room.get("color") or "").strip().upper()
+    if sc_low == "town":
+        return "TOWN"
+    if sc_low.startswith("tutorial") or "cliffs" in z:
+        return "CLIFFS"
+    if sc_low.startswith("hive_"):
+        return "HIVE"
+    if "ancient basin" in z or z == "abyss":
+        if sc_low.startswith(("abyss_06", "abyss_08", "abyss_09", "abyss_10", "abyss_12", "abyss_15", "abyss_16")) or orig_col == "#747474":
+            return "ABYSS"
+        return "ANCIENT_BASIN"
+    if "crossroads" in z:
+        return "CROSSROADS"
+    if "green_path" in z or "greenpath" in z:
+        return "GREEN_PATH"
+    if "fog_canyon" in z or "fog canyon" in z:
+        return "FOG_CANYON"
+    if "queens_gardens" in z or "royal_gardens" in z:
+        return "QUEENS_GARDENS"
+    if "fungal" in z or "wastes" in z:
+        return "FUNGAL_WASTES"
+    if "crystal" in z or "mines" in z:
+        return "CRYSTAL_PEAK"
+    if "resting" in z:
+        return "RESTING_GROUNDS"
+    if "city" in z:
+        return "CITY_OF_TEARS"
+    if "waterways" in z:
+        return "WATERWAYS"
+    if "kingdoms_edge" in z or "outskirts" in z:
+        return "KINGDOMS_EDGE"
+    if "deepnest" in z:
+        return "DEEPNEST"
+    return "CROSSROADS"
+
+
 def build_vector_assets(gid: str) -> bool:
-    """Convert map_image_<gid>.png into infinite-zoom potrace Bezier Path2D + smooth color fill."""
+    """Convert map_image_<gid>.png into per-biome colored Cave Fill + infinite-zoom potrace Bezier Path2Ds."""
     src = CACHE_DIR / f"map_image_{gid}.png"
     if not src.is_file():
         return False
     try:
-        import tempfile
+        import concurrent.futures
         from PIL import Image, ImageChops, ImageFilter
 
         im = Image.open(src).convert("RGBA")
         w, h = im.size
         r, g, b, a = im.split()
 
-        # 1. Smooth low-res color fill (eliminates all source pixel blocks while preserving zone colors)
-        fw = 1024
-        fh = max(128, int(round(h * (fw / w))))
-        fill_im = im.resize((fw, fh), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(radius=3.2))
-        fill_im.save(CACHE_DIR / f"map_fill_{gid}.png", "PNG", optimize=True)
+        meta_p = _asset_file(gid, f"map_image_{gid}.json")
+        layout_p = _asset_file(gid, f"layout_{gid}.json")
+        meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.is_file() else None
+        raw_layout = json.loads(layout_p.read_text(encoding="utf-8")) if layout_p.is_file() else None
+        rooms = [rm for rm in ((raw_layout or {}).get("rooms") or []) if not is_junk_room_name(str(rm.get("scene") or ""))]
 
-        # 2. Local high-pass outline extraction + potrace Bezier vectorization
         mx = ImageChops.lighter(ImageChops.lighter(r, g), b)
         premult = ImageChops.multiply(mx, a)
         local_bg = premult.filter(ImageFilter.BoxBlur(8))
         diff = ImageChops.subtract(premult, local_bg)
         smooth_diff = diff.filter(ImageFilter.GaussianBlur(radius=1.8))
         pgm_im = smooth_diff.point(lambda v: 0 if v >= 13 else 255)
+        stroke_bin = smooth_diff.point(lambda v: 255 if v >= 13 else 0)
 
-        with tempfile.TemporaryDirectory() as td:
-            pgm_p = Path(td) / "strokes.pgm"
-            svg_p = Path(td) / "strokes.svg"
-            pgm_im.save(pgm_p)
-            subprocess.run(
-                [
-                    "potrace", "-s", "--flat",
-                    "--turdsize", "8", "--alphamax", "1.1", "--opttolerance", "0.25",
-                    "-o", str(svg_p), str(pgm_p),
-                ],
-                check=True,
-                timeout=20,
+        def _trace_mask(mask_l: Any) -> str:
+            with tempfile.TemporaryDirectory() as td:
+                pgm_p = Path(td) / "strokes.pgm"
+                svg_p = Path(td) / "strokes.svg"
+                mask_l.save(pgm_p)
+                subprocess.run(
+                    [
+                        "potrace", "-s", "--flat",
+                        "--turdsize", "8", "--alphamax", "1.1", "--opttolerance", "0.25",
+                        "-o", str(svg_p), str(pgm_p),
+                    ],
+                    check=True,
+                    timeout=25,
+                )
+                svg_txt = svg_p.read_text(encoding="utf-8", errors="ignore")
+            m_svg = re.search(r'<path[^>]*\bd="([^"]+)"', svg_txt)
+            return re.sub(r"\s+", " ", m_svg.group(1)).strip() if m_svg else ""
+
+        zones_payload: list[dict[str, Any]] = []
+        fw = 1536
+        fh = max(192, int(round(h * (fw / w))))
+
+        if gid == "hk1" and meta and rooms:
+            min_x, max_x = float(meta["minX"]), float(meta["maxX"])
+            min_y, max_y = float(meta["minY"]), float(meta["maxY"])
+            span_x, span_y = max(1e-6, max_x - min_x), max(1e-6, max_y - min_y)
+
+            biome_idx_by_id = {bm["id"]: idx + 1 for idx, bm in enumerate(HK1_BIOMES)}
+            room_boxes: list[tuple[float, float, float, float, int, tuple[int, int, int]]] = []
+            for rm in rooms:
+                bid = classify_hk1_room_biome(rm)
+                b_num = biome_idx_by_id[bid]
+                rx, ry = float(rm.get("x") or 0.0), float(rm.get("y") or 0.0)
+                hw = max(0.05, float(rm.get("w") or 0.1) * 0.52)
+                hh = max(0.05, float(rm.get("h") or 0.1) * 0.52)
+                ocol = _hex_to_rgb(str(rm.get("origColor") or rm.get("color") or ""))
+                room_boxes.append((rx, ry, hw, hh, b_num, ocol))
+
+            gw = 768
+            gh = max(128, int(round(h * (gw / w))))
+            small_im = im.resize((gw, gh), Image.Resampling.BILINEAR)
+            s_px = small_im.load()
+
+            id_grid = Image.new("L", (gw, gh), 0)
+            id_px = id_grid.load()
+            col_grid = Image.new("RGB", (gw, gh), (12, 18, 32))
+            col_px = col_grid.load()
+
+            fill_rgbs = {idx + 1: _hex_to_rgb(bm["fill"]) for idx, bm in enumerate(HK1_BIOMES)}
+            acc_wx = {idx + 1: 0.0 for idx in range(len(HK1_BIOMES))}
+            acc_wy = {idx + 1: 0.0 for idx in range(len(HK1_BIOMES))}
+            acc_cnt = {idx + 1: 0 for idx in range(len(HK1_BIOMES))}
+
+            row_buckets: list[list[tuple[float, float, float, float, int, tuple[int, int, int]]]] = []
+            for gy in range(gh):
+                wy = max_y - (gy + 0.5) / gh * span_y
+                row_buckets.append([rb for rb in room_boxes if abs(wy - rb[1]) <= rb[3] + 0.35])
+
+            for gy in range(gh):
+                wy = max_y - (gy + 0.5) / gh * span_y
+                bucket = row_buckets[gy]
+                for gx in range(gw):
+                    pr, pg, pb, pa = s_px[gx, gy]
+                    wx = min_x + (gx + 0.5) / gw * span_x
+                    best_b = 0
+                    best_score = 1e9
+                    for rx, ry, hw, hh, b_num, ocol in bucket:
+                        dx = abs(wx - rx)
+                        if dx > hw:
+                            continue
+                        dy = abs(wy - ry)
+                        if dy > hh:
+                            continue
+                        nd = max(dx / hw, dy / hh)
+                        if pa > 25:
+                            pm = max(1, pr, pg, pb)
+                            om = max(1, ocol[0], ocol[1], ocol[2])
+                            cdiff = (
+                                abs(pr / pm - ocol[0] / om)
+                                + abs(pg / pm - ocol[1] / om)
+                                + abs(pb / pm - ocol[2] / om)
+                            )
+                            score = nd * 0.45 + cdiff * 0.85
+                        else:
+                            score = nd
+                        if score < best_score:
+                            best_score = score
+                            best_b = b_num
+
+                    if best_b == 0 and pa > 16:
+                        for rx, ry, hw, hh, b_num, _ in room_boxes:
+                            nd = max(abs(wx - rx) / hw, abs(wy - ry) / hh)
+                            if nd < best_score:
+                                best_score = nd
+                                best_b = b_num
+
+                    if best_b > 0:
+                        col_px[gx, gy] = fill_rgbs[best_b]
+                        if pa > 20:
+                            id_px[gx, gy] = best_b
+                            acc_wx[best_b] += wx
+                            acc_wy[best_b] += wy
+                            acc_cnt[best_b] += 1
+
+            blurred_col = col_grid.filter(ImageFilter.MaxFilter(3)).resize((fw, fh), Image.Resampling.BILINEAR).filter(
+                ImageFilter.GaussianBlur(radius=4.0)
             )
-            svg_txt = svg_p.read_text(encoding="utf-8", errors="ignore")
+            im_f = im.resize((fw, fh), Image.Resampling.BILINEAR)
+            fr, fg, fb, fa = im_f.split()
+            flum = ImageChops.lighter(ImageChops.lighter(fr, fg), fb)
+            shade = flum.point(lambda v: min(255, int(round((0.60 + 0.40 * min(1.0, v / 72.0)) * 255))))
+            cr, cg, cb = blurred_col.split()
+            cr = ImageChops.multiply(cr, shade)
+            cg = ImageChops.multiply(cg, shade)
+            cb = ImageChops.multiply(cb, shade)
+            cave_alpha = fa.point(lambda v: min(255, int(round(v * 0.80)))).filter(ImageFilter.GaussianBlur(radius=1.1))
+            fill_im = Image.merge("RGBA", (cr, cg, cb, cave_alpha))
+            fill_im.save(CACHE_DIR / f"map_fill_{gid}.png", "PNG", optimize=True)
 
-        m = re.search(r'<path[^>]*\bd="([^"]+)"', svg_txt)
-        if not m:
+            def _trace_one_biome(idx_and_bm: tuple[int, dict[str, str]]) -> dict[str, Any] | None:
+                idx, bm = idx_and_bm
+                b_num = idx + 1
+                if acc_cnt[b_num] == 0:
+                    return None
+                b_small = id_grid.point(lambda v, target=b_num: 255 if v == target else 0)
+                b_small = b_small.filter(ImageFilter.MaxFilter(3))
+                b_full = b_small.resize((w, h), Image.Resampling.BILINEAR)
+                z_stroke = ImageChops.multiply(stroke_bin, b_full)
+                z_pgm = z_stroke.point(lambda v: 0 if v >= 96 else 255)
+                d_zone = _trace_mask(z_pgm)
+                if not d_zone:
+                    return None
+                cnt = acc_cnt[b_num]
+                return {
+                    "id": bm["id"],
+                    "cn": bm["cn"],
+                    "fill": bm["fill"],
+                    "stroke": bm["stroke"],
+                    "lx": round(acc_wx[b_num] / cnt, 3),
+                    "ly": round(acc_wy[b_num] / cnt, 3),
+                    "d": d_zone,
+                }
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                traced = list(pool.map(_trace_one_biome, enumerate(HK1_BIOMES)))
+            zones_payload = [z for z in traced if z is not None]
+        else:
+            fill_im = im.resize((fw, fh), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(radius=3.2))
+            fill_im.save(CACHE_DIR / f"map_fill_{gid}.png", "PNG", optimize=True)
+
+        d_str = "" if zones_payload else _trace_mask(pgm_im)
+        if not d_str and not zones_payload:
             return False
-        d_str = re.sub(r"\s+", " ", m.group(1)).strip()
-        vec_payload = {"w": w, "h": h, "d": d_str, "ts": int(time.time() * 1000)}
+
+        now_ts = int(time.time() * 1000)
+        vec_payload: dict[str, Any] = {
+            "w": w,
+            "h": h,
+            "d": d_str,
+            "zones": zones_payload,
+            "ts": now_ts,
+        }
         (CACHE_DIR / f"map_vector_{gid}.json").write_text(
-            json.dumps(vec_payload), encoding="utf-8"
+            json.dumps(vec_payload, ensure_ascii=False), encoding="utf-8"
         )
+        if (CACHE_DIR / f"map_image_{gid}.json").is_file() and meta:
+            meta["ts"] = now_ts
+            (CACHE_DIR / f"map_image_{gid}.json").write_text(json.dumps(meta), encoding="utf-8")
         return True
     except Exception as exc:
         print(f"build_vector_assets({gid}) error: {exc}", flush=True)
@@ -1300,8 +1515,11 @@ class LiveMapState:
         self.last_visited_count: dict[str, int] = {"hk1": -1, "silksong": -1}
         self.layout_slot: dict[str, int] = {"hk1": 0, "silksong": 0}
         self.slot_gen: dict[str, int] = self._load_slot_gen()
+        self.room_details: dict[str, dict[str, Any]] = {}
+        self.room_detail_seq: dict[str, int] = {"hk1": 0, "silksong": 0}
         self._load_calibrations()
         self._load_cached_layouts()
+        self._load_cached_room_details()
         self._load_sessions()
 
     def _load_slot_gen(self) -> dict[str, int]:
@@ -1349,6 +1567,16 @@ class LiveMapState:
             if not already_fixed and scale > 0 and scale != 1.0:
                 rc["w"] = round(float(rc.get("w") or 0.0) / scale, 5)
                 rc["h"] = round(float(rc.get("h") or 0.0) / scale, 5)
+            if gid == "hk1":
+                if "origColor" not in rc and rc.get("color"):
+                    rc["origColor"] = rc["color"]
+                bid = classify_hk1_room_biome(rc)
+                rc["biome"] = bid
+                bm = HK1_BIOME_BY_ID.get(bid)
+                if bm:
+                    rc["biomeCn"] = bm["cn"]
+                    rc["color"] = bm["stroke"]
+                    rc["fillColor"] = bm["fill"]
             norm_rooms.append(rc)
             idx[sname.lower()] = rc
         out = dict(payload)
@@ -1369,6 +1597,263 @@ class LiveMapState:
                         (CACHE_DIR / f"layout_{gid}.json").write_text(json.dumps(norm, ensure_ascii=False), encoding="utf-8")
                 except Exception:
                     pass
+
+    def _enrich_room_detail_cavern(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Unions all solid terrain & chunked tk2dTileMap colliders, eliminates 32x32 chunk grid seams
+        and underground bedrock padding, and extracts a clean 1:1 playable cavern SVG contour."""
+        terrain = payload.get("terrain") or []
+        if not terrain:
+            return payload
+        try:
+            from collections import deque
+            from PIL import Image, ImageDraw
+
+            raw_sw = float(payload.get("sceneW") or 0.0)
+            raw_sh = float(payload.get("sceneH") or 0.0)
+            if raw_sw > 4.0 and raw_sh > 4.0:
+                min_x, min_y = 0.0, 0.0
+                max_x, max_y = raw_sw, raw_sh
+            else:
+                min_x = min(0.0, float(payload.get("minX") or 0.0))
+                min_y = min(0.0, float(payload.get("minY") or 0.0))
+                max_x = max(min_x + 10.0, float(payload.get("maxX") or 40.0))
+                max_y = max(min_y + 10.0, float(payload.get("maxY") or 30.0))
+
+            span_x = max_x - min_x
+            span_y = max_y - min_y
+            scale = 4.0 if max(span_x, span_y) <= 260.0 else (2.5 if max(span_x, span_y) <= 450.0 else 1.5)
+            gw = max(16, int(round(span_x * scale)) + 1)
+            gh = max(16, int(round(span_y * scale)) + 1)
+
+            def w2g(wx: float, wy: float) -> tuple[int, int]:
+                return (
+                    int(round((wx - min_x) * scale)),
+                    int(round((max_y - wy) * scale)),
+                )
+
+            solid_im = Image.new("L", (gw, gh), 0)
+            draw = ImageDraw.Draw(solid_im)
+
+            for poly in terrain:
+                pts = poly.get("pts") or []
+                if len(pts) < 2:
+                    continue
+                is_edge = bool(poly.get("edge"))
+                closed = (not is_edge) or (
+                    len(pts) >= 3
+                    and abs(float(pts[0][0]) - float(pts[-1][0])) < 0.40
+                    and abs(float(pts[0][1]) - float(pts[-1][1])) < 0.40
+                )
+                gpts = [w2g(float(p[0]), float(p[1])) for p in pts]
+                if closed and len(gpts) >= 3:
+                    draw.polygon(gpts, fill=255)
+                else:
+                    draw.line(gpts, fill=255, width=max(2, int(round(0.6 * scale))))
+
+            exits = payload.get("exits") or []
+            for ex in exits:
+                door = str(ex.get("door") or "").lower()
+                ex_x = float(ex.get("x") or 0.0)
+                ex_y = float(ex.get("y") or 0.0)
+                ex_w = max(1.0, float(ex.get("w") or 2.0))
+                ex_h = max(1.0, float(ex.get("h") or 2.0))
+                if door.startswith("top"):
+                    cap_y = ex_y + ex_h * 0.5 + 1.8
+                    if cap_y < max_y:
+                        p0 = w2g(ex_x - ex_w * 0.85 - 1.5, max_y)
+                        p1 = w2g(ex_x + ex_w * 0.85 + 1.5, cap_y)
+                        draw.rectangle([min(p0[0], p1[0]), min(p0[1], p1[1]), max(p0[0], p1[0]), max(p0[1], p1[1])], fill=255)
+                elif door.startswith("bot"):
+                    cap_y = ex_y - ex_h * 0.5 - 1.8
+                    if cap_y > min_y:
+                        p0 = w2g(ex_x - ex_w * 0.85 - 1.5, cap_y)
+                        p1 = w2g(ex_x + ex_w * 0.85 + 1.5, min_y)
+                        draw.rectangle([min(p0[0], p1[0]), min(p0[1], p1[1]), max(p0[0], p1[0]), max(p0[1], p1[1])], fill=255)
+                elif door.startswith("left"):
+                    cap_x = ex_x - ex_w * 0.5 - 1.8
+                    if cap_x > min_x:
+                        p0 = w2g(min_x, ex_y + ex_h * 0.85 + 1.5)
+                        p1 = w2g(cap_x, ex_y - ex_h * 0.85 - 1.5)
+                        draw.rectangle([min(p0[0], p1[0]), min(p0[1], p1[1]), max(p0[0], p1[0]), max(p0[1], p1[1])], fill=255)
+                elif door.startswith("right"):
+                    cap_x = ex_x + ex_w * 0.5 + 1.8
+                    if cap_x < max_x:
+                        p0 = w2g(cap_x, ex_y + ex_h * 0.85 + 1.5)
+                        p1 = w2g(max_x, ex_y - ex_h * 0.85 - 1.5)
+                        draw.rectangle([min(p0[0], p1[0]), min(p0[1], p1[1]), max(p0[0], p1[0]), max(p0[1], p1[1])], fill=255)
+
+            seeds_w: list[tuple[float, float]] = []
+            max_poi_y = min_y + 12.0
+            for ex in exits:
+                ex_x, ex_y = float(ex.get("x") or 0.0), float(ex.get("y") or 0.0)
+                seeds_w.append((ex_x, ex_y))
+                max_poi_y = max(max_poi_y, ex_y)
+            for it in (payload.get("items") or []):
+                ix, iy = float(it.get("x") or 0.0), float(it.get("y") or 0.0)
+                seeds_w.append((ix, iy + 0.8))
+                max_poi_y = max(max_poi_y, iy)
+            for grp in ("platforms", "hazards", "secrets", "gates"):
+                for obj in (payload.get(grp) or []):
+                    pts = obj.get("pts") or []
+                    if pts:
+                        cx = sum(float(p[0]) for p in pts) / len(pts)
+                        cy = sum(float(p[1]) for p in pts) / len(pts)
+                        seeds_w.append((cx, cy + 0.6))
+                        max_poi_y = max(max_poi_y, max(float(p[1]) for p in pts))
+
+            gid = str(payload.get("game") or "hk1")
+            sc_name = str(payload.get("scene") or "").lower()
+            tel = self.telemetry.get(gid) or {}
+            if str(tel.get("scene") or "").lower() == sc_name and tel.get("inGame"):
+                tx, ty = float(tel.get("x") or 0.0), float(tel.get("y") or 0.0)
+                if min_x <= tx <= max_x and min_y <= ty <= max_y:
+                    seeds_w.append((tx, ty + 0.6))
+                    max_poi_y = max(max_poi_y, ty)
+
+            if not seeds_w:
+                seeds_w.append(((min_x + max_x) * 0.5, (min_y + max_y) * 0.5))
+
+            s_px = solid_im.load()
+            open_top = sum(1 for gx in range(gw) if s_px[gx, 0] == 0)
+            if open_top > gw * 0.40:
+                sky_cap_wy = min(max_y, max_poi_y + 14.0)
+                sky_cap_gy = max(0, int(round((max_y - sky_cap_wy) * scale)))
+                if sky_cap_gy > 1:
+                    draw.rectangle([0, 0, gw - 1, sky_cap_gy], fill=255)
+                    s_px = solid_im.load()
+
+            pgm_im = Image.new("L", (gw, gh), 255)
+            p_px = pgm_im.load()
+            q: deque[tuple[int, int]] = deque()
+            max_rad = max(8, int(round(5.5 * scale)))
+
+            for wx, wy in seeds_w:
+                gx0, gy0 = w2g(wx, wy)
+                found: tuple[int, int] | None = None
+                for rad in range(0, max_rad + 1):
+                    for dy in range(-rad, rad + 1):
+                        xs = (-rad, rad) if abs(dy) < rad else range(-rad, rad + 1)
+                        for dx in xs:
+                            nx, ny = gx0 + dx, gy0 + dy
+                            if 0 <= nx < gw and 0 <= ny < gh and s_px[nx, ny] == 0:
+                                found = (nx, ny)
+                                break
+                        if found:
+                            break
+                    if found:
+                        break
+                if found and p_px[found[0], found[1]] == 255:
+                    p_px[found[0], found[1]] = 0
+                    q.append(found)
+
+            min_gx, min_gy, max_gx, max_gy = gw, gh, 0, 0
+            air_cells = 0
+            while q:
+                x, y = q.popleft()
+                air_cells += 1
+                if x < min_gx:
+                    min_gx = x
+                if x > max_gx:
+                    max_gx = x
+                if y < min_gy:
+                    min_gy = y
+                if y > max_gy:
+                    max_gy = y
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < gw and 0 <= ny < gh and s_px[nx, ny] == 0 and p_px[nx, ny] == 255:
+                        p_px[nx, ny] = 0
+                        q.append((nx, ny))
+
+            if air_cells < 12:
+                return payload
+
+            pad = 2
+            pw, ph = gw + pad * 2, gh + pad * 2
+            padded = Image.new("L", (pw, ph), 255)
+            padded.paste(pgm_im, (pad, pad))
+
+            if shutil.which("potrace") is None:
+                return payload
+
+            with tempfile.TemporaryDirectory() as td:
+                pgm_p = Path(td) / "cavern.pgm"
+                svg_p = Path(td) / "cavern.svg"
+                padded.save(pgm_p)
+                subprocess.run(
+                    [
+                        "potrace", "-s", "--flat",
+                        "--turdsize", "4", "--alphamax", "0.55", "--opttolerance", "0.2",
+                        "-o", str(svg_p), str(pgm_p),
+                    ],
+                    check=True,
+                    timeout=8,
+                )
+                svg_txt = svg_p.read_text(encoding="utf-8", errors="ignore")
+
+            m = re.search(r'<path[^>]*\bd="([^"]+)"', svg_txt)
+            if not m:
+                return payload
+            d_str = re.sub(r"\s+", " ", m.group(1)).strip()
+
+            out = dict(payload)
+            out["cavern"] = {
+                "d": d_str,
+                "origX": round(min_x - pad / scale, 4),
+                "origY": round(max_y - (ph - pad) / scale, 4),
+                "scale": scale,
+                "playMinX": round(min_x + min_gx / scale, 2),
+                "playMaxX": round(min_x + max_gx / scale, 2),
+                "playMinY": round(max_y - max_gy / scale, 2),
+                "playMaxY": round(max_y - min_gy / scale, 2),
+            }
+            return out
+        except Exception as exc:
+            print(f"_enrich_room_detail_cavern error: {exc}", flush=True)
+            return payload
+
+    def _load_cached_room_details(self) -> None:
+        for gid in GAMES:
+            p = CACHE_DIR / f"room_detail_{gid}.json"
+            if p.is_file():
+                try:
+                    raw = json.loads(p.read_text(encoding="utf-8"))
+                    if isinstance(raw, dict) and raw.get("scene"):
+                        if not raw.get("cavern"):
+                            raw = self._enrich_room_detail_cavern(raw)
+                            raw["seq"] = max(1, int(raw.get("seq") or 1)) + 1
+                            p.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+                        self.room_details[gid] = raw
+                        self.room_detail_seq[gid] = max(1, int(raw.get("seq") or 1))
+                except Exception:
+                    pass
+
+    def update_room_detail(self, payload: dict[str, Any]) -> int:
+        gid = str(payload.get("game") or "")
+        scene = str(payload.get("scene") or "")
+        if gid not in GAMES or not scene:
+            return 0
+        enriched = self._enrich_room_detail_cavern(payload)
+        with self.lock:
+            seq = int(self.room_detail_seq.get(gid, 0)) + 1
+            out = dict(enriched)
+            out["seq"] = seq
+            self.room_detail_seq[gid] = seq
+            self.room_details[gid] = out
+        try:
+            (CACHE_DIR / f"room_detail_{gid}.json").write_text(
+                json.dumps(out, ensure_ascii=False), encoding="utf-8"
+            )
+        except Exception:
+            pass
+        return seq
+
+    def get_room_detail(self, gid: str | None = None) -> dict[str, Any]:
+        with self.lock:
+            target = gid if gid in GAMES else self.selected_game
+            rd = self.room_details.get(target)
+            if rd:
+                return dict(rd)
+            return {"ok": False, "game": target, "seq": 0, "scene": ""}
 
     def _resolve_map_pos_locked(
         self, gid: str, scene: str, x: float, y: float, sw: float, sh: float, pkt: dict[str, Any] | None = None
@@ -1764,6 +2249,8 @@ class LiveMapState:
                 "visitedNodes": list(self.visited_nodes.get(target, {}).values()),
                 "edges": list(self.edges.get(target, [])),
                 "progress": prog,
+                "roomDetailSeq": int(self.room_detail_seq.get(target, 0)),
+                "roomDetailScene": str((self.room_details.get(target) or {}).get("scene") or ""),
                 "serverTime": int(now * 1000),
             }
 
@@ -2541,6 +3028,12 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
             return
 
+        if path == "/api/room-detail":
+            qs = parse_qs(parsed.query)
+            gid = (qs.get("game") or [None])[0]
+            self._send_json(STATE.get_room_detail(gid))
+            return
+
         if path == "/api/games":
             self._send_json(inspect_games())
             return
@@ -2639,6 +3132,18 @@ class Handler(BaseHTTPRequestHandler):
                     self._send_json({"ok": True, "autoCount": cnt})
                     return
                 self._send_json({"ok": False, "error": "unsupported game"}, HTTPStatus.BAD_REQUEST)
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            return
+
+        if path == "/api/room-detail":
+            try:
+                data = self._read_json()
+                seq = STATE.update_room_detail(data)
+                if seq > 0:
+                    self._send_json({"ok": True, "seq": seq})
+                else:
+                    self._send_json({"ok": False, "error": "invalid room detail"}, HTTPStatus.BAD_REQUEST)
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, HTTPStatus.BAD_REQUEST)
             return
@@ -2810,7 +3315,7 @@ def main() -> None:
             print(f"[AutoInstall] Unexpected error: {exc}", flush=True)
 
     for gid in GAMES:
-        if (CACHE_DIR / f"map_image_{gid}.png").is_file() and not (CACHE_DIR / f"map_vector_{gid}.json").is_file():
+        if (CACHE_DIR / f"map_image_{gid}.png").is_file() and not _asset_file(gid, f"map_vector_{gid}.json").is_file():
             build_vector_assets(gid)
     t = threading.Thread(target=udp_listener, daemon=True)
     t.start()

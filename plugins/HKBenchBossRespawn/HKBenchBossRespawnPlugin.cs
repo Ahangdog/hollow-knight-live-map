@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection;
 using System.Text;
 using BepInEx;
 using BepInEx.Configuration;
@@ -12,7 +14,7 @@ using UnityEngine;
 
 namespace HKBenchBossRespawn
 {
-    [BepInPlugin("com.hklivemap.benchwarp", "HK Position Anchor & Web Bench Warp", "2.0.0")]
+    [BepInPlugin("com.hklivemap.benchwarp", "HK Position Anchor & Web Bench Warp", "2.3.0")]
     public class HKBenchBossRespawnPlugin : BaseUnityPlugin
     {
         internal const string AnchorMarkerName = "__HK_ANCHOR_WARP_MARKER__";
@@ -40,6 +42,11 @@ namespace HKBenchBossRespawn
 
         internal static bool IsBenchWarping;
         internal static bool PendingWarpRecovery;
+        internal static bool PendingWarpIsBench;
+        internal static string PendingWarpTargetScene = "";
+        internal static Vector3? PendingAnchorTargetPos;
+        private bool _recoveryCoroutineRunning;
+        private float _warpTriggeredTime;
 
         internal sealed class PendingAnchorWarpInfo
         {
@@ -82,7 +89,7 @@ namespace HKBenchBossRespawn
             {
                 Logger.LogWarning($"Web bench warp UDP listener failed on 127.0.0.1:{WebCmdUdpPort}: {ex.Message}");
             }
-            Logger.LogInfo("HK Position Anchor (1/2) & Web Bench Warp v2.0.0 loaded (F6 trainer removed).");
+            Logger.LogInfo("HK Position Anchor (1/2) & Web Bench Warp v2.3.0 loaded (F6 trainer removed).");
         }
 
         private void OnDestroy()
@@ -107,6 +114,22 @@ namespace HKBenchBossRespawn
             }
 
             PollWebCommands();
+
+            if (PendingWarpRecovery && !_recoveryCoroutineRunning)
+            {
+                GameManager gm = GameManager.instance;
+                if (gm != null && !gm.IsInSceneTransition)
+                {
+                    bool sceneMatched = !string.IsNullOrEmpty(PendingWarpTargetScene) &&
+                        string.Equals(gm.GetSceneNameString(), PendingWarpTargetScene, StringComparison.OrdinalIgnoreCase);
+                    bool timedOut = (Time.unscaledTime - _warpTriggeredTime) > 4.0f;
+                    if (sceneMatched || timedOut)
+                    {
+                        _recoveryCoroutineRunning = true;
+                        StartCoroutine(RecoverAfterWarpCoroutine());
+                    }
+                }
+            }
         }
 
         private void TriggerSaveAnchorOnce()
@@ -146,6 +169,48 @@ namespace HKBenchBossRespawn
             SetStatus(T($"已记录位置 ({_anchorScene})", $"Saved position ({_anchorScene})"));
         }
 
+        private bool IsWarpBlocked(GameManager gm, HeroController hc, PlayerData pd, out string reason)
+        {
+            reason = "";
+            if (gm == null || hc == null || pd == null)
+            {
+                reason = "null state";
+                return true;
+            }
+            if (gm.IsInSceneTransition)
+            {
+                reason = "IsInSceneTransition";
+                return true;
+            }
+            if (pd.health <= 0)
+            {
+                reason = $"health={pd.health}";
+                return true;
+            }
+            if (hc.cState != null && (hc.cState.dead || hc.cState.hazardDeath || hc.cState.hazardRespawning || hc.cState.transitioning))
+            {
+                string flags =
+                    (hc.cState.dead ? "dead," : "") +
+                    (hc.cState.hazardDeath ? "hazardDeath," : "") +
+                    (hc.cState.hazardRespawning ? "hazardRespawning," : "") +
+                    (hc.cState.transitioning ? "transitioning," : "");
+                if (gm.gameState == GameState.PLAYING ||
+                    (gm.gameState == GameState.ENTERING_LEVEL && (Time.unscaledTime - _warpTriggeredTime) > 2.0f))
+                {
+                    Logger.LogInfo($"[Warp] Clearing stale cState flags while alive (hp={pd.health}, gs={gm.gameState}): {flags.TrimEnd(',')}");
+                    ResetHeroCombatAndDashState(hc, clearInvulnerable: true);
+                    if (gm.gameState == GameState.ENTERING_LEVEL)
+                    {
+                        gm.gameState = GameState.PLAYING;
+                    }
+                    return false;
+                }
+                reason = $"gameState={gm.gameState},flags={flags.TrimEnd(',')}";
+                return true;
+            }
+            return false;
+        }
+
         private void WarpToAnchor()
         {
             GameManager gm = GameManager.instance;
@@ -160,8 +225,9 @@ namespace HKBenchBossRespawn
                 SetStatus(T("请先按 1 记录当前位置", "Press 1 to save position first"));
                 return;
             }
-            if (gm.IsInSceneTransition || hc.cState.dead)
+            if (IsWarpBlocked(gm, hc, pd, out string blockReason))
             {
+                Logger.LogInfo($"[Anchor] Warp blocked: {blockReason}");
                 SetStatus(T("当前正在切图或死亡中，无法瞬移", "Cannot warp during transition/death"));
                 return;
             }
@@ -194,6 +260,8 @@ namespace HKBenchBossRespawn
             pd.respawnMarkerName = AnchorMarkerName;
             pd.respawnType = 0;
 
+            PendingAnchorTargetPos = _anchorPos;
+            PendingWarpIsBench = false;
             SafeRespawnTransition(gm, _anchorScene);
         }
 
@@ -229,6 +297,41 @@ namespace HKBenchBossRespawn
             if (string.Equals(op, "PING", StringComparison.OrdinalIgnoreCase))
             {
                 return "OK\tPONG";
+            }
+            if (string.Equals(op, "GEO", StringComparison.OrdinalIgnoreCase))
+            {
+                string mode = parts.Length > 1 ? parts[1] : "add";
+                if (parts.Length < 3 || !int.TryParse(parts[2], out int amount))
+                {
+                    return "ERR\t无效的吉欧数值";
+                }
+                GameManager gm = GameManager.instance;
+                HeroController hc = HeroController.instance;
+                PlayerData pd = gm != null ? gm.playerData : PlayerData.instance;
+                if (gm == null || hc == null || pd == null || !gm.IsGameplayScene())
+                {
+                    return "ERR\t当前不在游戏场景中（请先进入存档）";
+                }
+                int oldGeo = pd.geo;
+                long targetLong = string.Equals(mode, "set", StringComparison.OrdinalIgnoreCase)
+                    ? (long)amount
+                    : (long)oldGeo + (long)amount;
+                if (targetLong < 0) targetLong = 0;
+                if (targetLong > int.MaxValue) targetLong = int.MaxValue;
+                int targetGeo = (int)targetLong;
+                int delta = targetGeo - oldGeo;
+                if (delta > 0)
+                {
+                    hc.AddGeo(delta);
+                }
+                else if (delta < 0)
+                {
+                    hc.TakeGeo(-delta);
+                }
+                int newGeo = pd.geo;
+                Logger.LogInfo($"[Geo] {mode} {amount}: {oldGeo} -> {newGeo}");
+                SetStatus(T($"吉欧: {oldGeo} -> {newGeo}", $"Geo: {oldGeo} -> {newGeo}"));
+                return $"OK\t{oldGeo}\t{newGeo}";
             }
             if (string.Equals(op, "WARP_BENCH", StringComparison.OrdinalIgnoreCase))
             {
@@ -282,8 +385,9 @@ namespace HKBenchBossRespawn
                 errMsg = "当前不在游戏场景中（请先进入存档）";
                 return false;
             }
-            if (gm.IsInSceneTransition || hc.cState.dead)
+            if (IsWarpBlocked(gm, hc, pd, out string blockReason))
             {
+                Logger.LogInfo($"[Warp] Bench warp blocked: {blockReason}");
                 errMsg = "正在切换场景或角色已死亡";
                 return false;
             }
@@ -301,6 +405,8 @@ namespace HKBenchBossRespawn
             }
 
             PendingAnchorWarp = null;
+            PendingAnchorTargetPos = null;
+            PendingWarpIsBench = true;
             IsBenchWarping = true;
 
             pd.atBench = false;
@@ -326,6 +432,9 @@ namespace HKBenchBossRespawn
                 pd.isInvincible = false;
             }
             PendingWarpRecovery = true;
+            PendingWarpTargetScene = targetScene;
+            _recoveryCoroutineRunning = false;
+            _warpTriggeredTime = Time.unscaledTime;
             gm.RespawningHero = true;
             gm.BeginSceneTransition(new GameManager.SceneLoadInfo
             {
@@ -517,6 +626,281 @@ namespace HKBenchBossRespawn
                 GUI.Box(new Rect((Screen.width - 340f) * 0.5f, 20f, 340f, 32f), _statusMessage, _toastStyle);
             }
         }
+
+        private IEnumerator RecoverAfterWarpCoroutine()
+        {
+            yield return null;
+            if (PendingWarpIsBench)
+            {
+                yield return new WaitForSecondsRealtime(0.65f);
+                HeroController hcBench = HeroController.instance;
+                PlayerData pdBench = hcBench != null ? hcBench.playerData : PlayerData.instance;
+                if (pdBench != null && pdBench.atBench)
+                {
+                    PendingWarpRecovery = false;
+                    IsBenchWarping = false;
+                    PendingWarpIsBench = false;
+                    PendingWarpTargetScene = "";
+                    ForceCameraFadeIn();
+                    Logger.LogInfo("[Warp] Bench warp settled on bench; keeping native Resting state");
+                }
+                else
+                {
+                    CompleteWarpRecovery(hcBench);
+                }
+                _recoveryCoroutineRunning = false;
+                yield break;
+            }
+
+            yield return new WaitForSecondsRealtime(0.25f);
+            CompleteWarpRecovery(HeroController.instance);
+            yield return new WaitForSecondsRealtime(0.30f);
+            ResetHeroCombatAndDashState(HeroController.instance, clearInvulnerable: true);
+            ForceCameraFadeIn();
+            _recoveryCoroutineRunning = false;
+        }
+
+        internal static void ForceCameraFadeIn()
+        {
+            try
+            {
+                GameManager gm = GameManager.instance;
+                if (gm != null)
+                {
+                    gm.cameraCtrl?.PositionToHero(false);
+                    gm.FadeSceneIn();
+                }
+            }
+            catch { }
+
+            try
+            {
+                GameCameras gc = GameCameras.instance;
+                if (gc != null)
+                {
+                    object fsm = null;
+                    FieldInfo fi = gc.GetType().GetField("cameraFadeFSM", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (fi != null) fsm = fi.GetValue(gc);
+                    if (fsm == null)
+                    {
+                        PropertyInfo pi = gc.GetType().GetProperty("cameraFadeFSM", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        if (pi != null) fsm = pi.GetValue(gc, null);
+                    }
+                    if (fsm != null)
+                    {
+                        MethodInfo sendEv = fsm.GetType().GetMethod("SendEvent", new Type[] { typeof(string) });
+                        sendEv?.Invoke(fsm, new object[] { "FADE SCENE IN" });
+                    }
+                }
+            }
+            catch { }
+        }
+
+        internal static void CompleteWarpRecovery(HeroController hc)
+        {
+            if (DeferredBenchRestore != null)
+            {
+                var def = DeferredBenchRestore;
+                DeferredBenchRestore = null;
+                try
+                {
+                    PlayerData pdRestore = hc != null ? hc.playerData : PlayerData.instance;
+                    if (pdRestore != null)
+                    {
+                        pdRestore.respawnScene = def.SavedRespawnScene;
+                        pdRestore.respawnMarkerName = def.SavedRespawnMarker;
+                        pdRestore.respawnType = def.SavedRespawnType;
+                        pdRestore.mapZone = def.SavedMapZone;
+                    }
+                }
+                catch { }
+            }
+
+            if (PendingAnchorTargetPos.HasValue && hc != null)
+            {
+                try
+                {
+                    hc.transform.position = PendingAnchorTargetPos.Value;
+                    var rbAnchor = hc.GetComponent<Rigidbody2D>();
+                    if (rbAnchor != null) rbAnchor.linearVelocity = Vector2.zero;
+                }
+                catch { }
+                PendingAnchorTargetPos = null;
+            }
+
+            if (!PendingWarpRecovery) return;
+
+            PlayerData pdCheck = hc != null ? hc.playerData : PlayerData.instance;
+            if (PendingWarpIsBench && pdCheck != null && pdCheck.atBench)
+            {
+                PendingWarpRecovery = false;
+                IsBenchWarping = false;
+                PendingWarpIsBench = false;
+                PendingWarpTargetScene = "";
+                ForceCameraFadeIn();
+                Instance?.Logger.LogInfo("[Warp] Bench warp settled on bench; skipped forced stand-up");
+                return;
+            }
+
+            PendingWarpRecovery = false;
+            IsBenchWarping = false;
+            PendingWarpIsBench = false;
+            PendingWarpTargetScene = "";
+
+            try { Time.timeScale = 1f; } catch { }
+
+            GameManager gm = GameManager.instance;
+            if (gm != null)
+            {
+                try { gm.RespawningHero = false; } catch { }
+            }
+
+            if (hc != null)
+            {
+                try
+                {
+                    var mr = hc.GetComponent<MeshRenderer>();
+                    if (mr != null) mr.enabled = true;
+                    var rb = hc.GetComponent<Rigidbody2D>();
+                    if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
+                    hc.AffectedByGravity(true);
+                    hc.transitionState = HeroTransitionState.WAITING_TO_TRANSITION;
+                    ResetHeroCombatAndDashState(hc, clearInvulnerable: true);
+                    hc.AcceptInput();
+                    hc.RegainControl();
+                    PlayerData pd = hc.playerData != null ? hc.playerData : PlayerData.instance;
+                    if (pd != null)
+                    {
+                        pd.isInvincible = false;
+                        pd.disablePause = false;
+                        pd.atBench = false;
+                    }
+                }
+                catch { }
+            }
+
+            ForceCameraFadeIn();
+            Instance?.Logger.LogInfo("[Warp] Recovery & FadeSceneIn complete");
+        }
+
+        internal void LogInfo(string msg) => Logger.LogInfo(msg);
+
+        internal static void ResetHeroCombatAndDashState(HeroController hc, bool clearInvulnerable)
+        {
+            if (hc == null) return;
+            PlayerData pd = hc.playerData != null ? hc.playerData : PlayerData.instance;
+            try
+            {
+                if (hc.cState != null)
+                {
+                    hc.cState.transitioning = false;
+                    hc.cState.dead = false;
+                    hc.cState.hazardDeath = false;
+                    hc.cState.hazardRespawning = false;
+                    hc.cState.recoiling = false;
+                    hc.cState.recoilFrozen = false;
+                    hc.cState.dashing = false;
+                    hc.cState.backDashing = false;
+                    hc.cState.casting = false;
+                    hc.cState.castRecoiling = false;
+                    hc.cState.focusing = false;
+                    hc.cState.spellQuake = false;
+                    hc.cState.superDashing = false;
+                    hc.cState.superDashOnWall = false;
+                    hc.cState.attacking = false;
+                    hc.cState.nailCharging = false;
+                    hc.cState.preventBackDash = false;
+                    hc.cState.bouncing = false;
+                    hc.cState.shroomBouncing = false;
+                    hc.cState.swimming = false;
+                    if (pd == null || !pd.atBench)
+                    {
+                        hc.cState.nearBench = false;
+                    }
+                    if (clearInvulnerable)
+                    {
+                        hc.cState.invulnerable = false;
+                    }
+                }
+            }
+            catch { }
+
+            try
+            {
+                hc.damageMode = DamageMode.FULL_DAMAGE;
+            }
+            catch { }
+
+            try
+            {
+                Transform hb = hc.transform.Find("HeroBox");
+                if (hb != null && !hb.gameObject.activeSelf)
+                {
+                    hb.gameObject.SetActive(true);
+                }
+            }
+            catch { }
+
+            ResetHeroFsmToInactive(hc, "spellControl", "Spell Control");
+            ResetHeroFsmToInactive(hc, "superDash", "Superdash");
+            ResetHeroFsmToInactive(hc, "dreamNail", "Dream Nail");
+            ResetHeroFsmToInactive(hc, null, "Nail Arts");
+
+            try
+            {
+                GameManager gm = GameManager.instance;
+                if (gm != null && !gm.IsInSceneTransition && gm.gameState == GameState.ENTERING_LEVEL)
+                {
+                    gm.gameState = GameState.PLAYING;
+                }
+            }
+            catch { }
+        }
+
+        private static void ResetHeroFsmToInactive(HeroController hc, string fieldName, string fsmName)
+        {
+            if (hc == null) return;
+            try
+            {
+                object fsm = null;
+                if (!string.IsNullOrEmpty(fieldName))
+                {
+                    FieldInfo fi = hc.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (fi != null) fsm = fi.GetValue(hc);
+                    if (fsm == null)
+                    {
+                        PropertyInfo pi = hc.GetType().GetProperty(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                        if (pi != null) fsm = pi.GetValue(hc, null);
+                    }
+                }
+                if (fsm == null && !string.IsNullOrEmpty(fsmName))
+                {
+                    fsm = FSMUtility.LocateFSM(hc.gameObject, fsmName);
+                }
+                if (fsm == null) return;
+
+                if (fsm is Behaviour beh && !beh.enabled)
+                {
+                    beh.enabled = true;
+                }
+
+                PropertyInfo stateProp = fsm.GetType().GetProperty("ActiveStateName", BindingFlags.Instance | BindingFlags.Public);
+                string stateName = stateProp != null ? stateProp.GetValue(fsm, null) as string : null;
+                if (!string.IsNullOrEmpty(stateName) && !string.Equals(stateName, "Inactive", StringComparison.OrdinalIgnoreCase))
+                {
+                    MethodInfo sendEv = fsm.GetType().GetMethod("SendEvent", new Type[] { typeof(string) });
+                    sendEv?.Invoke(fsm, new object[] { "FSM CANCEL" });
+
+                    string afterCancel = stateProp != null ? stateProp.GetValue(fsm, null) as string : null;
+                    if (!string.IsNullOrEmpty(afterCancel) && !string.Equals(afterCancel, "Inactive", StringComparison.OrdinalIgnoreCase))
+                    {
+                        MethodInfo setState = fsm.GetType().GetMethod("SetState", new Type[] { typeof(string) });
+                        setState?.Invoke(fsm, new object[] { "Inactive" });
+                    }
+                }
+            }
+            catch { }
+        }
     }
 
     internal static class HKWarpPatches
@@ -525,40 +909,16 @@ namespace HKBenchBossRespawn
         [HarmonyPostfix]
         private static void FinishedEnteringScene_Postfix(HeroController __instance)
         {
-            if (HKBenchBossRespawnPlugin.DeferredBenchRestore != null)
+            HKBenchBossRespawnPlugin.CompleteWarpRecovery(__instance);
+            PlayerData pd = __instance != null ? (__instance.playerData ?? PlayerData.instance) : PlayerData.instance;
+            bool isAlive = (pd == null || pd.health > 0);
+            if (__instance != null && __instance.cState != null && isAlive &&
+                (__instance.cState.dead || __instance.cState.hazardDeath || __instance.cState.hazardRespawning ||
+                 __instance.cState.transitioning || __instance.damageMode == DamageMode.NO_DAMAGE))
             {
-                var def = HKBenchBossRespawnPlugin.DeferredBenchRestore;
-                HKBenchBossRespawnPlugin.DeferredBenchRestore = null;
-                PlayerData pd = __instance != null ? __instance.playerData : PlayerData.instance;
-                if (pd != null)
-                {
-                    pd.respawnScene = def.SavedRespawnScene;
-                    pd.respawnMarkerName = def.SavedRespawnMarker;
-                    pd.respawnType = def.SavedRespawnType;
-                    pd.mapZone = def.SavedMapZone;
-                }
+                HKBenchBossRespawnPlugin.ResetHeroCombatAndDashState(__instance, clearInvulnerable: true);
+                HKBenchBossRespawnPlugin.Instance?.LogInfo("[Warp] Cleared stuck respawn state");
             }
-
-            if (!HKBenchBossRespawnPlugin.PendingWarpRecovery) return;
-            HKBenchBossRespawnPlugin.PendingWarpRecovery = false;
-
-            Time.timeScale = 1f;
-            if (__instance != null)
-            {
-                var mr = __instance.GetComponent<MeshRenderer>();
-                if (mr != null) mr.enabled = true;
-                var rb = __instance.GetComponent<Rigidbody2D>();
-                if (rb != null) rb.bodyType = RigidbodyType2D.Dynamic;
-                __instance.AffectedByGravity(true);
-                __instance.AcceptInput();
-                __instance.RegainControl();
-                if (__instance.playerData != null)
-                {
-                    __instance.playerData.isInvincible = false;
-                    __instance.playerData.disablePause = false;
-                }
-            }
-            GameManager.instance?.FadeSceneIn();
         }
 
         [HarmonyPatch(typeof(HeroController), "LocateSpawnPoint")]
@@ -571,6 +931,7 @@ namespace HKBenchBossRespawn
             if (!string.Equals(pd.respawnMarkerName, HKBenchBossRespawnPlugin.AnchorMarkerName, StringComparison.Ordinal)) return true;
 
             GameObject markerObj = new GameObject(HKBenchBossRespawnPlugin.AnchorMarkerName);
+            markerObj.tag = "RespawnPoint";
             markerObj.transform.position = pending.TargetPosition;
             RespawnMarker rm = markerObj.AddComponent<RespawnMarker>();
             rm.respawnFacingRight = true;

@@ -67,6 +67,7 @@
       white-space: nowrap;
     }
     .badge.live { color: var(--ok); border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.1); }
+    .badge.warn { color: var(--warn); border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.12); }
     .gc-meta {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       padding: 10px 12px; border-radius: 10px; background: var(--panel-2); font-size: 12px;
@@ -101,38 +102,131 @@
     /* Live Map Workspace */
     #map-app { display: flex; flex-direction: column; height: 100%; }
     .topbar {
-      min-height: 50px; padding: 6px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; background: rgba(10, 14, 24, 0.86); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(124, 158, 214, 0.18); box-shadow: 0 4px 24px rgba(0,0,0,0.42);
-      flex-shrink: 0; z-index: 25;
+      min-height: 44px; padding: 5px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px 8px; background: rgba(10, 14, 24, 0.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(124, 158, 214, 0.18); box-shadow: 0 4px 20px rgba(0,0,0,0.42);
+      flex-shrink: 0; z-index: 35;
     }
-    .tb-left, .tb-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-width: 0; }
+    .tb-left, .tb-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
     .tb-title {
-      font-weight: 700; font-size: 14.5px; letter-spacing: 0.4px; white-space: nowrap;
+      font-weight: 700; font-size: 13.5px; letter-spacing: 0.3px; white-space: nowrap;
       background: linear-gradient(135deg, #f8fafc, #bae6fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .tb-live-stats {
-      display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 3px 9px; border-radius: 999px;
       background: rgba(15, 23, 38, 0.78); border: 1px solid rgba(124, 158, 214, 0.18);
-      font-size: 11.5px; color: #cbd5e1; white-space: nowrap;
+      font-size: 11px; color: #cbd5e1; white-space: nowrap;
     }
     .tb-live-stats b { color: #f8fafc; font-weight: 600; }
     .tb-btn {
-      padding: 5.5px 11px; border-radius: 999px; border: 1px solid rgba(124, 158, 214, 0.22);
-      background: rgba(20, 28, 44, 0.78); color: #dbe7f5; font-size: 12px; font-weight: 500;
+      padding: 4.5px 9.5px; border-radius: 999px; border: 1px solid rgba(124, 158, 214, 0.22);
+      background: rgba(20, 28, 44, 0.78); color: #dbe7f5; font-size: 11.5px; font-weight: 500;
       white-space: nowrap; transition: all .16s ease;
     }
     .tb-btn:hover { border-color: rgba(103, 232, 249, 0.55); background: rgba(30, 41, 63, 0.92); color: #fff; }
     .tb-btn.active {
       border-color: rgba(103, 232, 249, 0.65); color: #a5f3fc;
       background: linear-gradient(135deg, rgba(14, 116, 144, 0.34), rgba(30, 58, 138, 0.32));
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
     }
+    .mode-switch {
+      display: inline-flex; align-items: center; padding: 2px; border-radius: 999px;
+      background: rgba(8, 13, 23, 0.9); border: 1px solid rgba(103, 232, 249, 0.32);
+    }
+    .mode-switch button {
+      padding: 3.5px 9.5px; border-radius: 999px; border: none;
+      background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600;
+      white-space: nowrap; transition: all .15s ease;
+    }
+    .mode-switch button:hover { color: #fff; }
+    .mode-switch button.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Room X-Ray Mode Dock (Toolbar + Picture-in-Picture Global Radar) */
+    .room-dock {
+      position: absolute; left: 12px; bottom: 12px; z-index: 22;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
+      pointer-events: none; max-width: calc(100% - 70px);
+    }
+    .room-toolbar {
+      pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+      padding: 5px 8px; border-radius: 12px;
+      background: rgba(11, 17, 29, 0.93); border: 1px solid rgba(124, 158, 214, 0.26);
+      backdrop-filter: blur(12px); box-shadow: 0 10px 26px rgba(0,0,0,0.52);
+    }
+    .rt-btn {
+      padding: 3.5px 8.5px; border-radius: 999px; border: 1px solid rgba(124, 158, 214, 0.26);
+      background: rgba(20, 29, 46, 0.86); color: #cbd5e1; font-size: 11px; font-weight: 600;
+      white-space: nowrap; transition: all .14s;
+    }
+    .rt-btn:hover { border-color: var(--accent); color: #fff; }
+    .rt-btn.gold-on {
+      border-color: rgba(251, 191, 36, 0.78); color: #fef08a;
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.36), rgba(113, 63, 18, 0.42));
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
+    }
+    .rt-btn.cyan-on {
+      border-color: rgba(103, 232, 249, 0.65); color: #a5f3fc;
+      background: rgba(14, 116, 144, 0.28);
+    }
+    .rt-legend {
+      display: inline-flex; align-items: center; gap: 7px; padding: 0 4px;
+      font-size: 10.5px; color: var(--muted); white-space: nowrap;
+    }
+    .rt-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; }
+    .pip-minimap {
+      pointer-events: auto; width: 236px; height: 164px;
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 13px; background: rgba(9, 14, 25, 0.94);
+      border: 1px solid rgba(103, 232, 249, 0.44);
+      backdrop-filter: blur(12px); box-shadow: 0 14px 34px rgba(0,0,0,0.62);
+    }
+    .pip-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 4px 8px; background: rgba(18, 27, 45, 0.9);
+      border-bottom: 1px solid rgba(124, 158, 214, 0.18); font-size: 10.5px; color: #bae6fd;
+    }
+    .pip-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .pip-expand-btn {
+      padding: 1.5px 6px; border-radius: 6px; border: 1px solid rgba(103, 232, 249, 0.35);
+      background: rgba(14, 116, 144, 0.22); color: #a5f3fc; font-size: 10px; flex-shrink: 0;
+    }
+    .pip-expand-btn:hover { border-color: #fff; color: #fff; }
+    #pip-canvas { flex: 1; width: 100%; height: 100%; display: block; cursor: pointer; }
+    .tb-search-wrap { position: relative; display: inline-flex; align-items: center; }
     .tb-search {
-      width: 175px; padding: 5.5px 12px; border-radius: 999px; border: 1px solid rgba(124, 158, 214, 0.22);
-      background: rgba(8, 12, 20, 0.85); color: var(--text); font-size: 12px; outline: none; transition: border-color .16s, width .2s;
+      width: 170px; padding: 4.5px 24px 4.5px 11px; border-radius: 999px; border: 1px solid rgba(124, 158, 214, 0.22);
+      background: rgba(8, 12, 20, 0.85); color: var(--text); font-size: 11.5px; outline: none; transition: border-color .16s, width .2s;
     }
     .tb-search:focus { border-color: var(--accent); width: 215px; }
+    .btn-search-clear {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--muted); font-size: 11px;
+      padding: 2px 4px; line-height: 1; border-radius: 50%;
+    }
+    .btn-search-clear:hover { color: #fff; background: rgba(148,163,184,0.2); }
+    .search-dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0; width: min(330px, 88vw);
+      max-height: 310px; overflow-y: auto; z-index: 45;
+      background: rgba(13, 19, 32, 0.98); border: 1px solid rgba(103, 232, 249, 0.45);
+      border-radius: 12px; padding: 5px; box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+      backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 3px;
+    }
+    .sd-group-lbl {
+      padding: 4px 8px 2px; font-size: 10.5px; color: var(--muted); font-weight: 600;
+    }
+    .sd-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--text); text-align: left; font-size: 11.5px;
+    }
+    .sd-item:hover { background: rgba(56, 189, 248, 0.12); border-color: rgba(103, 232, 249, 0.35); }
+    .sd-item-main { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
+    .sd-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .sd-item-meta { font-size: 10.5px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+    .sd-empty { padding: 10px 8px; font-size: 11.5px; color: var(--muted); text-align: center; }
 
     .workspace { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
     #map-canvas { flex: 1; width: 100%; height: 100%; display: block; cursor: grab; }
@@ -238,110 +332,210 @@
 
     /* Live Route Guidance HUD Banner */
     .guide-banner {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      width: min(620px, calc(100% - 24px)); z-index: 26;
-      background: linear-gradient(180deg, rgba(13, 20, 34, 0.94), rgba(9, 14, 24, 0.95));
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: min(580px, calc(100% - 20px)); z-index: 26;
+      background: linear-gradient(180deg, rgba(13, 20, 34, 0.94), rgba(9, 14, 24, 0.96));
       border: 1px solid rgba(103, 232, 249, 0.42);
-      border-radius: 16px; padding: 12px 14px; backdrop-filter: blur(16px);
+      border-radius: 15px; padding: 10px 13px; backdrop-filter: blur(16px);
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: opacity .15s ease;
     }
-    .gb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .gb-title { font-size: 13.5px; font-weight: 700; color: #e0f2fe; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .gb-meta { font-size: 11px; color: #93c5fd; white-space: nowrap; background: rgba(30, 58, 138, 0.35); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.25); }
+    .gb-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .gb-title { font-size: 13px; font-weight: 700; color: #e0f2fe; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .gb-top-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .gb-meta { font-size: 10.5px; color: #93c5fd; white-space: nowrap; background: rgba(30, 58, 138, 0.35); padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.25); }
+    .gb-mini-btn {
+      padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(124,158,214,0.28);
+      background: rgba(23, 31, 48, 0.85); color: #cbd5e1; font-size: 10.5px; white-space: nowrap;
+    }
+    .gb-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
     .gb-route {
       font-size: 11.5px; color: #bae6fd; margin-top: 6px; padding: 5px 9px; border-radius: 8px;
-      background: rgba(14, 116, 144, 0.18); border-left: 2.5px solid #38bdf8; line-height: 1.4;
+      background: rgba(14, 116, 144, 0.18); border-left: 2.5px solid #38bdf8; line-height: 1.42;
+      word-break: break-word;
     }
-    .gb-targets { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 7px; }
+    .gb-targets { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
     .gb-chip {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 8.5px; border-radius: 999px;
       font-size: 11px; font-weight: 600; cursor: pointer; transition: all .14s;
       border: 1px solid rgba(103, 232, 249, 0.45); background: rgba(15, 23, 42, 0.9); color: #e0f2fe;
     }
     .gb-chip:hover { transform: translateY(-1px); border-color: #fff; box-shadow: 0 4px 12px rgba(56,189,248,0.22); }
     .gb-chip.done {
-      border-color: rgba(52, 211, 153, 0.5); background: rgba(6, 78, 59, 0.35); color: #6ee7b7; opacity: 0.85;
+      border-color: rgba(52, 211, 153, 0.5); background: rgba(6, 78, 59, 0.35); color: #6ee7b7; opacity: 0.88;
     }
     .gb-chip.locked {
       border-color: rgba(251, 191, 36, 0.55); background: rgba(69, 26, 3, 0.38); color: #fde68a;
     }
-    .gb-desc { font-size: 11.5px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; }
+    .gb-desc { font-size: 11.5px; color: #cbd5e1; margin-top: 6px; line-height: 1.42; }
     .gb-tip { font-size: 11px; color: #fde68a; margin-top: 4px; line-height: 1.38; opacity: 0.92; }
-    .gb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(124,158,214,0.14); }
+    .gb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(124,158,214,0.14); }
     .gb-actions button {
-      padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(124,158,214,0.24);
-      background: rgba(23, 31, 48, 0.85); color: var(--text); font-size: 11.5px; transition: all .14s;
+      padding: 3.5px 9px; border-radius: 999px; border: 1px solid rgba(124,158,214,0.24);
+      background: rgba(23, 31, 48, 0.85); color: var(--text); font-size: 11px; transition: all .14s; white-space: nowrap;
     }
     .gb-actions button:hover { border-color: var(--accent); color: var(--accent); }
     .gb-actions button.primary { border-color: rgba(52,211,153,0.55); color: #6ee7b7; background: rgba(16,185,129,0.16); }
     .guide-restore-pill {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 25;
-      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(103, 232, 249, 0.5);
-      background: rgba(12, 18, 30, 0.9); backdrop-filter: blur(12px); color: #a5f3fc;
-      font-size: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 25;
+      padding: 5.5px 13px; border-radius: 999px; border: 1px solid rgba(103, 232, 249, 0.5);
+      background: rgba(12, 18, 30, 0.92); backdrop-filter: blur(12px); color: #a5f3fc;
+      font-size: 11.5px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      transition: opacity .15s ease;
     }
 
-    /* Pin Detail Popover (click/tap to mark collected) */
+    /* Non-overlapping Guide Banner when side drawers are open */
+    @media (min-width: 1060px) {
+      .workspace.left-drawer-open .guide-banner,
+      .workspace.left-drawer-open .guide-restore-pill {
+        left: 448px; right: 12px; transform: none; width: auto; max-width: 580px;
+      }
+    }
+    @media (max-width: 1059px) {
+      .workspace.left-drawer-open .guide-banner,
+      .workspace.left-drawer-open .guide-restore-pill {
+        opacity: 0; pointer-events: none;
+      }
+    }
+    @media (min-width: 980px) {
+      .workspace.right-drawer-open .guide-banner,
+      .workspace.right-drawer-open .guide-restore-pill {
+        left: 12px; right: 320px; transform: none; width: auto; max-width: 580px;
+      }
+    }
+    @media (max-width: 979px) {
+      .workspace.right-drawer-open .guide-banner,
+      .workspace.right-drawer-open .guide-restore-pill {
+        opacity: 0; pointer-events: none;
+      }
+    }
+
+    /* Right-side Overlay Drawers (Geo Editor & HUD Telemetry) */
+    .right-drawer {
+      position: absolute; top: 10px; right: 10px; left: auto; z-index: 31;
+      max-height: calc(100% - 136px); overflow-y: auto;
+      background: rgba(15, 20, 32, 0.97); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Pin Detail Popover (docked bottom-right beside zoom controls) */
     .pin-popover {
-      position: absolute; top: 8px; right: 262px; width: 250px; z-index: 28;
-      background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent);
-      border-radius: 12px; padding: 11px 12px; font-size: 12px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      position: absolute; bottom: 12px; right: 56px; top: auto; left: auto;
+      width: min(312px, calc(100% - 68px)); z-index: 28;
+      background: rgba(13, 20, 35, 0.96); border: 1px solid rgba(103, 232, 249, 0.55);
+      border-radius: 13px; padding: 11px 13px; font-size: 12px;
+      backdrop-filter: blur(14px); box-shadow: 0 12px 32px rgba(0,0,0,0.58);
     }
-    .hud.collapsed ~ .pin-popover, @media (max-width: 1080px) {
-      .pin-popover { right: 8px; }
+    .pp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .pp-title { font-weight: 700; font-size: 13px; line-height: 1.35; }
+    .pp-close-btn {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+      font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
     }
-    .pp-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
-    .pp-sub { color: var(--muted); font-size: 11.5px; margin-bottom: 9px; }
+    .pp-close-btn:hover { color: #fff; border-color: var(--accent); }
+    .pp-sub { color: var(--muted); font-size: 11px; margin-bottom: 9px; line-height: 1.4; }
     .pp-actions { display: flex; gap: 6px; }
     .pp-actions button {
-      flex: 1; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
+      flex: 1; padding: 5.5px 8px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--panel-2); color: var(--text); font-size: 11.5px; font-weight: 600;
     }
+    .pp-actions button:hover { border-color: var(--accent); }
     .pp-actions button.done { background: rgba(52,211,153,0.18); border-color: var(--ok); color: var(--ok); }
 
     .hud {
-      width: 250px; flex-shrink: 0; background: var(--panel); border-left: 1px solid var(--border);
-      padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overflow-x: hidden;
+      width: min(276px, calc(100vw - 20px));
+      display: flex; flex-direction: column; gap: 10px; overflow-x: hidden;
     }
-    .hud.collapsed { display: none; }
-    .hud-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .hud-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
-    .hud-val-lg { font-size: 15px; font-weight: 700; word-break: break-word; }
-    .hud-sub { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat-box { background: #101520; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
-    .stat-box small { display: block; font-size: 11px; color: var(--muted); }
-    .stat-box strong { font-size: 16px; font-variant-numeric: tabular-nums; }
-    .bar-bg { height: 7px; border-radius: 999px; background: #0b0e14; overflow: hidden; margin-top: 6px; }
+    .hud-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 11px; }
+    .hud-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .hud-val-lg { font-size: 14px; font-weight: 700; word-break: break-word; }
+    .hud-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .stat-box { background: #101520; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; }
+    .stat-box small { display: block; font-size: 10.5px; color: var(--muted); }
+    .stat-box strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .bar-bg { height: 6px; border-radius: 999px; background: #0b0e14; overflow: hidden; margin-top: 5px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #60a5fa, #a78bfa); width: 0%; transition: width .12s; }
-    .coords { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 13px; color: var(--accent); }
+    .coords { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--accent); }
 
-    .mini-hud {
-      position: absolute; left: 8px; bottom: 8px; right: 56px; z-index: 12;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
-      padding: 6px 10px; border-radius: 10px;
-      background: rgba(19, 24, 35, 0.90); border: 1px solid var(--border);
-      backdrop-filter: blur(8px); font-size: 11.5px; line-height: 1.35; pointer-events: none;
-    }
-    .mini-hud b { color: var(--text); }
-    .mini-hud span { color: var(--muted); white-space: nowrap; }
     .zoom-controls {
-      position: absolute; right: 8px; bottom: 8px; z-index: 15;
+      position: absolute; right: 10px; bottom: 12px; z-index: 15;
       display: flex; flex-direction: column; gap: 5px;
     }
     .zoom-controls button {
-      width: 38px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      width: 36px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
       background: rgba(19, 24, 35, 0.92); color: var(--text); font-size: 14px; font-weight: 700;
     }
     .zoom-controls button:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Interactive 16-Region Biome Color Legend Dock (Bottom-Left in World Mode) */
+    .zone-legend-dock {
+      position: absolute; left: 12px; bottom: 12px; z-index: 20;
+      background: rgba(11, 16, 28, 0.88); border: 1px solid rgba(124, 158, 214, 0.28);
+      border-radius: 12px; padding: 7px 9px; backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      max-width: min(388px, calc(100% - 70px));
+      transition: left .16s ease, opacity .15s ease;
+    }
+    .zone-legend-dock.collapsed { padding: 5px 9px; border-radius: 999px; }
+    .zld-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; font-weight: 700; color: #e2e8f0;
+    }
+    .zld-actions { display: flex; align-items: center; gap: 4px; }
+    .zld-mini-btn {
+      padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(124, 158, 214, 0.26);
+      background: rgba(23, 31, 48, 0.85); color: #cbd5e1; font-size: 10.5px; cursor: pointer;
+    }
+    .zld-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .zld-mini-btn.on { border-color: rgba(103, 232, 249, 0.52); color: #a5f3fc; background: rgba(14, 116, 144, 0.24); }
+    .zld-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+      margin-top: 6px;
+    }
+    .zone-legend-dock.collapsed .zld-grid,
+    .zone-legend-dock.collapsed #btn-zone-labels { display: none; }
+    .zld-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3.5px 6px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(17, 24, 39, 0.78); color: #dbeafe; font-size: 11px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .zld-chip:hover {
+      transform: translateY(-1px); background: rgba(30, 41, 59, 0.95); border-color: rgba(255, 255, 255, 0.55);
+    }
+    .zld-chip.current {
+      border-color: rgba(103, 232, 249, 0.82); background: rgba(14, 116, 144, 0.28);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+    }
+    .zld-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      box-shadow: 0 0 6px currentColor;
+    }
+    @media (min-width: 1060px) {
+      .workspace.left-drawer-open .zone-legend-dock { left: 448px; }
+    }
+    @media (max-width: 1059px) {
+      .workspace.left-drawer-open .zone-legend-dock { opacity: 0; pointer-events: none; }
+    }
+    @media (max-width: 768px) {
+      .zld-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .zone-legend-dock { max-width: calc(100% - 62px); bottom: 10px; left: 8px; }
+    }
     @media (max-width: 768px) {
       .topbar { padding: 5px 8px; gap: 5px; }
       .tb-title { font-size: 13px; }
-      .tb-btn { padding: 4px 7px; font-size: 11.5px; }
-      .tb-search { width: 115px; font-size: 11.5px; }
-      #btn-toggle-hud, #btn-fit-all { display: none; }
-      .pin-popover { right: 8px; left: 8px; width: auto; top: auto; bottom: 64px; }
+      .tb-btn { padding: 3.5px 7.5px; font-size: 11px; }
+      .tb-search { width: 128px; font-size: 11px; }
+      .tb-search:focus { width: 165px; }
+      .tb-live-stats { display: none !important; }
+      .rt-legend { display: none; }
+      .pip-minimap { width: 188px; height: 130px; }
+      .pin-popover { right: 54px; left: 8px; width: auto; bottom: 10px; }
     }
     .map-tooltip {
       position: fixed; pointer-events: none; z-index: 40;
@@ -362,7 +556,7 @@
   <section id="selector-screen">
     <div class="sel-header">
       <h1>空洞骑士 1 &amp; 丝之歌 2 · 实时地图伴侣</h1>
-      <p>选择要游玩的作品，自动连接游戏内 BepInEx 遥测插件，实时显示真矢量地图、移动路线与 660+ 全收集资源点</p>
+      <p>选择要游玩的作品，自动连接游戏内 BepInEx 遥测插件，实时显示真矢量地图、移动路线与 720+ 全收集资源点</p>
     </div>
     <div id="game-cards" class="game-cards"></div>
     <div id="sel-footer" class="sel-footer"></div>
@@ -378,15 +572,25 @@
         <div class="tb-live-stats hidden" id="tb-live-stats"></div>
       </div>
       <div class="tb-right">
-        <input class="tb-search" id="room-search" type="search" placeholder="🔍 搜护符 / Boss / 房间…" />
-        <button class="tb-btn active" id="btn-focus-only" title="仅显示当前引导步骤的必拿目标与长椅">🎯 专注当前步</button>
-        <button class="tb-btn" id="btn-route-drawer">🧭 探索路线</button>
-        <button class="tb-btn" id="btn-bench-drawer">🪑 长椅传送</button>
+        <div class="mode-switch" title="按 Tab 键快速切换全局地图与房间 1:1 透视">
+          <button type="button" id="btn-mode-world" class="active">🗺️ 全图</button>
+          <button type="button" id="btn-mode-room">🏠 房间透视</button>
+        </div>
+        <div class="tb-search-wrap">
+          <input class="tb-search" id="room-search" type="search" autocomplete="off" placeholder="🔍 搜护符 / Boss / 幼虫 / 房间…" />
+          <button type="button" class="btn-search-clear hidden" id="btn-search-clear" title="清空搜索">✕</button>
+          <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+        <button class="tb-btn active" id="btn-focus-only" title="仅显示当前引导步骤的必拿目标与长椅">🎯 专注</button>
+        <button class="tb-btn" id="btn-route-drawer">🧭 路线</button>
+        <button class="tb-btn" id="btn-bench-drawer">🪑 长椅</button>
+        <button class="tb-btn" id="btn-geo-drawer">🪙 吉欧</button>
         <button class="tb-btn active" id="btn-follow">📍 跟随</button>
-        <button class="tb-btn" id="btn-filter-drawer">⚙️ 筛选设置</button>
+        <button class="tb-btn" id="btn-filter-drawer">⚙️ 筛选</button>
+        <button class="tb-btn" id="btn-toggle-hud">📊 状态</button>
       </div>
     </header>
-    <div class="workspace">
+    <div class="workspace" id="workspace">
       <canvas id="map-canvas"></canvas>
 
       <!-- Rich Category Filter & Map Settings Drawer -->
@@ -468,14 +672,39 @@
         <div class="rd-list" id="bench-list"></div>
       </div>
 
+      <!-- Instant Geo Editor Popover -->
+      <div id="geo-popover" class="right-drawer hidden" style="width:min(300px, calc(100vw - 20px));border-color:rgba(251,191,36,0.48);">
+        <div class="rd-head">
+          <div>
+            <div class="rd-title" style="color:#fde68a;">🪙 秒刷吉欧</div>
+            <div class="rd-sub">当前吉欧：<b id="geo-cur-val" style="color:#fbbf24;">—</b></div>
+          </div>
+          <button class="tb-btn" id="btn-close-geo" style="padding:2px 8px;">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0 6px;">
+          <button type="button" class="tb-btn" data-geo-add="500" style="padding:6px 4px;font-size:12px;">+500</button>
+          <button type="button" class="tb-btn" data-geo-add="1000" style="padding:6px 4px;font-size:12px;">+1000</button>
+          <button type="button" class="tb-btn" data-geo-add="5000" style="padding:6px 4px;font-size:12px;">+5000</button>
+          <button type="button" class="tb-btn" data-geo-add="10000" style="padding:6px 4px;font-size:12px;">+10000</button>
+        </div>
+        <div style="display:flex;gap:6px;padding:6px 0 8px;align-items:center;">
+          <input class="tb-search" id="geo-custom-input" type="number" min="0" step="100" value="1000" style="flex:1;width:auto;padding-right:10px;" />
+          <button type="button" class="tb-btn" id="btn-geo-add" style="border-color:rgba(251,191,36,0.55);color:#fde68a;">增加 (+)</button>
+          <button type="button" class="tb-btn" id="btn-geo-set">设为 (=)</button>
+        </div>
+        <div id="geo-status" style="padding:0 0 2px;font-size:11.5px;color:#94a3b8;min-height:18px;"></div>
+      </div>
+
       <!-- Pin Detail Popover -->
       <div id="pin-popover" class="pin-popover hidden">
-        <div class="pp-title" id="pp-title"></div>
+        <div class="pp-head">
+          <div class="pp-title" id="pp-title"></div>
+          <button type="button" id="pp-close" class="pp-close-btn" title="关闭">✕</button>
+        </div>
         <div class="pp-sub" id="pp-sub"></div>
         <div class="pp-actions">
           <button type="button" id="pp-toggle-done">✓ 标记为已收集</button>
           <button type="button" id="pp-warp-bench" class="hidden" style="background:rgba(52,211,153,0.16);border-color:var(--ok);color:#6ee7b7;">⚡ 传送</button>
-          <button type="button" id="pp-close" style="flex:0 0 auto;">关闭</button>
         </div>
       </div>
 
@@ -484,30 +713,72 @@
       <div id="guide-banner" class="guide-banner hidden">
         <div class="gb-top">
           <div class="gb-title" id="gb-title">🎯 路线引导加载中…</div>
-          <div class="gb-meta" id="gb-meta"></div>
+          <div class="gb-top-right">
+            <span class="gb-meta" id="gb-meta"></span>
+            <button type="button" class="gb-mini-btn" id="btn-gb-compact">精简</button>
+            <button type="button" class="gb-mini-btn" id="gb-close">收起</button>
+          </div>
         </div>
         <div class="gb-route hidden" id="gb-route"></div>
-        <div class="gb-targets" id="gb-targets"></div>
-        <div class="gb-desc" id="gb-desc"></div>
-        <div class="gb-tip" id="gb-tip"></div>
+        <div class="gb-targets hidden" id="gb-targets"></div>
+        <div class="gb-desc hidden" id="gb-desc"></div>
+        <div class="gb-tip hidden" id="gb-tip"></div>
         <div class="gb-actions">
           <button type="button" id="gb-prev">◀ 上一步</button>
           <button type="button" id="gb-auto" class="hidden" style="border-color:rgba(251,191,36,0.6);color:#fde68a;">⚡ 自动跟进</button>
+          <button type="button" id="gb-catchup" class="hidden" style="border-color:rgba(167,139,250,0.55);color:#ddd6fe;background:rgba(91,33,182,0.22);"></button>
           <button type="button" id="gb-focus">📍 定位目标</button>
-          <button type="button" id="gb-warp" class="hidden" style="border-color:rgba(52,211,153,0.55);color:#6ee7b7;">🪑 传至最近长椅</button>
+          <button type="button" id="gb-warp" class="hidden" style="border-color:rgba(52,211,153,0.55);color:#6ee7b7;">🪑 传至长椅</button>
           <button type="button" id="gb-done" class="primary">✓ 完成此步</button>
           <button type="button" id="gb-next">下一步 ▶</button>
-          <button type="button" id="gb-close" style="margin-left:auto;opacity:0.8;">收起</button>
         </div>
       </div>
 
-      <div class="mini-hud hidden" id="mini-hud">等待游戏数据…</div>
       <div class="zoom-controls">
         <button id="btn-zoom-in" title="放大">＋</button>
         <button id="btn-zoom-out" title="缩小">－</button>
         <button id="btn-zoom-fit" title="适配全图" style="font-size:11px;">全图</button>
       </div>
-      <aside class="hud collapsed" id="hud-sidebar">
+
+      <!-- Interactive 16-Region Biome Color Legend -->
+      <div id="zone-legend-dock" class="zone-legend-dock">
+        <div class="zld-head">
+          <span id="zld-title">🎨 圣巢区域配色</span>
+          <div class="zld-actions">
+            <button type="button" id="btn-zone-labels" class="zld-mini-btn on" title="在地图上显示/隐藏区域名称铭牌">区域名: 开</button>
+            <button type="button" id="btn-zone-legend-toggle" class="zld-mini-btn" title="展开/收起区域配色图例">收起 ▾</button>
+          </div>
+        </div>
+        <div id="zld-grid" class="zld-grid"></div>
+      </div>
+
+      <!-- Room X-Ray Blueprint Controls & Corner PiP Global Radar -->
+      <div id="room-dock" class="room-dock hidden">
+        <div class="room-toolbar">
+          <button type="button" id="btn-room-secrets" class="rt-btn gold-on" title="高亮透视隐藏可破假墙、下砸脆地板与隐藏暗道">✨ 暗墙透视: 开</button>
+          <button type="button" id="btn-room-pip" class="rt-btn cyan-on" title="显示/隐藏角落全局路线小雷达">🗺️ 小雷达</button>
+          <button type="button" id="btn-room-fit" class="rt-btn" title="重置当前房间缩放视野">⊡ 居中全房</button>
+          <span class="rt-legend">
+            <span><i class="rt-dot" style="background:#3b82f6;border:1px solid #bae6fd;"></i>墙体</span>
+            <span><i class="rt-dot" style="background:#38bdf8;"></i>单向台</span>
+            <span><i class="rt-dot" style="background:#f43f5e;"></i>刺/酸</span>
+            <span><i class="rt-dot" style="background:#fbbf24;"></i>暗墙</span>
+            <span><i class="rt-dot" style="background:#c084fc;"></i>机关门</span>
+          </span>
+        </div>
+        <div id="pip-minimap" class="pip-minimap">
+          <div class="pip-head">
+            <span id="pip-title">🧭 全局路线小雷达</span>
+            <button type="button" id="btn-pip-expand" class="pip-expand-btn" title="切回全局大地图 (Tab)">⤢ 全图</button>
+          </div>
+          <canvas id="pip-canvas"></canvas>
+        </div>
+      </div>
+      <aside class="right-drawer hud hidden" id="hud-sidebar">
+        <div class="fd-head" style="margin-bottom:0;">
+          <strong>📊 实时遥测与联机状态</strong>
+          <button type="button" class="tb-btn" id="btn-close-hud" style="padding:2px 8px;">✕</button>
+        </div>
         <div class="hud-card">
           <div class="hud-label">当前位置</div>
           <div class="hud-val-lg" id="hud-zone">未进入游戏</div>
@@ -556,7 +827,8 @@
 
         <div class="hud-card">
           <div class="hud-label">副屏 / 手机同局域网查看</div>
-          <div class="hud-sub" id="hud-lan-url" style="color:var(--accent);font-family:monospace;">—</div>
+          <div class="hud-sub" id="hud-public-url" style="color:#4ade80;font-family:monospace;word-break:break-all;display:none;">—</div>
+          <div class="hud-sub" id="hud-lan-url" style="color:var(--accent);font-family:monospace;margin-top:3px;">—</div>
           <div class="hud-sub" style="margin-top:6px;">点击地图上任意资源图标可查看详情或标记「已收集 ✓」。</div>
         </div>
       </aside>
@@ -570,18 +842,30 @@
     const ZONE_CN = {
       KINGS_PASS: '国王山道 (King\'s Pass)',
       TOWN: '德特茅斯 (Dirtmouth)',
+      TOWN_TUTORIAL: '德特茅斯 (Dirtmouth)',
       CROSSROADS: '遗忘十字路 (Crossroads)',
       GREEN_PATH: '苍绿之径 (Greenpath)',
       FOG_CANYON: '雾之峡谷 (Fog Canyon)',
       WASTES: '真菌荒地 (Fungal Wastes)',
+      'FUNGAL WASTES': '真菌荒地 (Fungal Wastes)',
+      FUNGAL_WASTES: '真菌荒地 (Fungal Wastes)',
       CITY: '泪水之城 (City of Tears)',
+      'CITY OF TEARS': '泪水之城 (City of Tears)',
+      CITY_OF_TEARS: '泪水之城 (City of Tears)',
       WATERWAYS: '皇家水道 (Royal Waterways)',
       MINES: '水晶山峰 (Crystal Peak)',
+      'CRYSTAL PEAK': '水晶山峰 (Crystal Peak)',
+      CRYSTAL_PEAK: '水晶山峰 (Crystal Peak)',
       RESTING_GROUNDS: '安息之地 (Resting Grounds)',
       DEEPNEST: '深邃巢穴 (Deepnest)',
       OUTSKIRTS: '王国边缘 (Kingdom\'s Edge)',
+      KINGDOMS_EDGE: '王国边缘 (Kingdom\'s Edge)',
+      HIVE: '蜂巢 (The Hive)',
       ROYAL_GARDENS: '王后花园 (Queen\'s Gardens)',
-      ABYSS: '古老盆地 / 深渊 (Ancient Basin)',
+      QUEENS_GARDENS: '王后花园 (Queen\'s Gardens)',
+      'ANCIENT BASIN': '古老盆地 (Ancient Basin)',
+      ANCIENT_BASIN: '古老盆地 (Ancient Basin)',
+      ABYSS: '深渊 (The Abyss)',
       CLIFFS: '呼啸悬崖 (Howling Cliffs)',
       WHITE_PALACE: '白色宫殿 (White Palace)',
       GODS_GLORY: '神居 (Godhome)',
@@ -596,6 +880,90 @@
       CITADEL: '圣堡 (The Citadel)',
     };
 
+    const BIOME_PALETTE = {
+      TOWN:            { cn: '德特茅斯',   fill: '#c28232', stroke: '#fde09b', dy:  1.25, dx:  0.00 },
+      CLIFFS:          { cn: '呼啸悬崖',   fill: '#436b8e', stroke: '#a6d1f5', dy:  1.95, dx: -0.50 },
+      CROSSROADS:      { cn: '遗忘十字路', fill: '#2563eb', stroke: '#8cc8ff', dy:  0.55, dx:  1.25 },
+      GREEN_PATH:      { cn: '苍绿之径',   fill: '#16a34a', stroke: '#86efac', dy:  0.55, dx: -0.60 },
+      CRYSTAL_PEAK:    { cn: '水晶山峰',   fill: '#c026d3', stroke: '#f5c2ff', dy:  0.15, dx:  2.45 },
+      RESTING_GROUNDS: { cn: '安息之地',   fill: '#ea580c', stroke: '#fdba74', dy:  0.95, dx:  0.25 },
+      FOG_CANYON:      { cn: '雾之峡谷',   fill: '#ec4899', stroke: '#fbcfe8', dy:  0.10, dx: -0.20 },
+      QUEENS_GARDENS:  { cn: '王后花园',   fill: '#0d9488', stroke: '#5eead4', dy:  0.75, dx: -1.10 },
+      FUNGAL_WASTES:   { cn: '真菌荒地',   fill: '#84b816', stroke: '#d9f99d', dy:  0.20, dx: -0.30 },
+      CITY_OF_TEARS:   { cn: '泪水之城',   fill: '#5b4cf0', stroke: '#bcb6ff', dy:  0.35, dx:  0.55 },
+      WATERWAYS:       { cn: '皇家水道',   fill: '#0891b2', stroke: '#67e8f9', dy: -0.15, dx:  0.20 },
+      KINGDOMS_EDGE:   { cn: '王国边缘',   fill: '#a68e6e', stroke: '#f1e3cc', dy:  0.30, dx:  0.85 },
+      HIVE:            { cn: '蜂巢',       fill: '#e08e0b', stroke: '#fde047', dy: -0.35, dx:  0.35 },
+      DEEPNEST:        { cn: '深邃巢穴',   fill: '#cf1d48', stroke: '#fda4af', dy: -0.20, dx: -0.50 },
+      ANCIENT_BASIN:   { cn: '古老盆地',   fill: '#64748b', stroke: '#e2e8f0', dy: -0.10, dx: -0.60 },
+      ABYSS:           { cn: '深渊',       fill: '#7e22ce', stroke: '#d8b4fe', dy: -0.30, dx:  0.00 },
+    };
+    const ZONE_TO_BIOME = {
+      TOWN: 'TOWN', TOWN_TUTORIAL: 'TOWN', KINGS_PASS: 'CLIFFS', CLIFFS: 'CLIFFS',
+      CROSSROADS: 'CROSSROADS', GREEN_PATH: 'GREEN_PATH', FOG_CANYON: 'FOG_CANYON',
+      WASTES: 'FUNGAL_WASTES', 'FUNGAL WASTES': 'FUNGAL_WASTES', FUNGAL_WASTES: 'FUNGAL_WASTES',
+      CITY: 'CITY_OF_TEARS', 'CITY OF TEARS': 'CITY_OF_TEARS', CITY_OF_TEARS: 'CITY_OF_TEARS',
+      WATERWAYS: 'WATERWAYS', MINES: 'CRYSTAL_PEAK', 'CRYSTAL PEAK': 'CRYSTAL_PEAK', CRYSTAL_PEAK: 'CRYSTAL_PEAK',
+      RESTING_GROUNDS: 'RESTING_GROUNDS', DEEPNEST: 'DEEPNEST',
+      OUTSKIRTS: 'KINGDOMS_EDGE', KINGDOMS_EDGE: 'KINGDOMS_EDGE', HIVE: 'HIVE',
+      ROYAL_GARDENS: 'QUEENS_GARDENS', QUEENS_GARDENS: 'QUEENS_GARDENS',
+      'ANCIENT BASIN': 'ANCIENT_BASIN', ANCIENT_BASIN: 'ANCIENT_BASIN', ABYSS: 'ABYSS',
+    };
+
+    const SUBSCENE_CN = {
+      room_colosseum_01: '愚人斗兽场 · 入口大厅',
+      room_colosseum_02: '愚人斗兽场 · 备战区长椅',
+      room_colosseum_spectate: '愚人斗兽场 · 竞技场 / 温泉',
+      room_colosseum_bronze: '愚人斗兽场 · 勇士试炼',
+      room_colosseum_silver: '愚人斗兽场 · 征服者试炼',
+      room_colosseum_gold: '愚人斗兽场 · 愚人试炼',
+      room_shop: '德特茅斯 · 斯莱商店',
+      room_mapper: '德特茅斯 · 伊塞尔达地图店',
+      room_bretta: '德特茅斯 · 布蕾塔小屋',
+      room_ouiji: '德特茅斯 · 忏悔师吉吉小屋',
+      room_jinn: '德特茅斯 · 钢铁之魂吉恩',
+      room_town_stag_station: '德特茅斯 · 鹿角虫站',
+      grimm_main_tent: '德特茅斯 · 格林剧团主帐篷',
+      grimm_divine: '德特茅斯 · 迪万帐篷',
+      room_charm_shop: '遗忘十字路 · 萨鲁巴护符店',
+      crossroads_shamantemple: '祖先山丘 · 萨满神庙',
+      room_temple: '黑卵圣殿',
+      room_final_boss_atrium: '黑卵圣殿 · 内部',
+      room_final_boss_core: '黑卵圣殿 · 空洞骑士',
+      room_mender_house: '修路虫小屋',
+      room_nailmaster: '呼啸悬崖 · 骨钉大师马托',
+      room_nailmaster_02: '苍绿之径 · 骨钉大师席奥',
+      room_nailmaster_03: '王国边缘 · 骨钉大师奥罗',
+      room_nailsmith: '泪水之城 · 骨钉铁匠铺',
+      room_ruins_house_01: '泪水之城 · 室内小屋',
+      room_ruins_house_02: '泪水之城 · 室内小屋',
+      room_ruins_house_03: '泪水之城 · 永恒爱蜜莉塔',
+      ruins_house_01: '泪水之城 · 室内',
+      ruins_house_02: '泪水之城 · 华丽躯壳室',
+      ruins_house_03: '泪水之城 · 快乐之屋厨房',
+      ruins_elevator: '泪水之城 · 快乐之屋 / 温泉',
+      room_fungus_shaman: '雾之峡谷 · 过度生长的山丘',
+      fungus3_archive: '雾之峡谷 · 教师档案馆入口',
+      fungus3_archive_02: '教师档案馆 · 乌姆 / 莫诺蒙',
+      room_slug_shrine: '乌恩之湖 · 乌恩神龛',
+      room_spider_small: '遥远村庄 · 室内小屋',
+      deepnest_spider_town: '深邃巢穴 · 野兽巢穴',
+      deepnest_45_v02: '深邃巢穴 · 编织者巢穴',
+      room_mask_maker: '深邃巢穴 · 面具制造师',
+      room_wyrm: '王国边缘 · 沃姆遗骸 (王之印记)',
+      room_gg_shortcut: '皇家水道 · 吸虫隐士小洞',
+      gg_waterways: '皇家水道 · 垃圾坑',
+      gg_pipeway: '皇家水道 · 垃圾坑暗道',
+      gg_atrium: '神居 · 大厅',
+      room_mansion: '安息之地 · 灰色哀悼者宅邸',
+      restinggrounds_07: '安息之地 · 先知小屋',
+      restinggrounds_08: '安息之地 · 灵魂沼地',
+      room_tram: '下层电车 · 车厢内',
+      room_tram_rg: '上层电车 · 车厢内',
+      abyss_08: '深渊 · 生命血核心密室',
+      abyss_12: '深渊 · 深渊尖啸祭坛',
+    };
+
     const ZONE_COLORS = [
       '#3b82f6', '#10b981', '#a855f7', '#f59e0b', '#ec4899',
       '#06b6d4', '#84cc16', '#f97316', '#6366f1', '#14b8a6',
@@ -603,11 +971,20 @@
     const zoneColorMap = new Map();
     function zoneColor(z) {
       const key = (z || 'DEFAULT').toUpperCase();
+      const bKey = ZONE_TO_BIOME[key] || key;
+      if (BIOME_PALETTE[bKey]) return BIOME_PALETTE[bKey].stroke;
       if (!zoneColorMap.has(key)) {
         zoneColorMap.set(key, ZONE_COLORS[zoneColorMap.size % ZONE_COLORS.length]);
       }
       return zoneColorMap.get(key);
     }
+
+    let showZoneLabels = localStorage.getItem('hk_zone_labels') !== '0';
+    let zoneLegendCollapsed = localStorage.getItem('hk_zone_legend_collapsed') !== null
+      ? localStorage.getItem('hk_zone_legend_collapsed') === '1'
+      : (window.innerWidth < 820);
+    let hoveredBiomeId = null;
+    let lastActiveBiomeId = '';
 
     let currentGame = 'hk1';
     let gamesInfo = null;
@@ -617,6 +994,7 @@
     // Pins & Filter State
     let pinCategories = [];
     let allPins = [];
+    let pinById = new Map();
     let catById = new Map();
 
     // Optimal Exploration Route State
@@ -627,11 +1005,146 @@
     let showRouteOverlay = true;
     let routeLineScope = 'current'; // 'current' | 'all'
     let guideHudOpen = true;
+    let guideCompact = localStorage.getItem('hk_guide_compact') === '1';
     let hideRouteDone = false;
     let activeRoutePhase = 'all';
     let selectedRouteStepId = null;
     let cachedAdjKey = '';
     let cachedAdj = null;
+
+    // UI render diff caches (prevents 10Hz DOM thrashing & dropped clicks)
+    const gbCache = { title: '', meta: '', route: '', targets: '', desc: '', tip: '', doneTxt: '', catchup: '', compact: '' };
+    let liveStatsHtmlCache = '';
+
+    function formatZoneCn(z) {
+      if (!z) return '';
+      const raw = ZONE_CN[String(z).toUpperCase()];
+      return raw ? raw.split(' (')[0] : String(z);
+    }
+
+    function shortZoneName(s) {
+      const m = {
+        '遗忘十字路': '十字路',
+        '苍绿之径': '苍绿',
+        '雾之峡谷': '雾谷',
+        '真菌荒地': '真菌',
+        '泪水之城': '泪城',
+        '皇家水道': '水道',
+        '水晶山峰': '山峰',
+        '安息之地': '安息地',
+        '深邃巢穴': '深巢',
+        '王国边缘': '边缘',
+        '王后花园': '花园',
+        '古老盆地': '盆地',
+        '呼啸悬崖': '悬崖',
+        '白色宫殿': '白宫',
+        '德特茅斯': '德特',
+        '黑卵圣殿': '黑卵',
+        '先祖山丘': '山丘',
+        '遥远村庄': '远村',
+        '王后驿站': '王后站',
+        '城市仓库': '城仓',
+        '国王驿站': '国王站',
+        '愚人斗兽场': '斗兽场',
+        '鹿角虫巢穴': '虫巢',
+        '灵魂圣所': '圣所',
+        '快乐之屋': '快乐屋',
+        '食腿者旁': '食腿者',
+        '螳螂村': '螳螂村',
+        '守望者尖塔': '尖塔',
+        '真菌核心': '真菌核',
+        '王后花园顶层': '花园顶',
+      };
+      const t = String(s || '').trim();
+      return m[t] || t;
+    }
+
+    function getPinWorldPos(pin, roomByScene) {
+      if (!pin || !roomByScene) return null;
+      const r = roomByScene.get((pin.scene || '').toLowerCase());
+      if (!r) return null;
+      const pinCy = r.scene === 'Town' ? (r.y - r.h * 0.24) : r.y;
+      const hasExact = (typeof pin.rx === 'number' && typeof pin.ry === 'number');
+      return {
+        room: r,
+        wx: hasExact ? (r.x + (pin.rx - 0.5) * r.w) : r.x,
+        wy: hasExact ? (r.y + (pin.ry - 0.5) * r.h) : pinCy,
+      };
+    }
+
+    function getBannerWorldOffsetY(zoom) {
+      const banner = document.getElementById('guide-banner');
+      const ws = document.getElementById('workspace');
+      if (!banner || banner.classList.contains('hidden') || !guideHudOpen) return 0;
+      if (ws) {
+        if (ws.classList.contains('left-drawer-open') && window.innerWidth < 1060) return 0;
+        if (ws.classList.contains('right-drawer-open') && window.innerWidth < 980) return 0;
+      }
+      const bh = banner.offsetHeight || 0;
+      if (bh <= 0) return 0;
+      return Math.min(bh * 0.46, viewH * 0.24) / Math.max(8, zoom);
+    }
+
+    function focusWorldPoint(wx, wy, minZoom = 38) {
+      if (viewMode !== 'world') setViewMode('world', true);
+      followPlayer = false;
+      document.getElementById('btn-follow').classList.remove('active');
+      cam.zoom = Math.max(cam.zoom, minZoom);
+      cam.x = wx;
+      cam.y = wy + getBannerWorldOffsetY(cam.zoom);
+      requestDraw();
+    }
+
+    function setExclusiveDrawer(targetName) {
+      const map = {
+        filter: ['filter-drawer', 'btn-filter-drawer'],
+        route: ['route-drawer', 'btn-route-drawer'],
+        bench: ['bench-drawer', 'btn-bench-drawer'],
+        geo: ['geo-popover', 'btn-geo-drawer'],
+        hud: ['hud-sidebar', 'btn-toggle-hud'],
+      };
+      const curEl = targetName && map[targetName] ? document.getElementById(map[targetName][0]) : null;
+      const willOpen = !!(curEl && curEl.classList.contains('hidden'));
+      const openName = willOpen ? targetName : null;
+
+      for (const [k, [elId, btnId]] of Object.entries(map)) {
+        const isOpen = (k === openName);
+        const el = document.getElementById(elId);
+        const btn = document.getElementById(btnId);
+        if (el) el.classList.toggle('hidden', !isOpen);
+        if (btn) btn.classList.toggle('active', isOpen);
+      }
+
+      const ws = document.getElementById('workspace');
+      if (ws) {
+        ws.classList.toggle('left-drawer-open', openName === 'filter' || openName === 'route' || openName === 'bench');
+        ws.classList.toggle('right-drawer-open', openName === 'geo' || openName === 'hud');
+      }
+
+      if (openName === 'route') {
+        renderRouteDrawer();
+        const listEl = document.getElementById('rd-list');
+        const activeRow = listEl?.querySelector('.rd-step.active, [data-current-guide="1"]');
+        if (activeRow) activeRow.scrollIntoView({ block: 'center' });
+      } else if (openName === 'bench') {
+        renderBenchDrawer();
+      } else if (openName === 'filter') {
+        renderFilterDrawer();
+      }
+      requestDraw();
+    }
+
+    // Unified rAF render scheduler
+    let drawQueued = false;
+    let lastAnimDrawTs = 0;
+    function requestDraw() {
+      if (drawQueued) return;
+      drawQueued = true;
+      requestAnimationFrame(() => {
+        drawQueued = false;
+        drawMap();
+      });
+    }
 
     function routeStorageKey(gid) { return `hk_route_state_${gid}_${currentSaveKey}`; }
     function loadRouteState(gid) {
@@ -696,20 +1209,24 @@
     function focusRouteStep(step) {
       selectedRouteStepId = step.id;
       const rooms = latestState?.layout?.rooms || [];
-      const target = step.scene ? rooms.find(r => r.scene.toLowerCase() === step.scene.toLowerCase()) : null;
-      if (target) {
-        followPlayer = false;
-        document.getElementById('btn-follow').classList.remove('active');
-        cam.x = target.x;
-        cam.y = target.y;
-        cam.zoom = Math.max(cam.zoom, 34);
+      const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
+      const primaryPin = (step.pinIds || []).map(id => pinById.get(id)).find(p => p && p.cat !== 'bench' && !isPinCollected(p.id))
+        || (step.pinIds || []).map(id => pinById.get(id)).find(Boolean)
+        || (step.benchId ? pinById.get(step.benchId) : null);
+      const pinPos = primaryPin ? getPinWorldPos(primaryPin, roomByScene) : null;
+      const target = step.scene ? roomByScene.get(step.scene.toLowerCase()) : null;
+      if (pinPos) {
+        focusWorldPoint(pinPos.wx, pinPos.wy, 38);
+        showToast(`定位到第 ${step.order} 步：${step.title}`);
+      } else if (target) {
+        focusWorldPoint(target.x, target.y, 34);
         showToast(`定位到第 ${step.order} 步：${step.title}`);
       } else {
         showToast(`第 ${step.order} 步：${step.title}（${step.zone}）`);
       }
       renderRouteDrawer();
       updateGuideBanner();
-      drawMap();
+      requestDraw();
     }
 
     function getAllRouteSteps() {
@@ -729,6 +1246,120 @@
       'King_Fragment', 'Void_Heart', 'Charm_Notch-Grimm', 'Boss_Colosseum', 'Boss_Hollow_Knight', 'Godtuner'
     ]);
 
+    function getRouteFrontierIdx(all) {
+      let frontierIdx = 0;
+      for (let i = 0; i < all.length; i++) {
+        const st = all[i];
+        const hasDoneMilestone = (st.pinIds || []).some(pid => MAJOR_MILESTONE_PINS.has(pid) && isPinCollected(pid));
+        if (hasDoneMilestone) frontierIdx = i;
+      }
+      return frontierIdx;
+    }
+
+    function getSkippedEarlySteps() {
+      const all = getAllRouteSteps();
+      if (!all.length || currentGame !== 'hk1') return [];
+      const active = getActiveGuideStep();
+      const activeIdx = active ? all.findIndex(s => s.id === active.id) : 0;
+      const out = [];
+      for (let i = 0; i < Math.max(0, activeIdx); i++) {
+        if (!isRouteStepDone(all[i])) out.push(all[i]);
+      }
+      return out;
+    }
+
+    const DIRECT_REQ_PINS = {
+      '梦之钉': ['Dream_Nail'],
+      '觉醒梦钉': ['Awoken_Dream_Nail'],
+      '荒芜俯冲': ['Desolate_Dive', 'Descending_Dark'],
+      '黑暗降临': ['Descending_Dark'],
+      '复仇之魂': ['Vengeful_Spirit', 'Shade_Soul'],
+      '暗影之魂': ['Shade_Soul'],
+      '嚎叫幽灵': ['Howling_Wraiths', 'Abyss_Shriek'],
+      '深渊尖啸': ['Abyss_Shriek'],
+      '水晶之心': ['Crystal_Heart'],
+      '二段跳': ['Monarch_Wings'],
+      '伊思玛的眼泪': ["Isma's_Tear"],
+      '暗影披风': ['Shade_Cloak'],
+      '螳螂爪': ['Mantis_Claw'],
+      '冲刺': ['Mothwing_Cloak'],
+      '旋风斩': ['Cyclone_Slash'],
+      '强力斩': ['Great_Slash'],
+      '冲刺斩': ['Dash_Slash'],
+      '光蝇灯笼': ['Lumafly_Lantern'],
+      '优雅钥匙': ['Elegant_Key'],
+      '王之印记': ["King's_Brand"],
+      '电车通行证': ['Tram_Pass'],
+      '爱之钥匙': ['Love_Key'],
+      '店主钥匙': ["Shopkeeper's_Key", 'Sly_(Key)'],
+      '城市纹章': ['City_Crest'],
+      '简单钥匙_泪城': ['Simple_Key-City'],
+      '简单钥匙_盆地': ['Simple_Key-Basin'],
+      '简单钥匙_神居': ['Simple_Key-Lurker'],
+      '矿石_盆地': ['Pale_Ore-Basin'],
+      '矿石_山峰': ['Pale_Ore-Crystal_Peak'],
+      '矿石_先知300': ['Ore_Seer_300'],
+      '矿石_诺斯克': ['Pale_Ore-Nosk'],
+      '矿石_幼虫31': ['Ore_Grub_31'],
+      '矿石_斗兽场': ['Pale_Ore-Colosseum'],
+      '虚空之心': ['Void_Heart'],
+      '王后白色碎片': ['Queen_Fragment'],
+      '合成国王之魂': ['King_Fragment'],
+      '骄傲印记': ['Mark_of_Pride'],
+      '快速劈砍': ['Quick_Slash'],
+      '蜂巢之血': ['Hiveblood'],
+      '乔尼的祝福': ["Joni's_Blessing"],
+      '生命血之心': ['Lifeblood_Heart'],
+      '易碎心脏': ['Fragile_Heart'],
+      '指南针': ['Wayward_Compass'],
+      '2级骨钉': ['Nail_Upgrade_1'],
+      '4级骨钉': ['Nail_Upgrade_3'],
+      '纯粹骨钉': ['Nail_Upgrade_4'],
+      '世界感知解锁': ['World_Sense'],
+      '十字路地图': ['Crossroads_Map'],
+      '苍绿地图': ['Greenpath_Map'],
+      '真菌地图': ['Fungal_Wastes_Map'],
+      '山峰地图': ['Crystal_Peak_Map'],
+      '击败格鲁兹之母': ['Boss_Geo-Gruz_Mother'],
+      '击败螳螂领主': ['Boss_Mantis_Lords'],
+      '击败圣所灵魂战士': ['Boss_Geo-Sanctum_Soul_Warrior'],
+      '击败优雅灵魂战士': ['Boss_Geo-Elegant_Soul_Warrior'],
+      '排干水道酸水': ['Boss_Dung_Defender'],
+      '击败残破容器': ['Boss_Broken_Vessel'],
+      '击败诺斯克': ['Boss_Nosk'],
+      '击败大黄蜂2': ['Boss_Hornet_2'],
+      '击败守望者骑士': ['Boss_Watcher_Knights'],
+      '击败乌姆': ['Boss_Uumuu'],
+      '击败叛徒领主': ['Boss_Traitor_Lord'],
+      '击败蜂巢骑士': ['Boss_Hive_Knight'],
+      '击败收藏家': ['Boss_Collector'],
+      '守梦者_赫拉': ['Herrah'],
+      '守梦者_卢瑞恩': ['Lurien'],
+      '守梦者_莫诺蒙': ['Monomon'],
+      '救出左特1': ['Boss_Geo-Vengefly_King'],
+      '救出左特2': ['NPC_Zote_Deepnest'],
+      '救出布蕾塔': ['NPC_Bretta_Rescue'],
+      '召唤格林剧团': ['Grimm_Nightmare_Lantern'],
+      '满11护符槽': ['Charm_Notch-Grimm'],
+    };
+
+    function areStepPrereqsMet(step, all) {
+      const reqs = step?.requires || [];
+      if (!reqs.length) return true;
+      for (const req of reqs) {
+        const directPins = DIRECT_REQ_PINS[req];
+        if (directPins) {
+          if (!directPins.some(pid => isPinCollected(pid))) return false;
+          continue;
+        }
+        const providers = all.filter(s => (s.provides || []).includes(req));
+        if (providers.length && !providers.some(ps => isRouteStepDone(ps))) {
+          return false;
+        }
+      }
+      return true;
+    }
+
     function getActiveGuideStep() {
       const all = getAllRouteSteps();
       if (!all.length) return null;
@@ -736,39 +1367,39 @@
         const found = all.find(s => s.id === selectedRouteStepId);
         if (found) return found;
       }
+      const firstUndoneIdx = all.findIndex(s => !isRouteStepDone(s));
+      if (firstUndoneIdx === -1) return all[all.length - 1];
       if (currentGame === 'hk1') {
         const pPos = computePlayerMapPos(latestState);
         const curSc = (pPos?.scene || '').toLowerCase();
-        // Find highest main progression milestone already completed so minor skipped grubs don't yank GPS backward
-        let frontierIdx = 0;
-        for (let i = 0; i < all.length; i++) {
-          const st = all[i];
-          const hasDoneMilestone = (st.pinIds || []).some(pid => MAJOR_MILESTONE_PINS.has(pid) && isPinCollected(pid));
-          if (hasDoneMilestone) frontierIdx = i;
-        }
-        // If player is currently standing inside an incomplete step's room at/near their frontier, guide that exact step!
+        // Only match an incomplete step in the player's current room if it is within a nearby
+        // progression window and all its prerequisites (e.g. Dream Nail) are already met.
         if (curSc) {
-          const hereStep = all.find((s, idx) =>
-            idx >= Math.max(0, frontierIdx - 2) &&
-            !isRouteStepDone(s) &&
-            ((s.scene || '').toLowerCase() === curSc ||
-             (s.pinIds || []).some(pid => {
-               const p = allPins.find(x => x.id === pid);
-               return p && !isPinCollected(pid) && (p.scene || '').toLowerCase() === curSc;
-             }))
-          );
-          if (hereStep) return hereStep;
-        }
-        for (let i = frontierIdx; i < all.length; i++) {
-          if (!isRouteStepDone(all[i])) return all[i];
+          const maxIdx = Math.min(all.length - 1, firstUndoneIdx + 8);
+          for (let idx = firstUndoneIdx; idx <= maxIdx; idx++) {
+            const s = all[idx];
+            if (isRouteStepDone(s)) continue;
+            if (!areStepPrereqsMet(s, all)) continue;
+            const sPins = s.pinIds || [];
+            const inRoom = sPins.length > 0
+              ? sPins.some(pid => {
+                  const p = pinById.get(pid);
+                  return p && !isPinCollected(pid) && (p.scene || '').toLowerCase() === curSc;
+                })
+              : ((s.scene || '').toLowerCase() === curSc);
+            if (inRoom) return s;
+          }
         }
       }
-      return all.find(s => !isRouteStepDone(s)) || all[all.length - 1];
+      // Always guide the earliest uncompleted step in route order.
+      return all[firstUndoneIdx];
     }
 
     // Real-time Server Corridor Centerline GPS Cache
     let navRouteCache = { key: '', loading: false, data: null, lastReqTs: 0 };
     let lastAutoSig = '';
+    let lockedGuidePinId = null;
+    let lockedGuideStepId = null;
 
     function requestCorridorNav(gid, fromScene, fx, fy, toScene, tx, ty) {
       if (!fromScene || !toScene) return null;
@@ -797,7 +1428,7 @@
               navRouteCache.key = key;
               navRouteCache.data = d;
               updateGuideBanner();
-              drawMap();
+              requestDraw();
             }
           })
           .catch(() => { navRouteCache.loading = false; });
@@ -815,12 +1446,38 @@
       return roomSet.has('town') ? 'Town' : (step?.scene || '');
     }
 
-    function shortPinLabel(cn) {
+    function shortPinLabel(cn, catId) {
       if (!cn) return '';
-      let s = String(cn).split('&')[0].trim();
-      if (s.includes('·')) s = s.split('·').pop().trim();
-      s = s.replace(/\s*\([^)]*\)/g, '').replace(/\s*（[^）]*）/g, '').trim();
-      return s.length > 10 ? s.slice(0, 10) + '…' : s;
+      let raw = String(cn).split('&')[0].trim();
+      raw = raw.replace(/\s*\([^)]*\)/g, '').replace(/\s*（[^）]*）/g, '').trim();
+      let s = raw;
+      if (raw.includes('·')) {
+        const parts = raw.split('·').map(x => x.trim()).filter(Boolean);
+        const left = parts[0] || '';
+        const right = parts[parts.length - 1] || left;
+        if (catId === 'bench' || /^(长椅|温泉|收费长椅|广场长椅|驿站长椅|鹿角虫站长椅)$/.test(right)) {
+          const z = shortZoneName(left);
+          const kind = right.includes('温泉') ? '温泉' : (right.includes('收费') ? '收费椅' : '长椅');
+          s = z.includes(kind) ? z : `${z}${kind}`;
+        } else if (catId === 'stag' || left.startsWith('鹿角虫站')) {
+          s = `${shortZoneName(right)}驿站`;
+        } else if (left.startsWith('低语之根')) {
+          s = `梦树·${shortZoneName(right)}`;
+        } else if (left.startsWith('格林剧团火焰')) {
+          s = `格林火·${shortZoneName(right)}`;
+        } else if (left.startsWith('幼虫')) {
+          s = `幼虫·${shortZoneName(right)}`;
+        } else if (left.startsWith('面具碎片')) {
+          s = `面具·${shortZoneName(right)}`;
+        } else if (left.startsWith('灵魂碎片')) {
+          s = `容器·${shortZoneName(right)}`;
+        } else if (left.startsWith('苍白矿石')) {
+          s = `矿石·${shortZoneName(right)}`;
+        } else {
+          s = right;
+        }
+      }
+      return s.length > 12 ? s.slice(0, 11) + '…' : s;
     }
 
     function isPinLockedByStepBoss(step, pinId, pinMapOpt) {
@@ -828,7 +1485,7 @@
       if (pinId === step.benchId) return false;
       const idx = step.pinIds.indexOf(pinId);
       if (idx <= 0) return false;
-      const pMap = pinMapOpt || new Map(allPins.map(p => [p.id, p]));
+      const pMap = pinMapOpt || pinById;
       const target = pMap.get(pinId);
       if (!target) return false;
       for (let i = 0; i < idx; i++) {
@@ -842,11 +1499,10 @@
 
     function getStepPrimaryTargetScene(step) {
       if (!step) return '';
-      const pinMap = new Map(allPins.map(p => [p.id, p]));
-      const stepPins = (step.pinIds || []).map(id => pinMap.get(id)).filter(Boolean);
+      const stepPins = (step.pinIds || []).map(id => pinById.get(id)).filter(Boolean);
       const uncol =
         stepPins.find(p => p.cat === 'boss' && !isPinCollected(p.id))
-        || stepPins.find(p => p.cat !== 'bench' && !isPinCollected(p.id) && !isPinLockedByStepBoss(step, p.id, pinMap))
+        || stepPins.find(p => p.cat !== 'bench' && !isPinCollected(p.id) && !isPinLockedByStepBoss(step, p.id, pinById))
         || stepPins.find(p => p.cat !== 'bench' && !isPinCollected(p.id))
         || stepPins.find(p => !isPinCollected(p.id));
       return (uncol && uncol.scene) ? uncol.scene : (step.scene || '');
@@ -865,7 +1521,8 @@
       if (!guideHudOpen) {
         banner.classList.add('hidden');
         if (restorePill) {
-          restorePill.textContent = `🎯 第 ${step.order} 步 · ${step.title}`;
+          const pillTxt = `🎯 第 ${step.order} 步 · ${step.title}`;
+          if (restorePill.textContent !== pillTxt) restorePill.textContent = pillTxt;
           restorePill.classList.remove('hidden');
         }
         return;
@@ -876,7 +1533,11 @@
       const isDone = isRouteStepDone(step);
       const soulTag = step.soulBattle ? ' <span class="rd-tag" style="border-color:#c084fc;color:#e9d5ff;background:rgba(192,132,252,0.16);">👻 灵魂战</span>' : '';
       const reqHtml = (step.requires || []).map(r => `<span class="rd-tag" style="border-color:rgba(251,191,36,0.5);color:#fde68a;background:rgba(251,191,36,0.14);">需:${r}</span>`).join('');
-      document.getElementById('gb-title').innerHTML = `🎯 第 ${step.order}/${all.length} 步 · ${step.title}${soulTag}${reqHtml}`;
+      const nextTitleHtml = `🎯 第 ${step.order}/${all.length} 步 · ${step.title}${soulTag}${reqHtml}`;
+      if (gbCache.title !== nextTitleHtml) {
+        gbCache.title = nextTitleHtml;
+        document.getElementById('gb-title').innerHTML = nextTitleHtml;
+      }
 
       const navScene = getStepPrimaryTargetScene(step);
       const origin = getGuideOriginScene(step);
@@ -886,64 +1547,96 @@
         hopTxt = '已在目标房间 ✓';
       } else if (navD && navD.ok) {
         hopTxt = navD.viaStag
-          ? `🪲 鹿角虫(${navD.viaStag}) · 步行 ${navD.hopCount} 房间`
-          : `沿通道步行 ${navD.hopCount} 个房间`;
+          ? `🪲 ${navD.viaStag} · 步行 ${navD.hopCount} 房`
+          : `步行 ${navD.hopCount} 房`;
       }
-      document.getElementById('gb-meta').textContent = `${step.zone} · ${hopTxt}`;
+      const nextMetaTxt = `${step.zone} · ${hopTxt}`;
+      if (gbCache.meta !== nextMetaTxt) {
+        gbCache.meta = nextMetaTxt;
+        document.getElementById('gb-meta').textContent = nextMetaTxt;
+      }
+
+      const compactBtn = document.getElementById('btn-gb-compact');
+      const compactKey = guideCompact ? '1' : '0';
+      if (compactBtn && gbCache.compact !== compactKey) {
+        gbCache.compact = compactKey;
+        compactBtn.textContent = guideCompact ? '详情' : '精简';
+      }
 
       const routeEl = document.getElementById('gb-route');
       if (routeEl) {
-        if (step.routeHint) {
-          routeEl.textContent = `🧭 怎么走：${step.routeHint}`;
-          routeEl.classList.remove('hidden');
-        } else {
-          routeEl.classList.add('hidden');
+        const nextRoute = step.routeHint ? `🧭 怎么走：${step.routeHint}` : '';
+        if (gbCache.route !== nextRoute) {
+          gbCache.route = nextRoute;
+          routeEl.textContent = nextRoute;
+          routeEl.classList.toggle('hidden', !nextRoute);
         }
       }
 
       const targetsEl = document.getElementById('gb-targets');
       if (targetsEl) {
-        const pinMap = new Map(allPins.map(p => [p.id, p]));
         const ids = [...new Set([...(step.pinIds || []), ...(step.benchId ? [step.benchId] : [])])];
         const chips = ids.map(pid => {
-          const p = pinMap.get(pid);
+          const p = pinById.get(pid);
           if (!p) return '';
           const cat = catById.get(p.cat) || { icon: '📍' };
           const done = isPinCollected(p.id);
-          const locked = !done && isPinLockedByStepBoss(step, p.id, pinMap);
+          const locked = !done && isPinLockedByStepBoss(step, p.id, pinById);
           const titleTxt = locked ? `${p.cn} (${p.scene}) · 需先击败本步 Boss 后拾取` : `${p.cn} (${p.scene})`;
-          return `<button type="button" class="gb-chip ${done ? 'done' : (locked ? 'locked' : '')}" data-focus-pin="${p.id}" title="${titleTxt}">${done ? '✓ ' : (locked ? '🔒 ' : '')}${cat.icon} ${shortPinLabel(p.cn)}</button>`;
+          return `<button type="button" class="gb-chip ${done ? 'done' : (locked ? 'locked' : '')}" data-focus-pin="${p.id}" title="${titleTxt}">${done ? '✓ ' : (locked ? '🔒 ' : '')}${cat.icon} ${shortPinLabel(p.cn, p.cat)}</button>`;
         }).filter(Boolean);
-        targetsEl.innerHTML = chips.length
-          ? `<span style="font-size:11px;color:var(--muted);">📋 本步必拿(点击定位)：</span>` + chips.join('')
+        const nextTargetsHtml = chips.length
+          ? `<span style="font-size:10.5px;color:var(--muted);">📋 本步目标:</span>` + chips.join('')
           : '';
-        targetsEl.querySelectorAll('[data-focus-pin]').forEach(btn => {
-          btn.onclick = () => {
-            const p = pinMap.get(btn.dataset.focusPin);
-            if (!p) return;
-            const rooms = latestState?.layout?.rooms || [];
-            const r = rooms.find(x => x.scene.toLowerCase() === (p.scene || '').toLowerCase());
-            if (r) {
-              followPlayer = false;
-              document.getElementById('btn-follow').classList.remove('active');
-              cam.x = r.x; cam.y = r.y; cam.zoom = Math.max(cam.zoom, 42);
-              selectedPin = p;
-              drawMap();
-              const rp = renderedPins.find(x => x.pin.id === p.id);
-              if (rp) openPinPopover(rp);
-            }
-          };
-        });
+        if (gbCache.targets !== nextTargetsHtml) {
+          gbCache.targets = nextTargetsHtml;
+          targetsEl.innerHTML = nextTargetsHtml;
+          targetsEl.classList.toggle('hidden', !nextTargetsHtml);
+        }
       }
 
-      document.getElementById('gb-desc').textContent = step.goal || '';
-      document.getElementById('gb-tip').textContent = step.tip ? `💡 新手技巧：${step.tip}` : '';
+      const descEl = document.getElementById('gb-desc');
+      const nextDesc = guideCompact ? '' : (step.goal || '');
+      if (gbCache.desc !== nextDesc) {
+        gbCache.desc = nextDesc;
+        descEl.textContent = nextDesc;
+        descEl.classList.toggle('hidden', !nextDesc);
+      }
+
+      const tipEl = document.getElementById('gb-tip');
+      const nextTip = guideCompact ? '' : (step.tip ? `💡 新手技巧：${step.tip}` : '');
+      if (gbCache.tip !== nextTip) {
+        gbCache.tip = nextTip;
+        tipEl.textContent = nextTip;
+        tipEl.classList.toggle('hidden', !nextTip);
+      }
 
       const doneBtn = document.getElementById('gb-done');
-      doneBtn.textContent = isDone ? '✓ 已完成（取消）' : '✓ 完成此步';
+      const nextDoneTxt = isDone ? '✓ 已完成（取消）' : '✓ 完成此步';
+      if (gbCache.doneTxt !== nextDoneTxt) {
+        gbCache.doneTxt = nextDoneTxt;
+        doneBtn.textContent = nextDoneTxt;
+      }
+
       const autoBtn = document.getElementById('gb-auto');
       if (autoBtn) {
         autoBtn.classList.toggle('hidden', !selectedRouteStepId);
+      }
+      const catchupBtn = document.getElementById('gb-catchup');
+      if (catchupBtn) {
+        const skipped = !selectedRouteStepId ? getSkippedEarlySteps() : [];
+        const nextCatchup = skipped.length > 0 ? `📌 补漏 (${skipped.length})|最早遗漏：第 ${skipped[0].order} 步 · ${skipped[0].title}` : '';
+        if (gbCache.catchup !== nextCatchup) {
+          gbCache.catchup = nextCatchup;
+          if (skipped.length > 0) {
+            const [lbl, ttl] = nextCatchup.split('|');
+            catchupBtn.textContent = lbl;
+            catchupBtn.title = ttl;
+            catchupBtn.classList.remove('hidden');
+          } else {
+            catchupBtn.classList.add('hidden');
+          }
+        }
       }
       const warpBtn = document.getElementById('gb-warp');
       const canWarp = currentGame === 'hk1' && !!step.benchId;
@@ -993,13 +1686,15 @@
           ? routeData.phases.map(ph => ({ ...ph, steps: (ph.steps || []).filter(s => s.soulBattle) })).filter(ph => ph.steps.length > 0)
           : routeData.phases.filter(p => p.id === activeRoutePhase));
 
+      const curGuideStep = getActiveGuideStep();
       listEl.innerHTML = phasesToShow.map(ph => {
         const steps = ph.steps || [];
         const phDone = steps.filter(isRouteStepDone).length;
         const visibleSteps = hideRouteDone ? steps.filter(s => !isRouteStepDone(s)) : steps;
         const stepsHtml = visibleSteps.map(st => {
           const isDone = isRouteStepDone(st);
-          const isSel = selectedRouteStepId === st.id;
+          const isSel = selectedRouteStepId === st.id || (!selectedRouteStepId && curGuideStep && curGuideStep.id === st.id);
+          const isCurrentAttr = curGuideStep && curGuideStep.id === st.id ? ' data-current-guide="1"' : '';
           const pinTotal = Array.isArray(st.pinIds) ? st.pinIds.length : 0;
           const pinDone = pinTotal ? st.pinIds.filter(pid => isPinCollected(pid)).length : 0;
           const tagsHtml = (st.soulBattle ? ['<span class="rd-tag" style="border-color:#c084fc;color:#e9d5ff;background:rgba(192,132,252,0.16);">👻 灵魂战</span>'] : [])
@@ -1010,7 +1705,7 @@
             ? `<button type="button" class="tb-btn" data-warp-bench="${st.benchId}" data-warp-scene="${st.scene || ''}" style="padding:2px 6px;font-size:10.5px;margin-top:4px;border-color:rgba(52,211,153,0.5);color:#6ee7b7;">🪑 传至最近长椅${st.benchName ? ` (${st.benchName.split('·').pop().trim()})` : ''}</button>`
             : '';
           return `
-            <div class="rd-step ${isDone ? 'done' : ''} ${isSel ? 'active' : ''}" data-step-id="${st.id}">
+            <div class="rd-step ${isDone ? 'done' : ''} ${isSel ? 'active' : ''}" data-step-id="${st.id}"${isCurrentAttr}>
               <button type="button" class="rd-chk" data-toggle-step="${st.id}" title="切换完成状态">${isDone ? '✓' : st.order}</button>
               <div class="rd-body">
                 <div class="rd-step-top">
@@ -1056,7 +1751,10 @@
       listEl.querySelectorAll('[data-step-id]').forEach(row => {
         row.onclick = () => {
           const st = stepMap.get(row.dataset.stepId);
-          if (st) focusRouteStep(st);
+          if (st) {
+            if (window.innerWidth < 1060) setExclusiveDrawer(null);
+            focusRouteStep(st);
+          }
         };
       });
       updateGuideBanner();
@@ -1096,21 +1794,26 @@
               <div class="rd-sub">${b.scene} · ${unlocked ? '<span style="color:var(--ok);">已到达</span>' : '未到达'}</div>
             </div>
             <div style="display:flex;gap:5px;flex-shrink:0;">
-              <button type="button" class="tb-btn" data-loc-bench="${b.scene}" style="padding:3px 7px;font-size:11px;">📍 定位</button>
+              <button type="button" class="tb-btn" data-loc-bench="${b.id}" style="padding:3px 7px;font-size:11px;">📍 定位</button>
               <button type="button" class="tb-btn" data-go-bench="${b.id}" data-go-scene="${b.scene}" style="padding:3px 8px;font-size:11px;border-color:var(--ok);color:#6ee7b7;">⚡ 传送</button>
             </div>
           </div>
         `;
       }).join('');
       const rooms = latestState?.layout?.rooms || [];
+      const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
       box.querySelectorAll('[data-loc-bench]').forEach(btn => {
         btn.onclick = () => {
-          const r = rooms.find(x => x.scene.toLowerCase() === btn.dataset.locBench.toLowerCase());
-          if (r) {
-            followPlayer = false;
-            document.getElementById('btn-follow').classList.remove('active');
-            cam.x = r.x; cam.y = r.y; cam.zoom = Math.max(cam.zoom, 36);
+          const bp = pinById.get(btn.dataset.locBench);
+          if (!bp) return;
+          const pos = getPinWorldPos(bp, roomByScene);
+          if (window.innerWidth < 1060) setExclusiveDrawer(null);
+          if (pos) {
+            focusWorldPoint(pos.wx, pos.wy, 40);
+            selectedPin = bp;
             drawMap();
+            const rp = renderedPins.find(x => x.pin.id === bp.id);
+            if (rp) openPinPopover(rp);
           }
         };
       });
@@ -1131,6 +1834,12 @@
 
     // Camera & vector cache
     let cam = { x: 0, y: 0, zoom: 28 };
+    let roomCam = { x: 20, y: 15, zoom: 12, framedScene: '' };
+    let viewMode = localStorage.getItem('hk_view_mode') === 'room' ? 'room' : 'world';
+    let showRoomSecrets = localStorage.getItem('hk_room_secrets') !== '0';
+    let showPipMinimap = localStorage.getItem('hk_pip_minimap') !== '0';
+    let roomDetailState = { seq: -1, scene: '', loading: false, data: null, lastFetchTs: 0 };
+    let renderedRoomZones = []; // [{x0, y0, x1, y1, tip}]
     let viewW = 1, viewH = 1;
     let followPlayer = true;
     let focusGuideOnly = localStorage.getItem('hk_focus_guide_only') !== '0';
@@ -1147,6 +1856,147 @@
 
     const canvas = document.getElementById('map-canvas');
     const ctx = canvas.getContext('2d');
+    const pipCanvas = document.getElementById('pip-canvas');
+    const pipCtx = pipCanvas ? pipCanvas.getContext('2d') : null;
+
+    function getActiveCam() {
+      return viewMode === 'room' ? roomCam : cam;
+    }
+
+    function syncRoomModeUi() {
+      const isRoom = viewMode === 'room';
+      document.getElementById('btn-mode-world')?.classList.toggle('active', !isRoom);
+      document.getElementById('btn-mode-room')?.classList.toggle('active', isRoom);
+      document.getElementById('room-dock')?.classList.toggle('hidden', !isRoom);
+      const zld = document.getElementById('zone-legend-dock');
+      if (zld) zld.classList.toggle('hidden', isRoom || currentGame !== 'hk1');
+      const fitBtn = document.getElementById('btn-zoom-fit');
+      if (fitBtn) {
+        fitBtn.textContent = isRoom ? '全房' : '全图';
+        fitBtn.title = isRoom ? '适配当前房间' : '适配全图';
+      }
+      const secBtn = document.getElementById('btn-room-secrets');
+      if (secBtn) {
+        secBtn.textContent = showRoomSecrets ? '✨ 暗墙透视: 开' : '✨ 暗墙透视: 关';
+        secBtn.classList.toggle('gold-on', showRoomSecrets);
+      }
+      const pipBtn = document.getElementById('btn-room-pip');
+      if (pipBtn) pipBtn.classList.toggle('cyan-on', showPipMinimap);
+      const pipBox = document.getElementById('pip-minimap');
+      if (pipBox) pipBox.classList.toggle('hidden', !showPipMinimap);
+      if (isRoom && showPipMinimap) resizePipCanvas();
+    }
+
+    function setViewMode(mode, silent = false) {
+      const next = mode === 'room' ? 'room' : 'world';
+      if (viewMode === next) {
+        syncRoomModeUi();
+        return;
+      }
+      viewMode = next;
+      localStorage.setItem('hk_view_mode', viewMode);
+      hoveredPin = null;
+      hoveredRoom = null;
+      document.getElementById('map-tooltip')?.classList.add('hidden');
+      syncRoomModeUi();
+      if (viewMode === 'room') {
+        roomCam.framedScene = '';
+        fetchRoomDetailIfNeeded(latestState, true);
+        if (!silent) showToast('已进入 🏠 房间 1:1 透视模式（按 Tab 可切回全图）');
+      } else if (!silent) {
+        showToast('已切回 🗺️ 圣巢全局地图（按 Tab 可切房间透视）');
+      }
+      requestDraw();
+    }
+
+    function fetchRoomDetailIfNeeded(st, force = false) {
+      if (!st) return;
+      const srvSeq = Number(st.roomDetailSeq || 0);
+      const srvScene = String(st.roomDetailScene || '');
+      const now = performance.now();
+      if (!force && srvSeq <= 0) return;
+      if (!force && srvSeq === roomDetailState.seq && srvScene === roomDetailState.scene) return;
+      if (roomDetailState.loading || (!force && now - roomDetailState.lastFetchTs < 180)) return;
+      roomDetailState.loading = true;
+      roomDetailState.lastFetchTs = now;
+      fetch(`/api/room-detail?game=${encodeURIComponent(currentGame)}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          roomDetailState.loading = false;
+          if (d && d.scene) {
+            const prevSc = roomDetailState.scene;
+            d._cavernPath = (d.cavern && d.cavern.d) ? new Path2D(d.cavern.d) : null;
+            roomDetailState.data = d;
+            roomDetailState.seq = Number(d.seq || srvSeq || 1);
+            roomDetailState.scene = d.scene;
+            roomCam.framedScene = '';
+            if (viewMode === 'room') requestDraw();
+          }
+        })
+        .catch(() => { roomDetailState.loading = false; });
+    }
+
+    function getRoomSceneBounds(rd, t) {
+      if (rd && rd.sceneW > 4 && rd.sceneH > 4) {
+        return { minX: 0, minY: 0, maxX: Number(rd.sceneW), maxY: Number(rd.sceneH) };
+      }
+      if (rd && rd.maxX > rd.minX) {
+        const minX = Math.min(0, Number(rd.minX || 0));
+        const minY = Math.min(0, Number(rd.minY || 0));
+        const maxX = Math.max(Number(rd.sceneW || 0), Number(rd.maxX || 40));
+        const maxY = Math.max(Number(rd.sceneH || 0), Number(rd.maxY || 30));
+        return { minX, minY, maxX: Math.max(minX + 8, maxX), maxY: Math.max(minY + 6, maxY) };
+      }
+      const sw = Math.max(20, Number(t?.sceneW || 60));
+      const sh = Math.max(15, Number(t?.sceneH || 40));
+      return { minX: 0, minY: 0, maxX: sw, maxY: sh };
+    }
+
+    function getRoomBounds(rd, t) {
+      if (rd && rd.cavern && rd.cavern.playMaxX > rd.cavern.playMinX && rd.cavern.playMaxY > rd.cavern.playMinY) {
+        return {
+          minX: Number(rd.cavern.playMinX) - 2.5,
+          maxX: Number(rd.cavern.playMaxX) + 2.5,
+          minY: Number(rd.cavern.playMinY) - 2.5,
+          maxY: Number(rd.cavern.playMaxY) + 2.5,
+        };
+      }
+      return getRoomSceneBounds(rd, t);
+    }
+
+    function fitCurrentRoom(keepFollow = false) {
+      const t = latestState?.telemetry;
+      const curSc = (t?.scene || latestState?.lastKnownPlayer?.scene || '');
+      const rd = (roomDetailState.data && roomDetailState.data.scene?.toLowerCase() === curSc.toLowerCase())
+        ? roomDetailState.data : null;
+      const b = getRoomBounds(rd, t);
+      const spanX = Math.max(8, b.maxX - b.minX);
+      const spanY = Math.max(6, b.maxY - b.minY);
+      const bannerPx = (!document.getElementById('guide-banner')?.classList.contains('hidden') && guideHudOpen)
+        ? Math.min((document.getElementById('guide-banner')?.offsetHeight || 0) + 14, viewH * 0.36)
+        : 16;
+      const usableH = Math.max(120, viewH - bannerPx - 28);
+      const fitZ = Math.max(3.0, Math.min(34, Math.min((viewW * 0.90) / spanX, usableH / spanY)));
+      if (!keepFollow) {
+        followPlayer = false;
+        document.getElementById('btn-follow').classList.remove('active');
+      }
+      roomCam.zoom = fitZ;
+      roomCam.x = (b.minX + b.maxX) * 0.5;
+      roomCam.y = (b.minY + b.maxY) * 0.5 + (bannerPx * 0.42) / fitZ;
+      roomCam.framedScene = curSc.toLowerCase();
+      requestDraw();
+    }
+
+    function resizePipCanvas() {
+      if (!pipCanvas || !pipCtx) return;
+      const rect = pipCanvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      pipCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      pipCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      pipCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1204,7 +2054,7 @@
 
     function updateFilterBtnText() {
       const btn = document.getElementById('btn-filter-drawer');
-      btn.textContent = `⚙️ 筛选设置`;
+      if (btn) btn.textContent = '⚙️ 筛选';
       let doneTotal = 0;
       for (const p of allPins) {
         if (isPinCollected(p.id)) doneTotal++;
@@ -1220,13 +2070,17 @@
         const data = await res.json();
         pinCategories = data.categories || [];
         allPins = data.pins || [];
+        pinById = new Map(allPins.map(p => [p.id, p]));
         catById = new Map(pinCategories.map(c => [c.id, c]));
+        const allPresetBtn = document.querySelector('[data-preset="all"]');
+        if (allPresetBtn) allPresetBtn.textContent = `全部 ${allPins.length} 项`;
         loadFilterPrefs(gid);
         renderFilterDrawer();
         updateFilterBtnText();
       } catch {
         pinCategories = [];
         allPins = [];
+        pinById = new Map();
       }
     }
 
@@ -1266,9 +2120,19 @@
       const res = await fetch('/api/games');
       gamesInfo = await res.json();
       renderSelector();
-      document.getElementById('hud-lan-url').textContent = gamesInfo.lanUrl;
+      const pubEl = document.getElementById('hud-public-url');
+      if (pubEl) {
+        if (gamesInfo.publicUrl) {
+          pubEl.textContent = `外网：${gamesInfo.publicUrl}`;
+          pubEl.style.display = '';
+        } else {
+          pubEl.style.display = 'none';
+        }
+      }
+      document.getElementById('hud-lan-url').textContent = `局域网：${gamesInfo.lanUrl}`;
       document.getElementById('sel-footer').textContent =
-        `本机地址：${gamesInfo.localUrl}  |  局域网副屏 / 手机地址：${gamesInfo.lanUrl}`;
+        (gamesInfo.publicUrl ? `外网地址：${gamesInfo.publicUrl}  |  ` : '') +
+        `本机地址：${gamesInfo.localUrl}  |  局域网地址：${gamesInfo.lanUrl}`;
     }
 
     function renderSelector() {
@@ -1343,8 +2207,11 @@
 
       document.getElementById('selector-screen').classList.add('hidden');
       document.getElementById('map-app').classList.remove('hidden');
+      syncRoomModeUi();
+      renderZoneLegend();
       syncResponsiveHud();
       connectStream(gid);
+      fetchRoomDetailIfNeeded({ roomDetailSeq: 1, roomDetailScene: '' }, true);
     }
 
     function connectStream(gid) {
@@ -1397,26 +2264,33 @@
           }
           renderRouteDrawer();
         }
+        fetchRoomDetailIfNeeded(latestState);
         updateHud(latestState);
         updateGuideBanner();
-        drawMap();
+        requestDraw();
+      };
+      sse.onerror = () => {
+        const badge = document.getElementById('tb-conn-badge');
+        if (badge) {
+          badge.textContent = '● 重连中…';
+          badge.className = 'badge warn';
+        }
       };
     }
 
     function updateHud(st) {
       const badge = document.getElementById('tb-conn-badge');
-      if (st.connected) {
-        badge.textContent = '● 10Hz 实时';
-        badge.className = 'badge live';
-      } else {
-        badge.textContent = '等待游戏…';
-        badge.className = 'badge';
-      }
+      const nextBadgeTxt = st.connected ? '● 10Hz 实时' : '等待游戏…';
+      const nextBadgeCls = st.connected ? 'badge live' : 'badge';
+      if (badge.textContent !== nextBadgeTxt) badge.textContent = nextBadgeTxt;
+      if (badge.className !== nextBadgeCls) badge.className = nextBadgeCls;
 
       const t = st.telemetry;
       if (!t) return;
-      const zKey = (t.zone || '').toUpperCase();
-      document.getElementById('hud-zone').textContent = ZONE_CN[zKey] || t.zone || (t.inGame ? '探索中' : '主菜单');
+      const curScLow = (t.scene || '').toLowerCase();
+      const curLayoutRm = curScLow ? (st.layout?.rooms || []).find(r => r.scene.toLowerCase() === curScLow) : null;
+      const zKey = (curLayoutRm?.biome || t.zone || '').toUpperCase();
+      document.getElementById('hud-zone').textContent = ZONE_CN[zKey] || curLayoutRm?.biomeCn || t.zone || (t.inGame ? '探索中' : '主菜单');
       document.getElementById('hud-scene').textContent = t.scene ? `场景：${t.scene}` : '等待进入场景…';
       document.getElementById('hud-coords').textContent = `X: ${Number(t.x || 0).toFixed(2)}  Y: ${Number(t.y || 0).toFixed(2)}`;
       document.getElementById('hud-bench').textContent = t.atBench ? '🪑 当前正在长椅休息' : '';
@@ -1424,6 +2298,8 @@
       const hpStr = t.maxHealth ? `${t.health} / ${t.maxHealth}` + (t.healthBlue ? ` (+${t.healthBlue}💙)` : '') : '—';
       document.getElementById('hud-hp').textContent = hpStr;
       document.getElementById('hud-currency').textContent = Number(t.currency || 0).toLocaleString();
+      const geoCurVal = document.getElementById('geo-cur-val');
+      if (geoCurVal) geoCurVal.textContent = Number(t.currency || 0).toLocaleString();
 
       const mpMax = Math.max(1, Number(t.mpMax || 99));
       const mpVal = Number(t.mp || 0);
@@ -1433,29 +2309,94 @@
 
       document.getElementById('hud-visited').textContent = t.visitedCount || (st.layout?.visited?.length || st.visitedNodes?.length || 0);
 
-      const curLbl = st.game === 'silksong' ? '念珠' : '吉欧';
-      const mpLbl = st.game === 'silksong' ? '丝线' : '灵魂';
       const areaTxt = (ZONE_CN[zKey] || t.zone || (t.inGame ? '探索中' : '主菜单')).split(' (')[0];
       const liveStats = document.getElementById('tb-live-stats');
       if (liveStats) {
         if (st.connected && t.inGame) {
-          liveStats.innerHTML =
+          const nextStatsHtml =
             `<span>📍 <b>${areaTxt}</b></span>` +
             `<span>❤️ <b>${hpStr}</b></span>` +
             `<span>💧 <b>${mpVal}</b></span>` +
             `<span>🪙 <b>${Number(t.currency || 0).toLocaleString()}</b></span>`;
+          if (liveStatsHtmlCache !== nextStatsHtml) {
+            liveStatsHtmlCache = nextStatsHtml;
+            liveStats.innerHTML = nextStatsHtml;
+          }
           liveStats.classList.remove('hidden');
         } else {
           liveStats.classList.add('hidden');
         }
       }
-      document.getElementById('mini-hud').innerHTML =
-        `<b>${areaTxt}</b>` +
-        `<span>${t.scene || ''}</span>` +
-        `<span>❤️ <b>${hpStr}</b></span>` +
-        `<span>💧 <b>${mpLbl} ${mpVal}/${mpMax}</b></span>` +
-        `<span>🪙 <b>${curLbl} ${Number(t.currency || 0).toLocaleString()}</b></span>`;
     }
+
+    function renderZoneLegend() {
+      const dock = document.getElementById('zone-legend-dock');
+      const grid = document.getElementById('zld-grid');
+      const lblBtn = document.getElementById('btn-zone-labels');
+      const togBtn = document.getElementById('btn-zone-legend-toggle');
+      if (!dock || !grid) return;
+      dock.classList.toggle('hidden', viewMode === 'room' || currentGame !== 'hk1');
+      dock.classList.toggle('collapsed', zoneLegendCollapsed);
+      if (lblBtn) {
+        lblBtn.textContent = showZoneLabels ? '区域名: 开' : '区域名: 关';
+        lblBtn.classList.toggle('on', showZoneLabels);
+      }
+      if (togBtn) {
+        togBtn.textContent = zoneLegendCollapsed ? '展开 ▴' : '收起 ▾';
+      }
+      const zones = (mapVecState.zones && mapVecState.zones.length)
+        ? mapVecState.zones
+        : Object.entries(BIOME_PALETTE).map(([id, b]) => ({ id, cn: b.cn, fill: b.fill, stroke: b.stroke }));
+      const titleEl = document.getElementById('zld-title');
+      if (titleEl) titleEl.textContent = `🎨 圣巢区域 (${zones.length})`;
+
+      grid.innerHTML = zones.map(z => {
+        const isCur = lastActiveBiomeId && lastActiveBiomeId === z.id;
+        return `<button type="button" class="zld-chip${isCur ? ' current' : ''}" data-biome="${z.id}" title="悬停高亮【${z.cn}】范围，点击聚焦此区域">` +
+          `<span class="zld-dot" style="background:${z.fill};border:1.5px solid ${z.stroke};color:${z.stroke};"></span>` +
+          `<span>${z.cn}</span>` +
+        `</button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-biome]').forEach(btn => {
+        const bid = btn.dataset.biome;
+        btn.onmouseenter = () => {
+          hoveredBiomeId = bid;
+          requestDraw();
+        };
+        btn.onmouseleave = () => {
+          if (hoveredBiomeId === bid) {
+            hoveredBiomeId = null;
+            requestDraw();
+          }
+        };
+        btn.onclick = () => {
+          const zObj = (mapVecState.zones || []).find(x => x.id === bid);
+          if (zObj && Number.isFinite(zObj.lx) && Number.isFinite(zObj.ly)) {
+            focusWorldPoint(zObj.lx, zObj.ly, 22);
+          } else {
+            const rms = (latestState?.layout?.rooms || []).filter(r => (r.biome || ZONE_TO_BIOME[(r.zone || '').toUpperCase()]) === bid);
+            if (rms.length) {
+              const cx = rms.reduce((s, r) => s + r.x, 0) / rms.length;
+              const cy = rms.reduce((s, r) => s + r.y, 0) / rms.length;
+              focusWorldPoint(cx, cy, 22);
+            }
+          }
+        };
+      });
+    }
+
+    document.getElementById('btn-zone-labels')?.addEventListener('click', () => {
+      showZoneLabels = !showZoneLabels;
+      localStorage.setItem('hk_zone_labels', showZoneLabels ? '1' : '0');
+      renderZoneLegend();
+      requestDraw();
+    });
+    document.getElementById('btn-zone-legend-toggle')?.addEventListener('click', () => {
+      zoneLegendCollapsed = !zoneLegendCollapsed;
+      localStorage.setItem('hk_zone_legend_collapsed', zoneLegendCollapsed ? '1' : '0');
+      renderZoneLegend();
+    });
 
     function ensureFullMapImage(game, meta) {
       if (!meta || !meta.ts) return null;
@@ -1467,12 +2408,24 @@
         fimg.src = `/api/map-fill/${encodeURIComponent(game)}.png?t=${meta.ts}`;
       }
       if (meta.hasVector && mapVecState.key !== key && !mapVecState.loading) {
-        mapVecState = { key, path: null, w: 1, h: 1, loading: true };
+        mapVecState = { key, path: null, zones: null, w: 1, h: 1, loading: true };
         fetch(`/api/map-vector/${encodeURIComponent(game)}.json?t=${meta.ts}`)
           .then(r => r.ok ? r.json() : null)
           .then(v => {
-            if (v && v.d) {
-              mapVecState = { key, path: new Path2D(v.d), w: v.w, h: v.h, loading: false };
+            if (v && ((v.zones && v.zones.length) || v.d)) {
+              const parsedZones = (v.zones || []).map(z => ({
+                ...z,
+                path: z.d ? new Path2D(z.d) : null,
+              })).filter(z => z.path);
+              mapVecState = {
+                key,
+                path: v.d ? new Path2D(v.d) : null,
+                zones: parsedZones,
+                w: v.w,
+                h: v.h,
+                loading: false,
+              };
+              renderZoneLegend();
               drawMap();
             } else {
               mapVecState.loading = false;
@@ -1486,7 +2439,8 @@
         img.onload = () => { mapImgState = { key, img, loaded: true }; drawMap(); };
         img.src = `/api/map-image/${encodeURIComponent(game)}.png?t=${meta.ts}`;
       }
-      return mapVecState.path ? 'vector' : (mapImgState.loaded ? mapImgState.img : null);
+      const hasVec = (mapVecState.zones && mapVecState.zones.length > 0) || !!mapVecState.path;
+      return hasVec ? 'vector' : (mapImgState.loaded ? mapImgState.img : null);
     }
 
     function mapPointInRoom(room, x, y, sw, sh) {
@@ -1527,7 +2481,729 @@
       };
     }
 
+    function roomToScreen(rx, ry) {
+      return {
+        sx: viewW / 2 + (rx - roomCam.x) * roomCam.zoom,
+        sy: viewH / 2 - (ry - roomCam.y) * roomCam.zoom,
+      };
+    }
+
+    function drawPolyShape(c, pts, isEdge) {
+      if (!pts || pts.length < 2) return false;
+      c.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const sp = roomToScreen(pts[i][0], pts[i][1]);
+        if (i === 0) c.moveTo(sp.sx, sp.sy);
+        else c.lineTo(sp.sx, sp.sy);
+      }
+      if (!isEdge && pts.length >= 3) c.closePath();
+      return true;
+    }
+
+    function polyScreenBounds(pts) {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        const sp = roomToScreen(pts[i][0], pts[i][1]);
+        if (sp.sx < x0) x0 = sp.sx;
+        if (sp.sy < y0) y0 = sp.sy;
+        if (sp.sx > x1) x1 = sp.sx;
+        if (sp.sy > y1) y1 = sp.sy;
+      }
+      return { x0, y0, x1, y1, cx: (x0 + x1) * 0.5, cy: (y0 + y1) * 0.5 };
+    }
+
+    function drawPipMinimap() {
+      if (!showPipMinimap || !pipCanvas || !pipCtx || !latestState) return;
+      const rect = pipCanvas.getBoundingClientRect();
+      const pw = rect.width, ph = rect.height;
+      if (pw < 10 || ph < 10) return;
+      if (pipCanvas.width < 10) resizePipCanvas();
+
+      pipCtx.clearRect(0, 0, pw, ph);
+      pipCtx.fillStyle = '#070c17';
+      pipCtx.fillRect(0, 0, pw, ph);
+
+      const rooms = latestState.layout?.rooms || [];
+      if (!rooms.length) return;
+      const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
+      const player = computePlayerMapPos(latestState);
+      const t = latestState.telemetry;
+      const curScene = (t?.scene || player?.scene || '').toLowerCase();
+      const curRoom = roomByScene.get(curScene);
+
+      const pipTitle = document.getElementById('pip-title');
+      if (pipTitle) {
+        const zTxt = formatZoneCn(t?.zone || curRoom?.zone || '') || '圣巢';
+        const nextT = `🧭 ${zTxt} · ${t?.scene || curRoom?.scene || ''}`;
+        if (pipTitle.textContent !== nextT) pipTitle.textContent = nextT;
+      }
+
+      const cx = player ? player.x : (curRoom ? curRoom.x : 0);
+      const cy = player ? player.y : (curRoom ? curRoom.y : 0);
+      const z = 20;
+      const w2s = (wx, wy) => ({
+        sx: pw * 0.5 + (wx - cx) * z,
+        sy: ph * 0.5 - (wy - cy) * z,
+      });
+
+      const meta = latestState.mapImage;
+      const fullImg = ensureFullMapImage(latestState.game, meta);
+      if (fullImg === 'vector' && meta && ((mapVecState.zones && mapVecState.zones.length) || mapVecState.path)) {
+        const tl = w2s(meta.minX, meta.maxY);
+        const br = w2s(meta.maxX, meta.minY);
+        if (mapFillState.loaded && mapFillState.img) {
+          pipCtx.save();
+          pipCtx.globalAlpha = 0.88;
+          pipCtx.drawImage(mapFillState.img, tl.sx, tl.sy, br.sx - tl.sx, br.sy - tl.sy);
+          pipCtx.restore();
+        }
+        const orig = w2s(meta.minX, meta.minY);
+        const sx = ((meta.maxX - meta.minX) * z) / (10 * mapVecState.w);
+        const sy = ((meta.maxY - meta.minY) * z) / (10 * mapVecState.h);
+        pipCtx.save();
+        pipCtx.translate(orig.sx, orig.sy);
+        pipCtx.scale(sx, -sy);
+        if (mapVecState.zones && mapVecState.zones.length) {
+          for (const zp of mapVecState.zones) {
+            pipCtx.fillStyle = zp.stroke || '#cbd5e1';
+            pipCtx.fill(zp.path);
+          }
+        } else if (mapVecState.path) {
+          pipCtx.fillStyle = '#cbd5e1';
+          pipCtx.fill(mapVecState.path);
+        }
+        pipCtx.restore();
+      } else {
+        for (const r of rooms) {
+          const tl = w2s(r.x - r.w / 2, r.y + r.h / 2);
+          const rw = r.w * z, rh = r.h * z;
+          if (tl.sx + rw < -10 || tl.sx > pw + 10 || tl.sy + rh < -10 || tl.sy > ph + 10) continue;
+          const isCur = r.scene.toLowerCase() === curScene;
+          pipCtx.fillStyle = isCur ? 'rgba(56, 189, 248, 0.28)' : 'rgba(148, 163, 184, 0.12)';
+          pipCtx.strokeStyle = isCur ? '#67e8f9' : 'rgba(148, 163, 184, 0.35)';
+          pipCtx.lineWidth = isCur ? 1.5 : 0.8;
+          pipCtx.fillRect(tl.sx, tl.sy, rw, rh);
+          pipCtx.strokeRect(tl.sx, tl.sy, rw, rh);
+        }
+      }
+
+      if (curRoom && fullImg === 'vector') {
+        const tl = w2s(curRoom.x - curRoom.w / 2, curRoom.y + curRoom.h / 2);
+        pipCtx.save();
+        pipCtx.fillStyle = 'rgba(56, 189, 248, 0.18)';
+        pipCtx.strokeStyle = '#67e8f9';
+        pipCtx.lineWidth = 1.6;
+        pipCtx.fillRect(tl.sx, tl.sy, curRoom.w * z, curRoom.h * z);
+        pipCtx.strokeRect(tl.sx, tl.sy, curRoom.w * z, curRoom.h * z);
+        pipCtx.restore();
+      }
+
+      // Draw active GPS corridor route on PiP radar
+      const activeStep = getActiveGuideStep();
+      if (activeStep) {
+        const navScene = getStepPrimaryTargetScene(activeStep);
+        const targetRoom = navScene ? roomByScene.get(navScene.toLowerCase()) : null;
+        if (targetRoom) {
+          const stepPins = (activeStep.pinIds || []).map(id => pinById.get(id)).filter(Boolean);
+          const priPin = stepPins.find(p => p.cat === 'boss' && !isPinCollected(p.id))
+            || stepPins.find(p => p.cat !== 'bench' && !isPinCollected(p.id))
+            || stepPins[0];
+          const pPos = priPin ? getPinWorldPos(priPin, roomByScene) : null;
+          const destWx = pPos ? pPos.wx : targetRoom.x;
+          const destWy = pPos ? pPos.wy : targetRoom.y;
+          const destSc = (priPin && priPin.scene) ? priPin.scene : targetRoom.scene;
+          const startSc = player?.scene || getGuideOriginScene(activeStep) || destSc;
+          const startWx = player ? player.x : destWx;
+          const startWy = player ? player.y : destWy;
+          const navD = requestCorridorNav(currentGame, startSc, startWx, startWy, destSc, destWx, destWy);
+          const segs = navD?.segments || [];
+          for (const seg of segs) {
+            const pts = seg.points || [];
+            if (pts.length < 2) continue;
+            pipCtx.save();
+            pipCtx.beginPath();
+            pts.forEach((pt, idx) => {
+              const s = w2s(pt[0], pt[1]);
+              if (idx === 0) pipCtx.moveTo(s.sx, s.sy);
+              else pipCtx.lineTo(s.sx, s.sy);
+            });
+            if (seg.type === 'stag') {
+              pipCtx.setLineDash([4, 4]);
+              pipCtx.strokeStyle = '#fbbf24';
+              pipCtx.lineWidth = 1.8;
+            } else {
+              pipCtx.strokeStyle = '#38bdf8';
+              pipCtx.lineWidth = 2.4;
+            }
+            pipCtx.stroke();
+            pipCtx.restore();
+          }
+          const dp = w2s(destWx, destWy);
+          pipCtx.save();
+          pipCtx.beginPath();
+          pipCtx.arc(dp.sx, dp.sy, 4.5, 0, Math.PI * 2);
+          pipCtx.fillStyle = '#38bdf8';
+          pipCtx.fill();
+          pipCtx.strokeStyle = '#fff';
+          pipCtx.lineWidth = 1.2;
+          pipCtx.stroke();
+          pipCtx.restore();
+        }
+      }
+
+      if (player) {
+        const sp = w2s(player.x, player.y);
+        pipCtx.save();
+        pipCtx.beginPath();
+        pipCtx.arc(sp.sx, sp.sy, 7.5, 0, Math.PI * 2);
+        pipCtx.fillStyle = 'rgba(255, 59, 107, 0.32)';
+        pipCtx.fill();
+        pipCtx.beginPath();
+        pipCtx.arc(sp.sx, sp.sy, 4.2, 0, Math.PI * 2);
+        pipCtx.fillStyle = '#ff3b6b';
+        pipCtx.fill();
+        pipCtx.lineWidth = 1.5;
+        pipCtx.strokeStyle = '#ffffff';
+        pipCtx.stroke();
+        pipCtx.restore();
+      }
+    }
+
+    function drawRoomDetail() {
+      const w = viewW, h = viewH;
+      ctx.clearRect(0, 0, w, h);
+      renderedPins = [];
+      renderedRoomZones = [];
+
+      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.48, Math.min(w, h) * 0.06, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+      bgGrad.addColorStop(0, '#0d1729');
+      bgGrad.addColorStop(0.65, '#080e1a');
+      bgGrad.addColorStop(1, '#04070e');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      if (!latestState) return;
+      const t = latestState.telemetry;
+      const rooms = latestState.layout?.rooms || [];
+      const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
+      const curScene = (t?.inGame && t?.scene) ? t.scene : (latestState.lastKnownPlayer?.scene || roomDetailState.scene || '');
+      const curSceneLow = curScene.toLowerCase();
+      const rd = (roomDetailState.data && (roomDetailState.data.scene || '').toLowerCase() === curSceneLow)
+        ? roomDetailState.data
+        : null;
+
+      const bounds = getRoomBounds(rd, t);
+      if (curSceneLow && roomCam.framedScene !== curSceneLow) {
+        fitCurrentRoom(followPlayer);
+      }
+
+      if (followPlayer && t && t.inGame && Number.isFinite(t.x) && Number.isFinite(t.y)) {
+        const spanX = bounds.maxX - bounds.minX;
+        const spanY = bounds.maxY - bounds.minY;
+        const bannerPx = (!document.getElementById('guide-banner')?.classList.contains('hidden') && guideHudOpen)
+          ? Math.min((document.getElementById('guide-banner')?.offsetHeight || 0) + 12, h * 0.35)
+          : 0;
+        const bannerOffWorld = (bannerPx * 0.42) / Math.max(3, roomCam.zoom);
+        const targetX = (spanX * roomCam.zoom <= w * 0.82) ? (bounds.minX + bounds.maxX) * 0.5 : t.x;
+        const targetY = (spanY * roomCam.zoom <= (h - bannerPx) * 0.78)
+          ? (bounds.minY + bounds.maxY) * 0.5 + bannerOffWorld
+          : t.y + bannerOffWorld;
+        roomCam.x += (targetX - roomCam.x) * 0.24;
+        roomCam.y += (targetY - roomCam.y) * 0.24;
+      }
+
+      const sceneBounds = getRoomSceneBounds(rd, t);
+      const curLayoutRm = roomByScene.get(curSceneLow);
+      const roomBiomeKey = curLayoutRm?.biome
+        || ZONE_TO_BIOME[(rd?.zone || t?.zone || curLayoutRm?.zone || '').toUpperCase()]
+        || 'CROSSROADS';
+      const roomBiomePal = BIOME_PALETTE[roomBiomeKey] || BIOME_PALETTE.CROSSROADS;
+
+      if (rd) {
+        // 1) Seamless 1:1 Carved Playable Cavern (eliminates all 32x32 tk2dTileMap chunk grid seams & bedrock padding!)
+        if (rd.cavern && rd._cavernPath) {
+          const cv = rd.cavern;
+          const origSp = roomToScreen(cv.origX, cv.origY);
+          const scFactor = roomCam.zoom / (10.0 * (cv.scale || 4.0));
+          ctx.save();
+          ctx.translate(origSp.sx, origSp.sy);
+          ctx.scale(scFactor, -scFactor);
+
+          // Base dark-slate cavern interior + biome jewel tint wash (even-odd cuts out floating interior rock pillars!)
+          ctx.fillStyle = 'rgba(20, 32, 54, 0.88)';
+          ctx.fill(rd._cavernPath, 'evenodd');
+          ctx.globalAlpha = 0.26;
+          ctx.fillStyle = roomBiomePal.fill;
+          ctx.fill(rd._cavernPath, 'evenodd');
+
+          // Crisp glowing inner cavern wall contour in the biome's signature stroke color
+          ctx.globalAlpha = 1.0;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.shadowColor = roomBiomePal.fill;
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = roomBiomePal.stroke;
+          ctx.lineWidth = 2.5 / Math.max(1e-5, scFactor);
+          ctx.stroke(rd._cavernPath);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          for (const poly of (rd.terrain || [])) {
+            const pts = poly.pts;
+            if (!pts || pts.length < 2) continue;
+            const sb = polyScreenBounds(pts);
+            if (sb.x1 < -20 || sb.x0 > w + 20 || sb.y1 < -20 || sb.y0 > h + 20) continue;
+            const isClosedEdge = !!poly.edge && pts.length >= 3 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 0.4;
+            if (!drawPolyShape(ctx, pts, !!poly.edge && !isClosedEdge)) continue;
+            if (!poly.edge || isClosedEdge) {
+              ctx.fillStyle = 'rgba(30, 48, 78, 0.78)';
+              ctx.fill();
+            }
+            ctx.strokeStyle = roomBiomePal.stroke || '#93c5fd';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 2) One-Way Platforms (jump-through ledges)
+        ctx.save();
+        ctx.setLineDash([7, 4]);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+        ctx.lineWidth = 2.2;
+        for (const poly of (rd.platforms || [])) {
+          const pts = poly.pts;
+          if (!pts || pts.length < 2) continue;
+          const sb = polyScreenBounds(pts);
+          if (sb.x1 < -20 || sb.x0 > w + 20 || sb.y1 < -20 || sb.y0 > h + 20) continue;
+          if (!drawPolyShape(ctx, pts, !!poly.edge)) continue;
+          if (!poly.edge) ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 3) Static Hazards (Spikes / Thorns / Acid / Saws — monsters already excluded in C#)
+        for (const hz of (rd.hazards || [])) {
+          const pts = hz.pts;
+          if (!pts || pts.length < 2) continue;
+          const sb = polyScreenBounds(pts);
+          if (sb.x1 < -20 || sb.x0 > w + 20 || sb.y1 < -20 || sb.y0 > h + 20) continue;
+          ctx.save();
+          drawPolyShape(ctx, pts, !!hz.edge);
+          if (hz.k === 'acid') {
+            if (!hz.edge) { ctx.fillStyle = 'rgba(132, 204, 22, 0.30)'; ctx.fill(); }
+            ctx.strokeStyle = '#a3e635';
+            ctx.lineWidth = 2.0;
+            ctx.stroke();
+            renderedRoomZones.push({ x0: sb.x0, y0: sb.y0, x1: sb.x1, y1: sb.y1, tip: '🧪 酸水危险区（需伊思玛的眼泪免疫）' });
+          } else if (hz.k === 'saw') {
+            if (!hz.edge) { ctx.fillStyle = 'rgba(249, 115, 22, 0.34)'; ctx.fill(); }
+            ctx.strokeStyle = '#fb923c';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            renderedRoomZones.push({ x0: sb.x0, y0: sb.y0, x1: sb.x1, y1: sb.y1, tip: '⚙️ 机关圆锯 / 刀刃危险区' });
+          } else {
+            if (!hz.edge) { ctx.fillStyle = 'rgba(244, 63, 94, 0.30)'; ctx.fill(); }
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 1.9;
+            ctx.stroke();
+            renderedRoomZones.push({ x0: sb.x0, y0: sb.y0, x1: sb.x1, y1: sb.y1, tip: '⚠️ 尖刺 / 荆棘障碍（可下劈弹跳）' });
+          }
+          ctx.restore();
+        }
+
+        // 4) Gates, Shade Gates & Levers
+        for (const gt of (rd.gates || [])) {
+          const pts = gt.pts;
+          if (!pts || pts.length < 2) continue;
+          const sb = polyScreenBounds(pts);
+          if (sb.x1 < -30 || sb.x0 > w + 30 || sb.y1 < -30 || sb.y0 > h + 30) continue;
+          const isShade = gt.k === 'shade_gate';
+          const isLever = gt.k === 'lever';
+          ctx.save();
+          drawPolyShape(ctx, pts, !!gt.edge);
+          ctx.fillStyle = isShade ? 'rgba(15, 10, 28, 0.88)' : (isLever ? 'rgba(168, 85, 247, 0.34)' : 'rgba(139, 92, 246, 0.28)');
+          if (!gt.edge) ctx.fill();
+          ctx.strokeStyle = isShade ? '#e879f9' : '#c084fc';
+          ctx.lineWidth = 2.3;
+          ctx.stroke();
+
+          const badgeTxt = isShade ? '🌑 暗影黑门' : (isLever ? `🕹️ ${gt.lbl || '开关'}` : `🚪 ${gt.lbl || '铁闸门'}`);
+          ctx.font = '600 10.5px "Noto Sans CJK SC", sans-serif';
+          const tw = ctx.measureText(badgeTxt).width + 10;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(sb.cx - tw / 2, sb.y0 - 20, tw, 17, 8);
+          else ctx.rect(sb.cx - tw / 2, sb.y0 - 20, tw, 17);
+          ctx.fillStyle = 'rgba(24, 16, 42, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(192, 132, 252, 0.75)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = '#e9d5ff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(badgeTxt, sb.cx, sb.y0 - 11.5);
+          ctx.restore();
+          renderedRoomZones.push({
+            x0: Math.min(sb.x0, sb.cx - tw / 2), y0: sb.y0 - 20,
+            x1: Math.max(sb.x1, sb.cx + tw / 2), y1: sb.y1,
+            tip: isShade ? '🌑 暗影屏障门（需【暗影披风】黑冲穿过）' : `${badgeTxt}（未开启时阻挡通道，找到拉杆/机关即可打开）`,
+          });
+        }
+
+        // 5) Secret Breakable Walls, Quake Floors & Hidden Alcoves (Gold X-Ray Toggle!)
+        for (const sec of (rd.secrets || [])) {
+          const pts = sec.pts;
+          if (!pts || pts.length < 2) continue;
+          const sb = polyScreenBounds(pts);
+          if (sb.x1 < -40 || sb.x0 > w + 40 || sb.y1 < -40 || sb.y0 > h + 40) continue;
+          if (!showRoomSecrets) {
+            if (sec.k !== 'secret_alcove') {
+              ctx.save();
+              drawPolyShape(ctx, pts, !!sec.edge);
+              if (!sec.edge) { ctx.fillStyle = 'rgba(30, 48, 78, 0.78)'; ctx.fill(); }
+              ctx.strokeStyle = '#93c5fd';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              ctx.restore();
+            }
+            continue;
+          }
+          const pulse = (Math.sin(performance.now() / 230) + 1) * 0.5;
+          ctx.save();
+          drawPolyShape(ctx, pts, !!sec.edge);
+          if (!sec.edge) {
+            ctx.fillStyle = sec.k === 'secret_alcove'
+              ? `rgba(251, 191, 36, ${0.12 + pulse * 0.10})`
+              : `rgba(245, 158, 11, ${0.24 + pulse * 0.16})`;
+            ctx.fill();
+          }
+          ctx.shadowColor = 'rgba(251, 191, 36, 0.75)';
+          ctx.shadowBlur = 10;
+          ctx.setLineDash([6, 4]);
+          ctx.lineDashOffset = -(performance.now() / 42) % 20;
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.shadowBlur = 0;
+
+          const icon = sec.k === 'quake_floor' ? '⬇️ ' : (sec.k === 'break_wall' ? '🔨 ' : '✨ ');
+          const lbl = icon + (sec.lbl || '隐藏暗墙');
+          ctx.font = '700 11px "Noto Sans CJK SC", sans-serif';
+          const tw = ctx.measureText(lbl).width + 12;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(sb.cx - tw / 2, sb.cy - 9, tw, 18, 9);
+          else ctx.rect(sb.cx - tw / 2, sb.cy - 9, tw, 18);
+          ctx.fillStyle = 'rgba(42, 24, 5, 0.94)';
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, sb.cx, sb.cy + 0.5);
+          ctx.restore();
+
+          const howTxt = sec.k === 'quake_floor'
+            ? '用【荒芜俯冲 / 黑暗降临】下砸震碎'
+            : (sec.k === 'break_wall' ? '用骨钉劈砍（或特定敌人撞击）破开' : '贴墙跳入/走入即可显露的隐藏暗道');
+          renderedRoomZones.push({
+            x0: Math.min(sb.x0, sb.cx - tw / 2), y0: Math.min(sb.y0, sb.cy - 9),
+            x1: Math.max(sb.x1, sb.cx + tw / 2), y1: Math.max(sb.y1, sb.cy + 9),
+            tip: `${lbl} · ${howTxt}`,
+          });
+        }
+
+        // 6) Room Exits (TransitionPoint) + Active Walkthrough Next-Door Highlight!
+        const navRooms = (navRouteCache.data?.rooms || []).map(s => String(s).toLowerCase());
+        const curNavIdx = navRooms.indexOf(curSceneLow);
+        const nextRouteSceneLow = (curNavIdx >= 0 && curNavIdx + 1 < navRooms.length) ? navRooms[curNavIdx + 1] : '';
+        let highlightedExitPt = null;
+
+        for (const ex of (rd.exits || [])) {
+          const tl = roomToScreen(ex.x - ex.w * 0.5, ex.y + ex.h * 0.5);
+          const br = roomToScreen(ex.x + ex.w * 0.5, ex.y - ex.h * 0.5);
+          const ew = Math.max(12, br.sx - tl.sx);
+          const eh = Math.max(14, br.sy - tl.sy);
+          const exCx = (tl.sx + br.sx) * 0.5;
+          const exCy = (tl.sy + br.sy) * 0.5;
+          const tgtLow = (ex.target || '').toLowerCase();
+          const isRouteNext = nextRouteSceneLow && tgtLow === nextRouteSceneLow;
+          if (isRouteNext && !highlightedExitPt) highlightedExitPt = { x: ex.x, y: ex.y, sx: exCx, sy: exCy, target: ex.target };
+
+          const tgtRoom = roomByScene.get(tgtLow);
+          const subCn = SUBSCENE_CN[tgtLow] || '';
+          const tgtZoneCn = subCn || (tgtRoom ? (tgtRoom.biomeCn || formatZoneCn(tgtRoom.biome || tgtRoom.zone)) : '');
+          const doorArrow = ex.door?.toLowerCase().startsWith('left') ? '← '
+            : (ex.door?.toLowerCase().startsWith('right') ? '→ '
+            : (ex.door?.toLowerCase().startsWith('top') ? '↑ '
+            : (ex.door?.toLowerCase().startsWith('bot') ? '↓ ' : '🚪 ')));
+          const pillTxt = isRouteNext
+            ? `🧭 走此门 ${doorArrow}${tgtZoneCn || ex.target}`
+            : `${doorArrow}${subCn ? subCn : (tgtZoneCn ? `${tgtZoneCn} (${ex.target})` : ex.target)}`;
+
+          ctx.save();
+          ctx.fillStyle = isRouteNext ? 'rgba(56, 189, 248, 0.28)' : 'rgba(52, 211, 153, 0.16)';
+          ctx.strokeStyle = isRouteNext ? '#67e8f9' : 'rgba(52, 211, 153, 0.72)';
+          ctx.lineWidth = isRouteNext ? 2.6 : 1.6;
+          ctx.fillRect(exCx - ew / 2, exCy - eh / 2, ew, eh);
+          ctx.strokeRect(exCx - ew / 2, exCy - eh / 2, ew, eh);
+
+          ctx.font = `${isRouteNext ? '700 11.5px' : '600 10.5px'} "Noto Sans CJK SC", sans-serif`;
+          const tw = ctx.measureText(pillTxt).width + 12;
+          const clampX = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, exCx));
+          const clampY = Math.max(16, Math.min(h - 16, exCy));
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(clampX - tw / 2, clampY - 9.5, tw, 19, 9.5);
+          else ctx.rect(clampX - tw / 2, clampY - 9.5, tw, 19);
+          ctx.fillStyle = isRouteNext ? 'rgba(8, 47, 73, 0.96)' : 'rgba(11, 24, 24, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = isRouteNext ? '#67e8f9' : 'rgba(52, 211, 153, 0.7)';
+          ctx.lineWidth = isRouteNext ? 1.6 : 1.1;
+          ctx.stroke();
+          ctx.fillStyle = isRouteNext ? '#e0f2fe' : '#a7f3d0';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pillTxt, clampX, clampY + 0.5);
+          ctx.restore();
+
+          renderedRoomZones.push({
+            x0: Math.min(exCx - ew / 2, clampX - tw / 2), y0: Math.min(exCy - eh / 2, clampY - 10),
+            x1: Math.max(exCx + ew / 2, clampX + tw / 2), y1: Math.max(exCy + eh / 2, clampY + 10),
+            tip: `🚪 出口 (${ex.door}) → 前往 ${tgtZoneCn ? tgtZoneCn + ' · ' : ''}${ex.target}${isRouteNext ? ' 【当前攻略推荐路线出口】' : ''}`,
+          });
+        }
+
+        // 7) Live In-Room Minor Objects (Geo Rocks, Soul Totems, Chests, Cocoons)
+        const liveAnchors = rd.items || [];
+        for (const it of liveAnchors) {
+          if (it.k !== 'geo_rock' && it.k !== 'totem' && it.k !== 'cocoon' && it.k !== 'chest') continue;
+          const sp = roomToScreen(it.x, it.y);
+          if (sp.sx < -24 || sp.sx > w + 24 || sp.sy < -24 || sp.sy > h + 24) continue;
+          const icon = it.k === 'geo_rock' ? '🪙' : (it.k === 'totem' ? '💧' : (it.k === 'cocoon' ? '💙' : '📦'));
+          const col = it.k === 'geo_rock' ? '#fbbf24' : '#38bdf8';
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sp.sx, sp.sy, 10.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(13, 20, 34, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.font = '12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(icon, sp.sx, sp.sy + 0.5);
+          ctx.restore();
+          renderedRoomZones.push({
+            x0: sp.sx - 12, y0: sp.sy - 12, x1: sp.sx + 12, y1: sp.sy + 12,
+            tip: `${icon} ${it.lbl} (房间内实测坐标 X:${it.x.toFixed(1)}, Y:${it.y.toFixed(1)} · 未收集)`,
+          });
+        }
+
+        // 8) Major Room Collectibles & Landmarks from pins_hk1.json (matches rawScene for indoor sub-rooms + snaps to live anchors!)
+        const activeStep = getActiveGuideStep();
+        const stepPinSet = new Set([...(activeStep?.pinIds || []), ...(activeStep?.benchId ? [activeStep.benchId] : [])]);
+        const roomMajorPins = allPins.filter(p =>
+          String(p.rawScene || p.scene || '').toLowerCase() === curSceneLow && p.cat !== 'geo_soul'
+        );
+        const claimedLiveAnchors = new Set();
+        let inRoomGuideTarget = null;
+        for (const p of roomMajorPins) {
+          const isDone = isPinCollected(p.id);
+          const alwaysKeepInRoom = p.cat === 'bench' || p.cat === 'stag' || p.cat === 'shop';
+          if (hideCollected && isDone && !alwaysKeepInRoom && !stepPinSet.has(p.id)) continue;
+          let rx = sceneBounds.minX + (typeof p.rx === 'number' ? p.rx : 0.5) * (sceneBounds.maxX - sceneBounds.minX);
+          let ry = sceneBounds.minY + (typeof p.ry === 'number' ? p.ry : 0.5) * (sceneBounds.maxY - sceneBounds.minY);
+          // Snap to live Unity GameObject position if an active scene landmark matches category!
+          const wantLiveKind = p.cat === 'bench' ? 'bench'
+            : (p.cat === 'grub' ? 'grub'
+            : (p.cat === 'root' ? 'root' : (!isDone ? 'shiny' : '')));
+          if (wantLiveKind) {
+            let best = null, bestD = Infinity;
+            for (const li of liveAnchors) {
+              if (li.k !== wantLiveKind || claimedLiveAnchors.has(li)) continue;
+              const d = Math.hypot(li.x - rx, li.y - ry);
+              if (d < bestD) { bestD = d; best = li; }
+            }
+            if (best && (roomMajorPins.filter(x => x.cat === p.cat).length === 1 || bestD < 32)) {
+              rx = best.x; ry = best.y;
+              claimedLiveAnchors.add(best);
+            }
+          }
+
+          const sp = roomToScreen(rx, ry);
+          const cat = catById.get(p.cat) || { icon: '📍', color: '#38bdf8', name: p.cat };
+          const isSel = (selectedPin && selectedPin.id === p.id) || (hoveredPin && hoveredPin.id === p.id);
+          const isStepTarget = stepPinSet.has(p.id) && !isDone;
+          if (isStepTarget && p.cat !== 'bench' && !inRoomGuideTarget) {
+            inRoomGuideTarget = { sx: sp.sx, sy: sp.sy, rad: 16 };
+          }
+
+          const rad = (isSel || isStepTarget ? 16.5 : 14.0) * pinScale;
+          ctx.save();
+          if (isDone) ctx.globalAlpha = 0.65;
+          if (isStepTarget) {
+            ctx.shadowColor = cat.color;
+            ctx.shadowBlur = 14;
+          }
+          ctx.beginPath();
+          ctx.arc(sp.sx, sp.sy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(11, 16, 28, 0.95)';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = isSel || isStepTarget ? 2.6 : 2.0;
+          ctx.strokeStyle = isSel ? '#ffffff' : (isDone ? '#34d399' : cat.color);
+          ctx.stroke();
+          ctx.font = `${Math.round(rad * 1.15)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#fff';
+          ctx.fillText(cat.icon, sp.sx, sp.sy + 0.8);
+          ctx.restore();
+
+          const lbl = (isDone ? '✓ ' : '') + shortPinLabel(p.cn, p.cat);
+          if (lbl) {
+            ctx.save();
+            ctx.font = '600 11px "Noto Sans CJK SC", sans-serif';
+            const tw = ctx.measureText(lbl).width + 12;
+            const py = sp.sy + rad + 4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(sp.sx - tw / 2, py, tw, 18, 9);
+            else ctx.rect(sp.sx - tw / 2, py, tw, 18);
+            ctx.fillStyle = isDone ? 'rgba(6, 78, 59, 0.92)' : 'rgba(11, 17, 30, 0.94)';
+            ctx.fill();
+            ctx.strokeStyle = isDone ? 'rgba(52, 211, 153, 0.7)' : cat.color;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+            ctx.fillStyle = isDone ? '#a7f3d0' : '#f1f5f9';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(lbl, sp.sx, py + 9.5);
+            ctx.restore();
+          }
+
+          renderedPins.push({ pin: p, cat, sx: sp.sx, sy: sp.sy, wx: rx, wy: ry, rad });
+        }
+
+        // 8b) Unclaimed Live Major Objects (e.g. sub-room benches, shinies, grubs not matched above)
+        for (const it of liveAnchors) {
+          if (claimedLiveAnchors.has(it)) continue;
+          if (it.k !== 'bench' && it.k !== 'grub' && it.k !== 'root' && it.k !== 'shiny') continue;
+          const sp = roomToScreen(it.x, it.y);
+          if (sp.sx < -28 || sp.sx > w + 28 || sp.sy < -28 || sp.sy > h + 28) continue;
+          const icon = it.k === 'bench' ? '🪑' : (it.k === 'grub' ? '🐛' : (it.k === 'root' ? '🌳' : '✨'));
+          const col = it.k === 'bench' ? '#34d399' : (it.k === 'grub' ? '#a3e635' : (it.k === 'root' ? '#f472b6' : '#38bdf8'));
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sp.sx, sp.sy, 13, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(11, 16, 28, 0.95)';
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
+          ctx.font = '14px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(icon, sp.sx, sp.sy + 0.8);
+          ctx.restore();
+          renderedRoomZones.push({
+            x0: sp.sx - 15, y0: sp.sy - 15, x1: sp.sx + 15, y1: sp.sy + 15,
+            tip: `${icon} ${it.lbl || '房间设施'} (X:${it.x.toFixed(1)}, Y:${it.y.toFixed(1)})`,
+          });
+        }
+
+        // 9) In-Room Directional Guide Line from Knight to In-Room Target OR Next Walkthrough Doorway!
+        if (t && t.inGame) {
+          const pSp = roomToScreen(t.x, t.y);
+          const guideDest = inRoomGuideTarget || highlightedExitPt;
+          if (guideDest && Math.hypot(guideDest.sx - pSp.sx, guideDest.sy - pSp.sy) > 26) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(pSp.sx, pSp.sy);
+            ctx.lineTo(guideDest.sx, guideDest.sy);
+            ctx.setLineDash([7, 7]);
+            ctx.lineDashOffset = -(performance.now() / 32) % 28;
+            ctx.strokeStyle = 'rgba(103, 232, 249, 0.72)';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      } else {
+        // Waiting notice before game restarts into v1.6.0 telemetry plugin
+        ctx.save();
+        const boxW = Math.min(460, w - 32);
+        const boxH = 86;
+        const bx = (w - boxW) * 0.5;
+        const by = Math.max(90, h * 0.44 - boxH * 0.5);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, boxW, boxH, 14);
+        else ctx.rect(bx, by, boxW, boxH);
+        ctx.fillStyle = 'rgba(13, 20, 35, 0.94)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(103, 232, 249, 0.48)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = '700 13px "Noto Sans CJK SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          t?.inGame ? `等待房间 [${curScene}] 1:1 几何结构数据…` : '当前未进入游戏场景',
+          w * 0.5, by + 32
+        );
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11.5px "Noto Sans CJK SC", sans-serif';
+        ctx.fillText(
+          '如刚更新完遥测插件 v1.6.0，重开一次《空洞骑士》进入存档即可显示地形与暗墙透视',
+          w * 0.5, by + 57
+        );
+        ctx.restore();
+      }
+
+      // 10) Live 10Hz Knight Position & Facing Direction Cone
+      if (t && t.inGame && Number.isFinite(t.x) && Number.isFinite(t.y)) {
+        const sp = roomToScreen(t.x, t.y);
+        const pulse = 11 + Math.sin(Date.now() / 200) * 3.5;
+        const dir = t.facingRight === false ? -1 : 1;
+
+        ctx.save();
+        // Facing flashlight cone
+        ctx.beginPath();
+        ctx.moveTo(sp.sx, sp.sy);
+        ctx.arc(sp.sx, sp.sy, 26, dir > 0 ? -0.45 : Math.PI - 0.45, dir > 0 ? 0.45 : Math.PI + 0.45);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(103, 232, 249, 0.20)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(sp.sx, sp.sy, pulse, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 59, 107, 0.34)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(sp.sx, sp.sy, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff3b6b';
+        ctx.fill();
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawPipMinimap();
+    }
+
     function drawMap() {
+      if (viewMode === 'room') {
+        drawRoomDetail();
+        return;
+      }
       const w = viewW, h = viewH;
       ctx.clearRect(0, 0, w, h);
       ctx.imageSmoothingEnabled = true;
@@ -1561,21 +3237,30 @@
       const player = computePlayerMapPos(latestState);
 
       if (followPlayer && player) {
+        const followOffY = viewH >= 380 ? getBannerWorldOffsetY(cam.zoom) * 0.55 : 0;
         cam.x += (player.x - cam.x) * 0.25;
-        cam.y += (player.y - cam.y) * 0.25;
+        cam.y += ((player.y + followOffY) - cam.y) * 0.25;
       }
 
       const curScene = (player?.scene || t?.scene || '').toLowerCase();
+      const curRoomObj = curScene ? roomByScene.get(curScene) : null;
+      const activeBiomeNow = curRoomObj?.biome || ZONE_TO_BIOME[(curRoomObj?.zone || t?.zone || '').toUpperCase()] || '';
+      if (activeBiomeNow !== lastActiveBiomeId) {
+        lastActiveBiomeId = activeBiomeNow;
+        document.querySelectorAll('#zld-grid [data-biome]').forEach(el => {
+          el.classList.toggle('current', el.dataset.biome === lastActiveBiomeId);
+        });
+      }
 
       if (rooms.length > 0) {
         const meta = latestState.mapImage;
         const fullImg = ensureFullMapImage(latestState.game, meta);
-        if (fullImg === 'vector' && meta && mapVecState.path) {
+        if (fullImg === 'vector' && meta && ((mapVecState.zones && mapVecState.zones.length) || mapVecState.path)) {
           const tl = worldToScreen(meta.minX, meta.maxY);
           const br = worldToScreen(meta.maxX, meta.minY);
           if (mapFillState.loaded && mapFillState.img) {
             ctx.save();
-            ctx.globalAlpha = 0.82;
+            ctx.globalAlpha = hoveredBiomeId ? 0.42 : 0.92;
             ctx.drawImage(mapFillState.img, tl.sx, tl.sy, br.sx - tl.sx, br.sy - tl.sy);
             ctx.restore();
           }
@@ -1585,10 +3270,24 @@
           ctx.save();
           ctx.translate(orig.sx, orig.sy);
           ctx.scale(sx, -sy);
-          ctx.shadowColor = 'rgba(103, 232, 249, 0.22)';
-          ctx.shadowBlur = 6;
-          ctx.fillStyle = '#dceeff';
-          ctx.fill(mapVecState.path);
+          if (mapVecState.zones && mapVecState.zones.length) {
+            for (const zp of mapVecState.zones) {
+              const isHov = hoveredBiomeId === zp.id;
+              const isDim = hoveredBiomeId && !isHov;
+              ctx.save();
+              ctx.globalAlpha = isDim ? 0.20 : 1.0;
+              ctx.shadowColor = isHov ? zp.stroke : zp.fill;
+              ctx.shadowBlur = isHov ? 15 : 6.5;
+              ctx.fillStyle = zp.stroke || '#dceeff';
+              ctx.fill(zp.path);
+              ctx.restore();
+            }
+          } else if (mapVecState.path) {
+            ctx.shadowColor = 'rgba(103, 232, 249, 0.22)';
+            ctx.shadowBlur = 6;
+            ctx.fillStyle = '#dceeff';
+            ctx.fill(mapVecState.path);
+          }
           ctx.restore();
         } else if (fullImg && meta) {
           const tl = worldToScreen(meta.minX, meta.maxY);
@@ -1667,32 +3366,6 @@
         ctx.stroke();
       }
 
-      // Draw subtle Zone Name Watermarks on Map Canvas
-      if (rooms.length > 0 && cam.zoom >= 8) {
-        const zAcc = new Map();
-        for (const r of rooms) {
-          if (!showAllRooms && !r.visited && r.scene.toLowerCase() !== curScene) continue;
-          const z = (r.zone || '').toUpperCase();
-          if (!z || !ZONE_CN[z]) continue;
-          let acc = zAcc.get(z);
-          if (!acc) { acc = { sx: 0, sy: 0, n: 0 }; zAcc.set(z, acc); }
-          acc.sx += r.x; acc.sy += r.y; acc.n += 1;
-        }
-        ctx.save();
-        ctx.font = `700 ${Math.max(11, Math.min(18, Math.round(cam.zoom * 0.48)))}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        for (const [z, acc] of zAcc.entries()) {
-          if (acc.n < 2) continue;
-          const sp = worldToScreen(acc.sx / acc.n, acc.sy / acc.n);
-          if (sp.sx < -120 || sp.sx > w + 120 || sp.sy < -60 || sp.sy > h + 60) continue;
-          const label = ZONE_CN[z].split(' (')[0];
-          ctx.fillStyle = 'rgba(226, 232, 240, 0.22)';
-          ctx.fillText(label, sp.sx, sp.sy);
-        }
-        ctx.restore();
-      }
-
       // Compute active guide step & smart dynamic GPS target (points directly to next uncollected item/charm!)
       const activeGuideStep = getActiveGuideStep();
       const guidePinSet = new Set(activeGuideStep?.pinIds || []);
@@ -1728,8 +3401,128 @@
         }
       }
 
-      // Render Filterable Resource Pins (arranged neatly inside each room without overlap)
+      // Draw High-Contrast Region Crest Plaques (above room corridors & boxes, never fading out when zoomed in)
+      if (showZoneLabels && rooms.length > 0 && cam.zoom >= 5.0) {
+        const badgeList = [];
+        if (mapVecState.zones && mapVecState.zones.length) {
+          for (const zp of mapVecState.zones) {
+            const pal = BIOME_PALETTE[zp.id] || {};
+            badgeList.push({
+              id: zp.id,
+              cn: zp.cn,
+              fill: zp.fill,
+              stroke: zp.stroke,
+              wx: zp.lx + (pal.dx || 0),
+              wy: zp.ly + (pal.dy || 0),
+            });
+          }
+        } else {
+          const zAcc = new Map();
+          for (const r of rooms) {
+            if (!showAllRooms && !r.visited && r.scene.toLowerCase() !== curScene) continue;
+            const bid = r.biome || ZONE_TO_BIOME[(r.zone || '').toUpperCase()] || (r.zone || '').toUpperCase();
+            const cn = r.biomeCn || formatZoneCn(bid);
+            if (!bid || !cn) continue;
+            let acc = zAcc.get(bid);
+            if (!acc) {
+              const pal = BIOME_PALETTE[bid] || { fill: zoneColor(bid), stroke: zoneColor(bid) };
+              acc = { sx: 0, sy: 0, n: 0, cn, fill: pal.fill, stroke: pal.stroke, dx: pal.dx || 0, dy: pal.dy || 0 };
+              zAcc.set(bid, acc);
+            }
+            acc.sx += r.x; acc.sy += r.y; acc.n += 1;
+          }
+          for (const [id, acc] of zAcc.entries()) {
+            if (acc.n < 1) continue;
+            badgeList.push({
+              id, cn: acc.cn, fill: acc.fill, stroke: acc.stroke,
+              wx: acc.sx / acc.n + acc.dx, wy: acc.sy / acc.n + acc.dy,
+            });
+          }
+        }
+
+        const fontPx = Math.max(13.5, Math.min(22.0, 10.2 + cam.zoom * 0.22));
+        ctx.save();
+        ctx.font = `800 ${fontPx.toFixed(1)}px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        for (const b of badgeList) {
+          const sp = worldToScreen(b.wx, b.wy);
+          if (sp.sx < -130 || sp.sx > w + 130 || sp.sy < -50 || sp.sy > h + 50) continue;
+          const isHov = hoveredBiomeId === b.id;
+          const isCurBiome = lastActiveBiomeId && lastActiveBiomeId === b.id;
+          const isDim = hoveredBiomeId && !isHov;
+          const alpha = isHov ? 1.0 : (isDim ? 0.24 : 0.97);
+
+          const tw = ctx.measureText(b.cn).width;
+          const gemR = Math.max(4.5, fontPx * 0.30);
+          const padX = Math.round(fontPx * 0.68);
+          const gap = Math.round(fontPx * 0.42);
+          const pillW = padX * 2 + gemR * 2 + gap + tw;
+          const pillH = Math.round(fontPx + 12);
+          const px0 = sp.sx - pillW * 0.5;
+          const py0 = sp.sy - pillH * 0.5;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          // 1) Solid dark obsidian crest backing + deep drop shadow (blocks bright corridor lines underneath)
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.88)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 3;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(px0, py0, pillW, pillH, pillH * 0.5);
+          else ctx.rect(px0, py0, pillW, pillH);
+          ctx.fillStyle = 'rgba(6, 10, 20, 0.94)';
+          ctx.fill();
+
+          // 2) Rich biome-tinted interior sheen
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.save();
+          ctx.globalAlpha = alpha * (isHov ? 0.38 : 0.25);
+          ctx.fillStyle = b.fill;
+          ctx.fill();
+          ctx.restore();
+
+          // 3) Glowing colored region crest frame
+          ctx.shadowColor = isHov ? b.stroke : b.fill;
+          ctx.shadowBlur = isHov ? 16 : (isCurBiome ? 12 : 8);
+          ctx.lineWidth = isHov ? 2.8 : (isCurBiome ? 2.5 : 2.1);
+          ctx.strokeStyle = b.stroke;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          // 4) Hollow Knight rotated diamond emblem in biome jewel color
+          const dotX = px0 + padX + gemR;
+          ctx.beginPath();
+          ctx.moveTo(dotX, sp.sy - gemR);
+          ctx.lineTo(dotX + gemR, sp.sy);
+          ctx.lineTo(dotX, sp.sy + gemR);
+          ctx.lineTo(dotX - gemR, sp.sy);
+          ctx.closePath();
+          ctx.fillStyle = b.fill;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          // 5) High-contrast pure white bold title with dark halo outline
+          const textX = dotX + gemR + gap;
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = 'rgba(4, 7, 15, 0.95)';
+          ctx.strokeText(b.cn, textX, sp.sy + 0.6);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(b.cn, textX, sp.sy + 0.6);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 1) Precompute visible pin geometry so GPS routes can render cleanly UNDERNEATH icons & pills
       renderedPins = [];
+      let totalVisiblePins = 0;
+      const pinDrawList = [];
       if (rooms.length > 0 && allPins.length > 0) {
         const visitedSet = getVisitedSceneSet();
         const byRoom = new Map();
@@ -1747,7 +3540,9 @@
               : ((p.scene || '').toLowerCase() === (activeGuideStep.scene || '').toLowerCase());
             const nearbyUnbeatenBoss = p.cat === 'boss' && !isDone && player &&
               Math.hypot(r.x - player.x, r.y - player.y) <= 3.8;
-            if (!inFocus && !nearbyUnbeatenBoss) continue;
+            const inCurrentRoomCore = !isDone && curScene && r.scene.toLowerCase() === curScene &&
+              p.cat !== 'geo_soul' && p.cat !== 'relic';
+            if (!inFocus && !nearbyUnbeatenBoss && !inCurrentRoomCore) continue;
           } else {
             if (hideCollected && isDone) continue;
             if (!enabledCats.has(p.cat) && !matchPinSearch) continue;
@@ -1759,10 +3554,6 @@
         }
 
         const pinRadius = Math.max(12.0, Math.min(22.0, cam.zoom * 0.56)) * pinScale;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        let totalVisiblePins = 0;
         for (const items of byRoom.values()) {
           totalVisiblePins += items.length;
           const r = items[0].room;
@@ -1776,205 +3567,150 @@
             const colIdx = idx % cols;
             const rowIdx = Math.floor(idx / cols);
             const pinCy = r.scene === 'Town' ? (r.y - r.h * 0.24) : r.y;
-            const wx = r.x + (colIdx - (cols - 1) / 2) * stepW;
-            const wy = pinCy - (rowIdx - (rowsCnt - 1) / 2) * stepH;
+            const hasExact = (typeof it.pin.rx === 'number' && typeof it.pin.ry === 'number');
+            const wx = hasExact ? (r.x + (it.pin.rx - 0.5) * r.w) : (r.x + (colIdx - (cols - 1) / 2) * stepW);
+            const wy = hasExact ? (r.y + (it.pin.ry - 0.5) * r.h) : (pinCy - (rowIdx - (rowsCnt - 1) / 2) * stepH);
             const sp = worldToScreen(wx, wy);
-            if (sp.sx < -36 || sp.sx > w + 36 || sp.sy < -36 || sp.sy > h + 36) return;
+            if (sp.sx < -42 || sp.sx > w + 42 || sp.sy < -42 || sp.sy > h + 42) return;
 
             const cat = catById.get(it.pin.cat) || { icon: '📍', color: '#38bdf8', name: it.pin.cat };
             const isSel = (selectedPin && selectedPin.id === it.pin.id) || (hoveredPin && hoveredPin.id === it.pin.id);
             const rad = isSel || it.matchPinSearch ? pinRadius * 1.24 : pinRadius;
-            const fontPx = Math.round(rad * 1.20);
-
-            ctx.save();
-            if (it.isDone) ctx.globalAlpha = isFocusActive ? 0.65 : 0.46;
-            if (isFocusActive && !it.isDone) {
-              ctx.shadowColor = cat.color;
-              ctx.shadowBlur = 12;
-            }
-            ctx.beginPath();
-            ctx.arc(sp.sx, sp.sy, rad, 0, Math.PI * 2);
-            ctx.fillStyle = it.matchPinSearch ? '#78350f' : 'rgba(11, 16, 28, 0.94)';
-            ctx.fill();
-            ctx.shadowBlur = 0;
-            ctx.lineWidth = isSel || it.matchPinSearch || isFocusActive ? 2.6 : 2.0;
-            ctx.strokeStyle = it.matchPinSearch ? '#fbbf24' : (isSel ? '#ffffff' : (it.isDone ? '#34d399' : cat.color));
-            ctx.stroke();
-
-            ctx.font = `${fontPx}px sans-serif`;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(cat.icon, sp.sx, sp.sy + 0.8);
-            ctx.restore();
-
-            if (it.isDone) {
-              const br = Math.max(4.5, rad * 0.42);
-              const bx = sp.sx + rad * 0.68;
-              const by = sp.sy + rad * 0.68;
-              ctx.save();
-              ctx.beginPath();
-              ctx.arc(bx, by, br, 0, Math.PI * 2);
-              ctx.fillStyle = '#10b981';
-              ctx.fill();
-              ctx.lineWidth = 1.4;
-              ctx.strokeStyle = '#0b0e14';
-              ctx.stroke();
-              ctx.beginPath();
-              ctx.moveTo(bx - br * 0.45, by + br * 0.05);
-              ctx.lineTo(bx - br * 0.1, by + br * 0.4);
-              ctx.lineTo(bx + br * 0.48, by - br * 0.35);
-              ctx.lineWidth = Math.max(1.5, br * 0.32);
-              ctx.lineCap = 'round';
-              ctx.lineJoin = 'round';
-              ctx.strokeStyle = '#ffffff';
-              ctx.stroke();
-              ctx.restore();
-            }
-
-            // In Focus Mode (or search hit), draw a crisp Chinese Name Pill directly below each pin!
-            if (isFocusActive || it.matchPinSearch) {
-              const bossLocked = !it.isDone && isFocusActive && isPinLockedByStepBoss(activeGuideStep, it.pin.id);
-              const lbl = (it.isDone ? '✓ ' : (bossLocked ? '🔒 ' : '')) + shortPinLabel(it.pin.cn);
-              if (lbl) {
-                ctx.save();
-                ctx.font = '600 11px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
-                const tw = ctx.measureText(lbl).width;
-                const pw = tw + 12;
-                const ph = 18;
-                const px = sp.sx - pw / 2;
-                const py = sp.sy + rad + 4;
-                ctx.beginPath();
-                if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 9);
-                else ctx.rect(px, py, pw, ph);
-                ctx.fillStyle = it.isDone ? 'rgba(6, 78, 59, 0.90)' : (bossLocked ? 'rgba(69, 26, 3, 0.90)' : 'rgba(11, 17, 30, 0.92)');
-                ctx.fill();
-                ctx.lineWidth = 1.1;
-                ctx.strokeStyle = it.isDone ? 'rgba(52, 211, 153, 0.65)' : (bossLocked ? 'rgba(251, 191, 36, 0.7)' : cat.color);
-                ctx.stroke();
-                ctx.fillStyle = it.isDone ? '#a7f3d0' : (bossLocked ? '#fde68a' : '#f1f5f9');
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(lbl, sp.sx, py + ph / 2 + 0.5);
-                ctx.restore();
-              }
-            }
-
+            const entry = { pin: it.pin, cat, sx: sp.sx, sy: sp.sy, wx, wy, rad, isDone: it.isDone, isSel, matchPinSearch: it.matchPinSearch };
+            pinDrawList.push(entry);
             renderedPins.push({ pin: it.pin, cat, sx: sp.sx, sy: sp.sy, wx, wy, rad });
           });
         }
-        ctx.textBaseline = 'alphabetic';
-        document.getElementById('hud-total-pins').textContent = totalVisiblePins;
+        const totalEl = document.getElementById('hud-total-pins');
+        if (totalEl) totalEl.textContent = totalVisiblePins;
       }
 
-      // Draw Optimal Exploration Route Backbone + GPS Corridor + Step Numbers ON TOP of pins
+      // 2) Draw Overview Route Backbone (ONLY when NOT in Focus Mode; anchors to real pin pos when available)
       if ((showRouteOverlay || guideHudOpen) && routeData?.phases?.length && rooms.length > 0) {
-        if (showRouteOverlay) {
-          if (isFocusActive) {
-            if (activeGuideStep?.scene) {
-              const r = roomByScene.get(activeGuideStep.scene.toLowerCase());
-              if (r) {
-                const offY = Math.min(0.42, r.h * 0.28);
-                const sp = worldToScreen(r.x, r.y + offY);
-                const done = isRouteStepDone(activeGuideStep);
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(sp.sx, sp.sy, 13, 0, Math.PI * 2);
-                ctx.fillStyle = done ? 'rgba(16, 185, 129, 0.94)' : '#38bdf8';
-                ctx.fill();
-                ctx.lineWidth = 2.6;
-                ctx.strokeStyle = done ? '#a7f3d0' : '#ffffff';
-                ctx.stroke();
-                ctx.font = '700 11px sans-serif';
-                ctx.fillStyle = '#0b0e14';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(String(activeGuideStep.order), sp.sx, sp.sy + 0.5);
-                ctx.restore();
-              }
-            }
-          } else {
-            let phasesForDraw;
-            if (activeRoutePhase === 'all') {
-              if (routeLineScope === 'current') {
-                const firstIncomplete = routeData.phases.find(ph => (ph.steps || []).some(s => !isRouteStepDone(s)));
-                phasesForDraw = firstIncomplete ? [firstIncomplete] : [routeData.phases[routeData.phases.length - 1]];
-              } else {
-                phasesForDraw = routeData.phases;
-              }
-            } else if (activeRoutePhase === 'soul') {
-              phasesForDraw = routeData.phases.map(ph => ({ ...ph, steps: (ph.steps || []).filter(s => s.soulBattle) })).filter(ph => ph.steps.length > 0);
+        if (showRouteOverlay && !isFocusActive) {
+          let phasesForDraw;
+          if (activeRoutePhase === 'all') {
+            if (routeLineScope === 'current') {
+              const firstIncomplete = routeData.phases.find(ph => (ph.steps || []).some(s => !isRouteStepDone(s)));
+              phasesForDraw = firstIncomplete ? [firstIncomplete] : [routeData.phases[routeData.phases.length - 1]];
             } else {
-              phasesForDraw = routeData.phases.filter(p => p.id === activeRoutePhase);
+              phasesForDraw = routeData.phases;
             }
-            const pts = [];
-            for (const ph of phasesForDraw) {
-              for (const st of ph.steps || []) {
-                if (!st.scene) continue;
-                const r = roomByScene.get(st.scene.toLowerCase());
-                if (!r) continue;
-                const offY = Math.min(0.42, r.h * 0.28);
-                pts.push({ step: st, room: r, done: isRouteStepDone(st), sp: worldToScreen(r.x, r.y + offY) });
-              }
+          } else if (activeRoutePhase === 'soul') {
+            phasesForDraw = routeData.phases.map(ph => ({ ...ph, steps: (ph.steps || []).filter(s => s.soulBattle) })).filter(ph => ph.steps.length > 0);
+          } else {
+            phasesForDraw = routeData.phases.filter(p => p.id === activeRoutePhase);
+          }
+          const pts = [];
+          for (const ph of phasesForDraw) {
+            for (const st of ph.steps || []) {
+              if (!st.scene) continue;
+              const r = roomByScene.get(st.scene.toLowerCase());
+              if (!r) continue;
+              const pObj = (st.pinIds || []).map(id => pinById.get(id)).find(Boolean);
+              const pPos = pObj ? getPinWorldPos(pObj, roomByScene) : null;
+              const wx = pPos ? pPos.wx : r.x;
+              const wy = pPos ? pPos.wy : (r.scene === 'Town' ? r.y - r.h * 0.24 : r.y);
+              pts.push({ step: st, room: r, done: isRouteStepDone(st), sp: worldToScreen(wx, wy) });
             }
-            if (pts.length > 1) {
-              ctx.save();
-              ctx.beginPath();
-              pts.forEach((p, idx) => {
-                if (idx === 0) ctx.moveTo(p.sp.sx, p.sp.sy);
-                else ctx.lineTo(p.sp.sx, p.sp.sy);
-              });
-              ctx.setLineDash([7, 5]);
-              ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-              ctx.lineWidth = 2.2;
-              ctx.lineCap = 'round';
-              ctx.lineJoin = 'round';
-              ctx.stroke();
-              ctx.restore();
-            }
-            for (const p of pts) {
-              const isSel = activeGuideStep && activeGuideStep.id === p.step.id;
-              const rad = isSel ? 13 : 10;
-              ctx.save();
-              ctx.beginPath();
-              ctx.arc(p.sp.sx, p.sp.sy, rad, 0, Math.PI * 2);
-              ctx.fillStyle = p.done ? 'rgba(16, 185, 129, 0.94)' : (isSel ? '#38bdf8' : 'rgba(15, 23, 42, 0.96)');
-              ctx.fill();
-              ctx.lineWidth = isSel ? 2.6 : 1.8;
-              ctx.strokeStyle = p.done ? '#a7f3d0' : (isSel ? '#ffffff' : '#fbbf24');
-              ctx.stroke();
-              ctx.font = `700 ${isSel ? 11 : 10}px sans-serif`;
-              ctx.fillStyle = (p.done || isSel) ? '#0b0e14' : '#fde68a';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(String(p.step.order), p.sp.sx, p.sp.sy + 0.5);
-              ctx.restore();
-            }
+          }
+          if (pts.length > 1) {
+            ctx.save();
+            ctx.beginPath();
+            pts.forEach((p, idx) => {
+              if (idx === 0) ctx.moveTo(p.sp.sx, p.sp.sy);
+              else ctx.lineTo(p.sp.sx, p.sp.sy);
+            });
+            ctx.setLineDash([7, 5]);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.52)';
+            ctx.lineWidth = 2.0;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            ctx.restore();
+          }
+          for (const p of pts) {
+            const isSel = activeGuideStep && activeGuideStep.id === p.step.id;
+            const rad = isSel ? 12.5 : 9.5;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(p.sp.sx, p.sp.sy, rad, 0, Math.PI * 2);
+            ctx.fillStyle = p.done ? 'rgba(16, 185, 129, 0.94)' : (isSel ? '#38bdf8' : 'rgba(15, 23, 42, 0.96)');
+            ctx.fill();
+            ctx.lineWidth = isSel ? 2.4 : 1.6;
+            ctx.strokeStyle = p.done ? '#a7f3d0' : (isSel ? '#ffffff' : '#fbbf24');
+            ctx.stroke();
+            ctx.font = `700 ${isSel ? 10.5 : 9.5}px sans-serif`;
+            ctx.fillStyle = (p.done || isSel) ? '#0b0e14' : '#fde68a';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(p.step.order), p.sp.sx, p.sp.sy + 0.5);
+            ctx.restore();
           }
         }
 
+        // 3) Draw GPS Corridor Cyan Line + Stag Arc + Target Pulse Ring UNDERNEATH pin icons & labels
         if (navTargetScene) {
           const targetRoom = roomByScene.get(navTargetScene.toLowerCase());
           if (targetRoom) {
-            const targetPin = renderedPins.find(rp =>
-              guidePinSet.has(rp.pin.id) && rp.pin.cat === 'boss' && !isPinCollected(rp.pin.id)
-            ) || renderedPins.find(rp =>
-              guidePinSet.has(rp.pin.id) && rp.pin.cat !== 'bench' && !isPinCollected(rp.pin.id) && !isPinLockedByStepBoss(activeGuideStep, rp.pin.id)
-            ) || renderedPins.find(rp =>
-              guidePinSet.has(rp.pin.id) && rp.pin.cat !== 'bench' && !isPinCollected(rp.pin.id)
-            ) || renderedPins.find(rp =>
-              guidePinSet.has(rp.pin.id) && !isPinCollected(rp.pin.id)
-            ) || renderedPins.find(rp =>
-              (rp.pin.scene || '').toLowerCase() === targetRoom.scene.toLowerCase() && focusPinIds.has(rp.pin.id)
-            );
+            if (lockedGuideStepId !== activeGuideStep?.id || (lockedGuidePinId && isPinCollected(lockedGuidePinId))) {
+              lockedGuidePinId = null;
+              lockedGuideStepId = activeGuideStep?.id || null;
+            }
+            const rpById = new Map(renderedPins.map(rp => [rp.pin.id, rp]));
+            const orderedStepPids = activeGuideStep?.pinIds || [];
+            let targetPin = null;
+            if (lockedGuidePinId && !isPinCollected(lockedGuidePinId)) {
+              targetPin = rpById.get(lockedGuidePinId) || null;
+            }
+            if (!targetPin && orderedStepPids.length) {
+              for (const pid of orderedStepPids) {
+                const rp = rpById.get(pid);
+                if (rp && rp.pin.cat === 'boss' && !isPinCollected(pid)) { targetPin = rp; break; }
+              }
+              if (!targetPin) {
+                for (const pid of orderedStepPids) {
+                  const rp = rpById.get(pid);
+                  if (rp && rp.pin.cat !== 'bench' && !isPinCollected(pid) && !isPinLockedByStepBoss(activeGuideStep, pid)) { targetPin = rp; break; }
+                }
+              }
+              if (!targetPin) {
+                for (const pid of orderedStepPids) {
+                  const rp = rpById.get(pid);
+                  if (rp && rp.pin.cat !== 'bench' && !isPinCollected(pid)) { targetPin = rp; break; }
+                }
+              }
+              if (!targetPin) {
+                for (const pid of orderedStepPids) {
+                  const rp = rpById.get(pid);
+                  if (rp && !isPinCollected(pid)) { targetPin = rp; break; }
+                }
+              }
+            }
+            if (!targetPin) {
+              targetPin = renderedPins.find(rp =>
+                guidePinSet.has(rp.pin.id) && rp.pin.cat === 'boss' && !isPinCollected(rp.pin.id)
+              ) || renderedPins.find(rp =>
+                guidePinSet.has(rp.pin.id) && rp.pin.cat !== 'bench' && !isPinCollected(rp.pin.id) && !isPinLockedByStepBoss(activeGuideStep, rp.pin.id)
+              ) || renderedPins.find(rp =>
+                guidePinSet.has(rp.pin.id) && rp.pin.cat !== 'bench' && !isPinCollected(rp.pin.id)
+              ) || renderedPins.find(rp =>
+                guidePinSet.has(rp.pin.id) && !isPinCollected(rp.pin.id)
+              ) || renderedPins.find(rp =>
+                (rp.pin.scene || '').toLowerCase() === targetRoom.scene.toLowerCase() && focusPinIds.has(rp.pin.id)
+              );
+            }
             const destWx = targetPin ? targetPin.wx : targetRoom.x;
             const destWy = targetPin ? targetPin.wy : (targetRoom.scene === 'Town' ? targetRoom.y - targetRoom.h * 0.24 : targetRoom.y);
+            const destScene = (targetPin && targetPin.pin.scene) ? targetPin.pin.scene : targetRoom.scene;
             const destScreenPt = worldToScreen(destWx, destWy);
 
             const orgRoom = guideOrigin ? roomByScene.get(guideOrigin.toLowerCase()) : null;
             const startWx = player ? player.x : (orgRoom ? orgRoom.x : destWx);
             const startWy = player ? player.y : (orgRoom ? (orgRoom.scene === 'Town' ? orgRoom.y - orgRoom.h * 0.24 : orgRoom.y) : destWy);
-            const startScene = player?.scene || guideOrigin || targetRoom.scene;
+            const startScene = player?.scene || guideOrigin || destScene;
 
-            const navData = requestCorridorNav(currentGame, startScene, startWx, startWy, targetRoom.scene, destWx, destWy);
+            const navData = requestCorridorNav(currentGame, startScene, startWx, startWy, destScene, destWx, destWy);
             const segments = navData?.segments || [];
 
             for (let sIdx = 0; sIdx < segments.length; sIdx++) {
@@ -2019,7 +3755,6 @@
                 continue;
               }
 
-              // Corridor walk segment: anchor very first vertex smoothly to live 10Hz player pos
               const sPts = rawPts.map((pt, i) => {
                 if (sIdx === 0 && i === 0 && player) return worldToScreen(player.x, player.y);
                 if (sIdx === segments.length - 1 && i === rawPts.length - 1) return destScreenPt;
@@ -2030,7 +3765,6 @@
               ctx.lineCap = 'round';
               ctx.lineJoin = 'round';
 
-              // Outer dark-navy GPS road casing so the path stands out crisply inside white-bordered corridors
               ctx.beginPath();
               sPts.forEach((pt, idx) => {
                 if (idx === 0) ctx.moveTo(pt.sx, pt.sy);
@@ -2040,14 +3774,12 @@
               ctx.lineWidth = 6.2;
               ctx.stroke();
 
-              // Inner glowing Soul-Cyan corridor route line
               ctx.shadowColor = 'rgba(56, 189, 248, 0.60)';
               ctx.shadowBlur = 9;
               ctx.strokeStyle = '#38bdf8';
               ctx.lineWidth = 3.2;
               ctx.stroke();
 
-              // Animated white flow dashes riding along the cyan corridor centerline
               ctx.shadowBlur = 0;
               ctx.setLineDash([6, 16]);
               ctx.lineDashOffset = -(performance.now() / 32) % 22;
@@ -2056,22 +3788,26 @@
               ctx.stroke();
               ctx.setLineDash([]);
 
-              // Destination arrowhead on final walk leg
+              // Destination arrowhead stops cleanly at the outer rim of the target pin circle
               if (sIdx === segments.length - 1 && sPts.length >= 2) {
                 const pLast = sPts[sPts.length - 1];
                 let pPrev = sPts[sPts.length - 2];
                 for (let k = sPts.length - 2; k >= 0; k--) {
-                  if (Math.hypot(pLast.sx - sPts[k].sx, pLast.sy - sPts[k].sy) >= 8) {
+                  if (Math.hypot(pLast.sx - sPts[k].sx, pLast.sy - sPts[k].sy) >= 12) {
                     pPrev = sPts[k];
                     break;
                   }
                 }
-                const ang = Math.atan2(pLast.sy - pPrev.sy, pLast.sx - pPrev.sx);
-                if (Number.isFinite(ang) && Math.hypot(pLast.sx - pPrev.sx, pLast.sy - pPrev.sy) > 6) {
+                const dist = Math.hypot(pLast.sx - pPrev.sx, pLast.sy - pPrev.sy);
+                const rimOffset = targetPin ? targetPin.rad + 3 : 4;
+                if (dist > rimOffset + 5) {
+                  const ang = Math.atan2(pLast.sy - pPrev.sy, pLast.sx - pPrev.sx);
+                  const tipX = pLast.sx - Math.cos(ang) * rimOffset;
+                  const tipY = pLast.sy - Math.sin(ang) * rimOffset;
                   ctx.beginPath();
-                  ctx.moveTo(pLast.sx, pLast.sy);
-                  ctx.lineTo(pLast.sx - 10 * Math.cos(ang - 0.48), pLast.sy - 10 * Math.sin(ang - 0.48));
-                  ctx.lineTo(pLast.sx - 10 * Math.cos(ang + 0.48), pLast.sy - 10 * Math.sin(ang + 0.48));
+                  ctx.moveTo(tipX, tipY);
+                  ctx.lineTo(tipX - 9.5 * Math.cos(ang - 0.5), tipY - 9.5 * Math.sin(ang - 0.5));
+                  ctx.lineTo(tipX - 9.5 * Math.cos(ang + 0.5), tipY - 9.5 * Math.sin(ang + 0.5));
                   ctx.closePath();
                   ctx.fillStyle = '#67e8f9';
                   ctx.fill();
@@ -2083,13 +3819,112 @@
             const pulse = (Math.sin(performance.now() / 240) + 1) * 0.5;
             ctx.save();
             ctx.beginPath();
-            ctx.arc(destScreenPt.sx, destScreenPt.sy, 17 + pulse * 10, 0, Math.PI * 2);
+            ctx.arc(destScreenPt.sx, destScreenPt.sy, (targetPin ? targetPin.rad + 4 : 16) + pulse * 10, 0, Math.PI * 2);
             ctx.strokeStyle = `rgba(103, 232, 249, ${0.88 - pulse * 0.55})`;
             ctx.lineWidth = 2.2;
             ctx.stroke();
             ctx.restore();
           }
         }
+      }
+
+      // 4) Draw Pin Circles, Icons, Checkmarks & Chinese Name Pills ON TOP of GPS line
+      if (pinDrawList.length > 0) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (const it of pinDrawList) {
+          const { pin, cat, sx, sy, rad, isDone, isSel, matchPinSearch } = it;
+          const fontPx = Math.round(rad * 1.20);
+          ctx.save();
+          if (isDone) ctx.globalAlpha = isFocusActive ? 0.72 : 0.48;
+          if (isFocusActive && !isDone) {
+            ctx.shadowColor = cat.color;
+            ctx.shadowBlur = 12;
+          }
+          ctx.beginPath();
+          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = matchPinSearch ? '#78350f' : 'rgba(11, 16, 28, 0.94)';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = isSel || matchPinSearch || isFocusActive ? 2.6 : 2.0;
+          ctx.strokeStyle = matchPinSearch ? '#fbbf24' : (isSel ? '#ffffff' : (isDone ? '#34d399' : cat.color));
+          ctx.stroke();
+
+          ctx.font = `${fontPx}px sans-serif`;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(cat.icon, sx, sy + 0.8);
+          ctx.restore();
+
+          if (isDone) {
+            const br = Math.max(4.5, rad * 0.42);
+            const bx = sx + rad * 0.68;
+            const by = sy + rad * 0.68;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(bx, by, br, 0, Math.PI * 2);
+            ctx.fillStyle = '#10b981';
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#0b0e14';
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(bx - br * 0.45, by + br * 0.05);
+            ctx.lineTo(bx - br * 0.1, by + br * 0.4);
+            ctx.lineTo(bx + br * 0.48, by - br * 0.35);
+            ctx.lineWidth = Math.max(1.5, br * 0.32);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (isFocusActive || matchPinSearch) {
+            const bossLocked = !isDone && isFocusActive && isPinLockedByStepBoss(activeGuideStep, pin.id);
+            const lbl = (isDone ? '✓ ' : (bossLocked ? '🔒 ' : '')) + shortPinLabel(pin.cn, pin.cat);
+            if (lbl) {
+              ctx.save();
+              ctx.font = '600 11px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
+              const tw = ctx.measureText(lbl).width;
+              const pw = tw + 12;
+              const ph = 18;
+              const px = sx - pw / 2;
+              // Flip pill above pin if another pin sits closely below
+              let placeAbove = false;
+              for (const other of renderedPins) {
+                if (other.pin.id === pin.id) continue;
+                if (Math.abs(other.sx - sx) < 56 && other.sy > sy && (other.sy - sy) < rad + other.rad + 24) {
+                  placeAbove = true;
+                  break;
+                }
+              }
+              if (placeAbove) {
+                for (const other of renderedPins) {
+                  if (other.pin.id === pin.id) continue;
+                  if (Math.abs(other.sx - sx) < 56 && other.sy < sy && (sy - other.sy) < rad + other.rad + 24) {
+                    placeAbove = false;
+                    break;
+                  }
+                }
+              }
+              const py = placeAbove ? (sy - rad - ph - 4) : (sy + rad + 4);
+              ctx.beginPath();
+              if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 9);
+              else ctx.rect(px, py, pw, ph);
+              ctx.fillStyle = isDone ? 'rgba(6, 78, 59, 0.92)' : (bossLocked ? 'rgba(69, 26, 3, 0.92)' : 'rgba(11, 17, 30, 0.94)');
+              ctx.fill();
+              ctx.lineWidth = 1.1;
+              ctx.strokeStyle = isDone ? 'rgba(52, 211, 153, 0.7)' : (bossLocked ? 'rgba(251, 191, 36, 0.75)' : cat.color);
+              ctx.stroke();
+              ctx.fillStyle = isDone ? '#a7f3d0' : (bossLocked ? '#fde68a' : '#f1f5f9');
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(lbl, sx, py + ph / 2 + 0.5);
+              ctx.restore();
+            }
+          }
+        }
+        ctx.textBaseline = 'alphabetic';
       }
 
       // Live pulsing player dot (always on top — shows last known character spot even when paused/restarting!)
@@ -2177,22 +4012,27 @@
       drawMap();
     };
 
-    // Mouse pan, zoom, hover & click pin
+    // Mouse pan, zoom, hover & click pin (supports both World Map & 1:1 Room X-Ray modes)
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
+      const ac = getActiveCam();
       const factor = e.deltaY < 0 ? 1.16 : 0.86;
-      cam.zoom = Math.max(2, Math.min(220, cam.zoom * factor));
+      const minZ = viewMode === 'room' ? 2.2 : 2;
+      const maxZ = viewMode === 'room' ? 110 : 220;
+      ac.zoom = Math.max(minZ, Math.min(maxZ, ac.zoom * factor));
       drawMap();
     }, { passive: false });
 
     canvas.addEventListener('mousedown', (e) => {
+      const ac = getActiveCam();
       dragging = true;
       pointerMoved = false;
-      dragStart = { x: e.clientX, y: e.clientY, camX: cam.x, camY: cam.y };
+      dragStart = { x: e.clientX, y: e.clientY, camX: ac.x, camY: ac.y };
     });
 
     window.addEventListener('mousemove', (e) => {
       if (dragging) {
+        const ac = getActiveCam();
         const dx = e.clientX - dragStart.x;
         const dy = e.clientY - dragStart.y;
         if (Math.hypot(dx, dy) > 4) {
@@ -2200,8 +4040,8 @@
           followPlayer = false;
           document.getElementById('btn-follow').classList.remove('active');
         }
-        cam.x = dragStart.camX - dx / cam.zoom;
-        cam.y = dragStart.camY + dy / cam.zoom;
+        ac.x = dragStart.camX - dx / ac.zoom;
+        ac.y = dragStart.camY + dy / ac.zoom;
         drawMap();
         return;
       }
@@ -2229,6 +4069,26 @@
       }
       if (hoveredPin) { hoveredPin = null; canvas.style.cursor = 'grab'; drawMap(); }
 
+      if (viewMode === 'room') {
+        let hitZone = null;
+        for (let i = renderedRoomZones.length - 1; i >= 0; i--) {
+          const z = renderedRoomZones[i];
+          if (mx >= z.x0 && mx <= z.x1 && my >= z.y0 && my <= z.y1) {
+            hitZone = z;
+            break;
+          }
+        }
+        if (hitZone) {
+          tip.textContent = hitZone.tip;
+          tip.style.left = `${Math.min(window.innerWidth - 290, e.clientX + 14)}px`;
+          tip.style.top = `${Math.min(window.innerHeight - 52, e.clientY + 14)}px`;
+          tip.classList.remove('hidden');
+        } else {
+          tip.classList.add('hidden');
+        }
+        return;
+      }
+
       const rooms = latestState?.layout?.rooms || [];
       let hit = null;
       if (rooms.length > 0) {
@@ -2242,7 +4102,8 @@
       }
       if (hit !== hoveredRoom) { hoveredRoom = hit; drawMap(); }
       if (hit) {
-        tip.textContent = `${hit.scene} · ${hit.zone || ''}${hit.visited ? ' (已探索)' : ' (未探索)'}`;
+        const zCn = hit.biomeCn || formatZoneCn(hit.biome || hit.zone);
+        tip.textContent = `${zCn ? zCn + ' · ' : ''}${hit.scene}${hit.visited ? ' (已探索)' : ' (未探索)'}`;
         tip.style.left = `${Math.min(window.innerWidth - 260, e.clientX + 14)}px`;
         tip.style.top = `${Math.min(window.innerHeight - 48, e.clientY + 14)}px`;
         tip.classList.remove('hidden');
@@ -2253,9 +4114,17 @@
 
     window.addEventListener('mouseup', (e) => {
       if (dragging && !pointerMoved) {
+        const dd = document.getElementById('search-dropdown');
+        if (dd) dd.classList.add('hidden');
         const rect = canvas.getBoundingClientRect();
         const hitPin = findPinAtScreen(e.clientX - rect.left, e.clientY - rect.top);
-        if (hitPin) openPinPopover(hitPin);
+        if (hitPin) {
+          openPinPopover(hitPin);
+        } else if (selectedPin) {
+          selectedPin = null;
+          document.getElementById('pin-popover').classList.add('hidden');
+          requestDraw();
+        }
       }
       dragging = false;
     });
@@ -2263,19 +4132,21 @@
     // Mobile touch pan + pinch-to-zoom + tap pin
     let touchMode = null, touchDist = 0, touchZoom = 1, touchStart = null, touchMoved = false;
     canvas.addEventListener('touchstart', (e) => {
+      const ac = getActiveCam();
       if (e.touches.length === 1) {
         touchMode = 'pan';
         touchMoved = false;
-        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, camX: cam.x, camY: cam.y };
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, camX: ac.x, camY: ac.y };
       } else if (e.touches.length === 2) {
         touchMode = 'pinch';
         touchMoved = true;
         touchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        touchZoom = cam.zoom;
+        touchZoom = ac.zoom;
       }
     }, { passive: true });
     canvas.addEventListener('touchmove', (e) => {
       e.preventDefault();
+      const ac = getActiveCam();
       if (touchMode === 'pan' && e.touches.length === 1 && touchStart) {
         const dx = e.touches[0].clientX - touchStart.x;
         const dy = e.touches[0].clientY - touchStart.y;
@@ -2284,20 +4155,30 @@
           followPlayer = false;
           document.getElementById('btn-follow').classList.remove('active');
         }
-        cam.x = touchStart.camX - dx / cam.zoom;
-        cam.y = touchStart.camY + dy / cam.zoom;
+        ac.x = touchStart.camX - dx / ac.zoom;
+        ac.y = touchStart.camY + dy / ac.zoom;
         drawMap();
       } else if (touchMode === 'pinch' && e.touches.length === 2 && touchDist > 0) {
         const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        cam.zoom = Math.max(2, Math.min(220, touchZoom * (d / touchDist)));
+        const minZ = viewMode === 'room' ? 2.2 : 2;
+        const maxZ = viewMode === 'room' ? 110 : 220;
+        ac.zoom = Math.max(minZ, Math.min(maxZ, touchZoom * (d / touchDist)));
         drawMap();
       }
     }, { passive: false });
     canvas.addEventListener('touchend', (e) => {
       if (touchMode === 'pan' && !touchMoved && touchStart) {
+        const dd = document.getElementById('search-dropdown');
+        if (dd) dd.classList.add('hidden');
         const rect = canvas.getBoundingClientRect();
         const hitPin = findPinAtScreen(touchStart.x - rect.left, touchStart.y - rect.top);
-        if (hitPin) openPinPopover(hitPin);
+        if (hitPin) {
+          openPinPopover(hitPin);
+        } else if (selectedPin) {
+          selectedPin = null;
+          document.getElementById('pin-popover').classList.add('hidden');
+          requestDraw();
+        }
       }
       touchMode = null;
     });
@@ -2324,26 +4205,15 @@
 
     let hudManual = true;
     function syncResponsiveHud() {
+      if (viewMode === 'room' && showPipMinimap) resizePipCanvas();
       resizeCanvas();
     }
 
-    // Filter & Settings Drawer Controls
-    document.getElementById('btn-filter-drawer').onclick = (e) => {
-      const fd = document.getElementById('filter-drawer');
-      const willOpen = fd.classList.contains('hidden');
-      fd.classList.toggle('hidden', !willOpen);
-      e.currentTarget.classList.toggle('active', willOpen);
-      if (willOpen) {
-        document.getElementById('route-drawer').classList.add('hidden');
-        document.getElementById('btn-route-drawer').classList.remove('active');
-        document.getElementById('bench-drawer').classList.add('hidden');
-        document.getElementById('btn-bench-drawer').classList.remove('active');
-      }
-    };
-    document.getElementById('btn-close-filter').onclick = () => {
-      document.getElementById('filter-drawer').classList.add('hidden');
-      document.getElementById('btn-filter-drawer').classList.remove('active');
-    };
+    // Filter & Settings Drawer Controls (unified exclusive drawer controller)
+    document.getElementById('btn-filter-drawer').onclick = () => setExclusiveDrawer('filter');
+    document.getElementById('btn-close-filter').onclick = () => setExclusiveDrawer(null);
+    document.getElementById('btn-toggle-hud').onclick = () => setExclusiveDrawer('hud');
+    document.getElementById('btn-close-hud').onclick = () => setExclusiveDrawer(null);
     const chkShowAllRooms = document.getElementById('chk-show-all-rooms');
     if (chkShowAllRooms) {
       chkShowAllRooms.checked = showAllRooms;
@@ -2386,18 +4256,64 @@
       };
     });
 
+    // Delegated click handler on #gb-targets so 10Hz SSE updates never drop clicks
+    document.getElementById('gb-targets').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-focus-pin]');
+      if (!btn) return;
+      const step = getActiveGuideStep();
+      const p = pinById.get(btn.dataset.focusPin);
+      if (!p) return;
+      lockedGuidePinId = p.id;
+      lockedGuideStepId = step ? step.id : null;
+      navRouteCache.key = '';
+      const curSc = (latestState?.telemetry?.scene || latestState?.lastKnownPlayer?.scene || '').toLowerCase();
+      if (viewMode === 'room' && curSc && (p.scene || '').toLowerCase() === curSc) {
+        selectedPin = p;
+        drawMap();
+        const rp = renderedPins.find(x => x.pin.id === p.id);
+        if (rp) {
+          followPlayer = false;
+          document.getElementById('btn-follow').classList.remove('active');
+          roomCam.x = rp.wx;
+          roomCam.y = rp.wy;
+          openPinPopover(rp);
+        }
+        return;
+      }
+      const rooms = latestState?.layout?.rooms || [];
+      const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
+      const pos = getPinWorldPos(p, roomByScene);
+      if (pos) {
+        focusWorldPoint(pos.wx, pos.wy, 42);
+        selectedPin = p;
+        drawMap();
+        const rp = renderedPins.find(x => x.pin.id === p.id);
+        if (rp) openPinPopover(rp);
+      }
+    });
+
+    const guideCompactBtn = document.getElementById('btn-gb-compact');
+    if (guideCompactBtn) {
+      guideCompactBtn.onclick = () => {
+        guideCompact = !guideCompact;
+        localStorage.setItem('hk_guide_compact', guideCompact ? '1' : '0');
+        updateGuideBanner();
+        requestDraw();
+      };
+    }
+
     const guideRestorePill = document.getElementById('guide-restore-pill');
     if (guideRestorePill) {
       guideRestorePill.onclick = () => {
         guideHudOpen = true;
         updateGuideBanner();
-        drawMap();
+        requestDraw();
       };
     }
     document.getElementById('gb-close').onclick = () => {
       guideHudOpen = false;
       updateGuideBanner();
-      drawMap();
+      requestDraw();
     };
     document.getElementById('gb-prev').onclick = () => {
       const all = getAllRouteSteps();
@@ -2424,6 +4340,15 @@
         if (st) showToast(`已恢复自动跟进：第 ${st.order} 步 · ${st.title}`);
       };
     }
+    const gbCatchupBtn = document.getElementById('gb-catchup');
+    if (gbCatchupBtn) {
+      gbCatchupBtn.onclick = () => {
+        const skipped = getSkippedEarlySteps();
+        if (skipped.length > 0) {
+          focusRouteStep(skipped[0]);
+        }
+      };
+    }
     document.getElementById('gb-focus').onclick = () => {
       const step = getActiveGuideStep();
       if (step) focusRouteStep(step);
@@ -2440,24 +4365,59 @@
       if (step && step.benchId) warpToBench(step.benchId, step.scene || '');
     };
 
-    document.getElementById('btn-bench-drawer').onclick = (e) => {
-      const bd = document.getElementById('bench-drawer');
-      const willOpen = bd.classList.contains('hidden');
-      bd.classList.toggle('hidden', !willOpen);
-      e.currentTarget.classList.toggle('active', willOpen);
-      if (willOpen) {
-        document.getElementById('route-drawer').classList.add('hidden');
-        document.getElementById('btn-route-drawer').classList.remove('active');
-        document.getElementById('filter-drawer').classList.add('hidden');
-        document.getElementById('btn-filter-drawer').classList.remove('active');
-        renderBenchDrawer();
-      }
-    };
-    document.getElementById('btn-close-bench').onclick = () => {
-      document.getElementById('bench-drawer').classList.add('hidden');
-      document.getElementById('btn-bench-drawer').classList.remove('active');
-    };
+    document.getElementById('btn-bench-drawer').onclick = () => setExclusiveDrawer('bench');
+    document.getElementById('btn-close-bench').onclick = () => setExclusiveDrawer(null);
     document.getElementById('bench-search').oninput = renderBenchDrawer;
+
+    async function applyGeoChange(mode, amount) {
+      const statusEl = document.getElementById('geo-status');
+      const amt = parseInt(amount, 10);
+      if (Number.isNaN(amt)) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = '请输入有效整数';
+        return;
+      }
+      statusEl.style.color = '#94a3b8';
+      statusEl.textContent = '正在写入…';
+      try {
+        const res = await fetch('/api/geo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode, amount: amt }),
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          statusEl.style.color = '#6ee7b7';
+          statusEl.textContent = data.message || `已修改：${data.old} → ${data.new}`;
+          const geoCurVal = document.getElementById('geo-cur-val');
+          if (geoCurVal) geoCurVal.textContent = Number(data.new).toLocaleString();
+          document.getElementById('hud-currency').textContent = Number(data.new).toLocaleString();
+          showToast(statusEl.textContent);
+          if (typeof pollState === 'function') setTimeout(pollState, 150);
+        } else {
+          statusEl.style.color = '#fca5a5';
+          statusEl.textContent = (data && data.message) || '修改失败';
+        }
+      } catch (err) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = `请求失败：${err}`;
+      }
+    }
+
+    document.getElementById('btn-geo-drawer').onclick = () => setExclusiveDrawer('geo');
+    document.getElementById('btn-close-geo').onclick = () => setExclusiveDrawer(null);
+    document.querySelectorAll('[data-geo-add]').forEach(btn => {
+      btn.onclick = () => applyGeoChange('add', btn.dataset.geoAdd);
+    });
+    document.getElementById('btn-geo-add').onclick = () => {
+      applyGeoChange('add', document.getElementById('geo-custom-input').value);
+    };
+    document.getElementById('btn-geo-set').onclick = () => {
+      applyGeoChange('set', document.getElementById('geo-custom-input').value);
+    };
+    document.getElementById('geo-custom-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') applyGeoChange('add', e.currentTarget.value);
+    });
 
     document.getElementById('btn-reset-save-local').onclick = () => {
       collectedPins.clear();
@@ -2472,23 +4432,8 @@
       showToast('已重置当前存档的本地手动标记');
     };
 
-    document.getElementById('btn-route-drawer').onclick = (e) => {
-      const rd = document.getElementById('route-drawer');
-      const willOpen = rd.classList.contains('hidden');
-      rd.classList.toggle('hidden', !willOpen);
-      e.currentTarget.classList.toggle('active', willOpen);
-      if (willOpen) {
-        document.getElementById('filter-drawer').classList.add('hidden');
-        document.getElementById('btn-filter-drawer').classList.remove('active');
-        document.getElementById('bench-drawer').classList.add('hidden');
-        document.getElementById('btn-bench-drawer').classList.remove('active');
-        renderRouteDrawer();
-      }
-    };
-    document.getElementById('btn-close-route').onclick = () => {
-      document.getElementById('route-drawer').classList.add('hidden');
-      document.getElementById('btn-route-drawer').classList.remove('active');
-    };
+    document.getElementById('btn-route-drawer').onclick = () => setExclusiveDrawer('route');
+    document.getElementById('btn-close-route').onclick = () => setExclusiveDrawer(null);
     document.getElementById('btn-route-overlay').onclick = (e) => {
       showRouteOverlay = !showRouteOverlay;
       e.currentTarget.classList.toggle('active', showRouteOverlay);
@@ -2543,9 +4488,41 @@
       e.currentTarget.classList.toggle('active', followPlayer);
       drawMap();
     };
-    document.getElementById('btn-zoom-fit').onclick = fitAllRooms;
-    document.getElementById('btn-zoom-in').onclick = () => { cam.zoom = Math.min(220, cam.zoom * 1.28); drawMap(); };
-    document.getElementById('btn-zoom-out').onclick = () => { cam.zoom = Math.max(2, cam.zoom * 0.78); drawMap(); };
+    document.getElementById('btn-zoom-fit').onclick = () => {
+      if (viewMode === 'room') fitCurrentRoom(false);
+      else fitAllRooms();
+    };
+    document.getElementById('btn-zoom-in').onclick = () => {
+      const ac = getActiveCam();
+      ac.zoom = Math.min(viewMode === 'room' ? 110 : 220, ac.zoom * 1.28);
+      drawMap();
+    };
+    document.getElementById('btn-zoom-out').onclick = () => {
+      const ac = getActiveCam();
+      ac.zoom = Math.max(viewMode === 'room' ? 2.2 : 2, ac.zoom * 0.78);
+      drawMap();
+    };
+
+    document.getElementById('btn-mode-world').onclick = () => setViewMode('world');
+    document.getElementById('btn-mode-room').onclick = () => setViewMode('room');
+    document.getElementById('btn-room-secrets').onclick = () => {
+      showRoomSecrets = !showRoomSecrets;
+      localStorage.setItem('hk_room_secrets', showRoomSecrets ? '1' : '0');
+      syncRoomModeUi();
+      showToast(showRoomSecrets ? '已开启 ✨ 暗墙/脆地板金色透视' : '已关闭暗墙透视（恢复普通墙体显示）');
+      requestDraw();
+    };
+    document.getElementById('btn-room-pip').onclick = () => {
+      showPipMinimap = !showPipMinimap;
+      localStorage.setItem('hk_pip_minimap', showPipMinimap ? '1' : '0');
+      syncRoomModeUi();
+      requestDraw();
+    };
+    document.getElementById('btn-room-fit').onclick = () => fitCurrentRoom(false);
+    document.getElementById('btn-pip-expand').onclick = () => setViewMode('world');
+    if (pipCanvas) {
+      pipCanvas.onclick = () => setViewMode('world');
+    }
     document.getElementById('btn-clear-trail').onclick = async () => {
       await fetch('/api/clear-trail', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2553,37 +4530,164 @@
       });
       showToast('已清除路线轨迹');
     };
-    document.getElementById('room-search').oninput = (e) => {
+    const searchInput = document.getElementById('room-search');
+    const searchClearBtn = document.getElementById('btn-search-clear');
+    const searchDropdown = document.getElementById('search-dropdown');
+
+    function renderSearchDropdown(q) {
+      if (!searchDropdown) return;
+      if (!q) {
+        searchDropdown.classList.add('hidden');
+        searchDropdown.innerHTML = '';
+        return;
+      }
+      const rooms = latestState?.layout?.rooms || [];
+      const matchedPins = allPins
+        .filter(p => p.cn.toLowerCase().includes(q) || (p.en || '').toLowerCase().includes(q) || (p.scene || '').toLowerCase().includes(q))
+        .sort((a, b) => Number(isPinCollected(a.id)) - Number(isPinCollected(b.id)))
+        .slice(0, 10);
+      const matchedRooms = rooms
+        .filter(r => r.scene.toLowerCase().includes(q) || (r.zone || '').toLowerCase().includes(q) || formatZoneCn(r.zone).toLowerCase().includes(q))
+        .slice(0, 4);
+
+      if (!matchedPins.length && !matchedRooms.length) {
+        searchDropdown.innerHTML = '<div class="sd-empty">未找到匹配的资源点或房间</div>';
+        searchDropdown.classList.remove('hidden');
+        return;
+      }
+      let html = '';
+      if (matchedPins.length) {
+        html += `<div class="sd-group-lbl">资源点 (${matchedPins.length})</div>`;
+        html += matchedPins.map(p => {
+          const cat = catById.get(p.cat) || { icon: '📍' };
+          const done = isPinCollected(p.id);
+          return `<button type="button" class="sd-item" data-sd-pin="${p.id}">
+            <span class="sd-item-main"><span>${cat.icon}</span><span class="sd-item-name">${p.cn}</span></span>
+            <span class="sd-item-meta">${done ? '✓ 已收' : p.scene}</span>
+          </button>`;
+        }).join('');
+      }
+      if (matchedRooms.length) {
+        html += `<div class="sd-group-lbl">房间 (${matchedRooms.length})</div>`;
+        html += matchedRooms.map(r =>
+          `<button type="button" class="sd-item" data-sd-room="${r.scene}">
+            <span class="sd-item-main"><span>🗺️</span><span class="sd-item-name">${formatZoneCn(r.zone) || r.scene}</span></span>
+            <span class="sd-item-meta">${r.scene}</span>
+          </button>`
+        ).join('');
+      }
+      searchDropdown.innerHTML = html;
+      searchDropdown.classList.remove('hidden');
+    }
+
+    if (searchDropdown) {
+      searchDropdown.addEventListener('click', (e) => {
+        const pinBtn = e.target.closest('[data-sd-pin]');
+        const roomBtn = e.target.closest('[data-sd-room]');
+        const rooms = latestState?.layout?.rooms || [];
+        const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
+        if (pinBtn) {
+          const p = pinById.get(pinBtn.dataset.sdPin);
+          if (!p) return;
+          const pos = getPinWorldPos(p, roomByScene);
+          if (pos) {
+            focusWorldPoint(pos.wx, pos.wy, 42);
+            selectedPin = p;
+            drawMap();
+            const rp = renderedPins.find(x => x.pin.id === p.id);
+            if (rp) openPinPopover(rp);
+          }
+          searchDropdown.classList.add('hidden');
+        } else if (roomBtn) {
+          const r = roomByScene.get(roomBtn.dataset.sdRoom.toLowerCase());
+          if (r) focusWorldPoint(r.x, r.y, 36);
+          searchDropdown.classList.add('hidden');
+        }
+      });
+    }
+
+    if (searchClearBtn) {
+      searchClearBtn.onclick = () => {
+        searchInput.value = '';
+        searchTerm = '';
+        searchClearBtn.classList.add('hidden');
+        renderSearchDropdown('');
+        requestDraw();
+      };
+    }
+
+    searchInput.oninput = (e) => {
       searchTerm = e.target.value.trim().toLowerCase();
+      if (searchClearBtn) searchClearBtn.classList.toggle('hidden', !searchTerm);
+      renderSearchDropdown(searchTerm);
       if (searchTerm && latestState?.layout?.rooms?.length) {
         const rooms = latestState.layout.rooms;
         const roomByScene = new Map(rooms.map(r => [r.scene.toLowerCase(), r]));
-        let targetRoom = rooms.find(r =>
-          r.scene.toLowerCase().includes(searchTerm) || (r.zone || '').toLowerCase().includes(searchTerm)
+        const hitPin = allPins.find(p =>
+          p.cn.toLowerCase().includes(searchTerm) || (p.en || '').toLowerCase().includes(searchTerm)
         );
-        if (!targetRoom && allPins.length) {
-          const hitPin = allPins.find(p =>
-            p.cn.toLowerCase().includes(searchTerm) || (p.en || '').toLowerCase().includes(searchTerm)
+        const pos = hitPin ? getPinWorldPos(hitPin, roomByScene) : null;
+        if (pos) {
+          focusWorldPoint(pos.wx, pos.wy, 36);
+        } else {
+          const targetRoom = rooms.find(r =>
+            r.scene.toLowerCase().includes(searchTerm) || (r.zone || '').toLowerCase().includes(searchTerm) || formatZoneCn(r.zone).toLowerCase().includes(searchTerm)
           );
-          if (hitPin) targetRoom = roomByScene.get(hitPin.scene.toLowerCase());
-        }
-        if (targetRoom) {
-          followPlayer = false;
-          document.getElementById('btn-follow').classList.remove('active');
-          cam.x = targetRoom.x; cam.y = targetRoom.y;
-          cam.zoom = Math.max(cam.zoom, 36);
+          if (targetRoom) focusWorldPoint(targetRoom.x, targetRoom.y, 34);
         }
       }
-      drawMap();
+      requestDraw();
     };
+    searchInput.addEventListener('focus', () => {
+      if (searchTerm) renderSearchDropdown(searchTerm);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && !document.getElementById('map-app').classList.contains('hidden')) {
+        const tag = (document.activeElement?.tagName || '').toUpperCase();
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          e.preventDefault();
+          setViewMode(viewMode === 'room' ? 'world' : 'room');
+          return;
+        }
+      }
+      if (e.key !== 'Escape') return;
+      if (searchDropdown && !searchDropdown.classList.contains('hidden')) {
+        searchDropdown.classList.add('hidden');
+        return;
+      }
+      if (searchTerm) {
+        searchInput.value = '';
+        searchTerm = '';
+        if (searchClearBtn) searchClearBtn.classList.add('hidden');
+        requestDraw();
+        return;
+      }
+      if (selectedPin && !document.getElementById('pin-popover').classList.contains('hidden')) {
+        selectedPin = null;
+        document.getElementById('pin-popover').classList.add('hidden');
+        requestDraw();
+        return;
+      }
+      setExclusiveDrawer(null);
+    });
 
     window.addEventListener('resize', syncResponsiveHud);
 
-    setInterval(() => {
-      if (!document.getElementById('map-app').classList.contains('hidden') && (latestState?.connected || showRouteOverlay || guideHudOpen)) {
+    // Lightweight rAF animation loop (~28fps) for live GPS flow dashes & pulsing player dot
+    function animTick(ts) {
+      if (
+        !document.hidden &&
+        !document.getElementById('map-app').classList.contains('hidden') &&
+        (latestState?.connected || showRouteOverlay || guideHudOpen) &&
+        ts - lastAnimDrawTs >= 35
+      ) {
+        lastAnimDrawTs = ts;
         drawMap();
       }
-    }, 120);
+      requestAnimationFrame(animTick);
+    }
+    requestAnimationFrame(animTick);
 
     (async () => {
       await loadGames();

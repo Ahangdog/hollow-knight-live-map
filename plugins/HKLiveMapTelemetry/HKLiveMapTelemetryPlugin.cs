@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 
 namespace HKLiveMapTelemetry
 {
-    [BepInPlugin("com.hklivemap.telemetry", "HK Live Map Telemetry", "1.5.0")]
+    [BepInPlugin("com.hklivemap.telemetry", "HK Live Map Telemetry", "1.6.0")]
     public class HKLiveMapTelemetryPlugin : BaseUnityPlugin
     {
         private struct LocalRoomRect
@@ -25,8 +25,9 @@ namespace HKLiveMapTelemetry
         private const int HttpPort = 41938;
         private const float TelemetryInterval = 0.10f;
         private const float LayoutInterval = 5.0f;
-        private const float LiveProgressInterval = 0.50f;
+        private const float LiveProgressInterval = 0.20f;
         private const float LiveProgressHeartbeat = 8.0f;
+        private const float RoomDetailCheckInterval = 0.75f;
 
         private string _gameId = "hk1";
         private UdpClient _udp;
@@ -37,6 +38,10 @@ namespace HKLiveMapTelemetry
         private float _lastProgressPushTime;
         private int _lastProgressSig;
         private int _progressPushBusy;
+        private float _nextRoomDetailTime;
+        private string _lastRoomDetailScene = "";
+        private int _lastRoomDetailSig;
+        private int _roomDetailPushBusy;
         private string _lastScene = "";
         private int _lastProfileId = -1;
         private int _lastVisitedCount = -1;
@@ -49,6 +54,11 @@ namespace HKLiveMapTelemetry
         private Type _pbiType;
         private Type _piiType;
         private Type _geoRockType;
+        private Type _healthMgrType;
+        private Type _damageHeroType;
+        private Type _breakableType;
+        private Type _transPointType;
+        private Type _restBenchType;
         private MethodInfo _jsonToJsonMethod;
         private FieldInfo _rmrFullSpriteField;
         private bool _typesSearched;
@@ -73,7 +83,7 @@ namespace HKLiveMapTelemetry
                 Logger.LogWarning($"UDP init failed: {ex.Message}");
             }
 
-            Logger.LogInfo($"HKLiveMapTelemetry v1.5.0 loaded for game={_gameId}");
+            Logger.LogInfo($"HKLiveMapTelemetry v1.6.0 loaded for game={_gameId}");
         }
 
         private void OnDestroy()
@@ -105,6 +115,11 @@ namespace HKLiveMapTelemetry
                 _pbiType = asm.GetType("PersistentBoolItem");
                 _piiType = asm.GetType("PersistentIntItem");
                 _geoRockType = asm.GetType("GeoRock");
+                _healthMgrType = asm.GetType("HealthManager");
+                _damageHeroType = asm.GetType("DamageHero");
+                _breakableType = asm.GetType("Breakable");
+                _transPointType = asm.GetType("TransitionPoint");
+                _restBenchType = asm.GetType("RestBench");
                 if (_rmrType != null)
                 {
                     _rmrFullSpriteField = _rmrType.GetField("fullSprite", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
@@ -333,6 +348,21 @@ namespace HKLiveMapTelemetry
                     _udp.Send(data, data.Length, _udpTarget);
                 }
 
+                if (inGame && !string.IsNullOrEmpty(sceneName))
+                {
+                    if (!string.Equals(sceneName, _lastRoomDetailScene, StringComparison.OrdinalIgnoreCase))
+                    {
+                        _lastRoomDetailScene = sceneName;
+                        _lastRoomDetailSig = 0;
+                        _nextRoomDetailTime = now + 0.22f;
+                    }
+                    else if (now >= _nextRoomDetailTime)
+                    {
+                        _nextRoomDetailTime = now + RoomDetailCheckInterval;
+                        TryExportRoomDetail(sceneName, mapZone, sceneW, sceneH);
+                    }
+                }
+
                 if (inGame && _gameId == "hk1" && pd != null && (slotChanged || now >= _nextProgressTime))
                 {
                     _nextProgressTime = now + LiveProgressInterval;
@@ -368,14 +398,15 @@ namespace HKLiveMapTelemetry
             var activePbi = new List<KeyValuePair<string, string>>();
             if (_pbiType != null)
             {
-                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_pbiType))
+                foreach (var obj in Resources.FindObjectsOfTypeAll(_pbiType))
                 {
+                    if (!(obj is Component c1) || c1 == null || !c1.gameObject.scene.IsValid()) continue;
                     object d = GetMemberValue(obj, "persistentBoolData");
                     if (d != null && ToBool(GetMemberValue(d, "activated"), false))
                     {
                         string id = GetMemberValue(d, "id") as string;
                         string sc = GetMemberValue(d, "sceneName") as string;
-                        if (string.IsNullOrEmpty(id) && obj is Component c1 && c1 != null) id = c1.gameObject.name;
+                        if (string.IsNullOrEmpty(id)) id = c1.gameObject.name;
                         if (string.IsNullOrEmpty(sc)) sc = activeScene;
                         if (!string.IsNullOrEmpty(sc) && !string.IsNullOrEmpty(id))
                         {
@@ -388,14 +419,15 @@ namespace HKLiveMapTelemetry
             var zeroRocks = new List<KeyValuePair<string, string>>();
             if (_geoRockType != null)
             {
-                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_geoRockType))
+                foreach (var obj in Resources.FindObjectsOfTypeAll(_geoRockType))
                 {
+                    if (!(obj is Component c2) || c2 == null || !c2.gameObject.scene.IsValid()) continue;
                     object d = GetMemberValue(obj, "geoRockData");
                     if (d != null && ToInt(GetMemberValue(d, "hitsLeft"), 1) <= 0)
                     {
                         string id = GetMemberValue(d, "id") as string;
                         string sc = GetMemberValue(d, "sceneName") as string;
-                        if (string.IsNullOrEmpty(id) && obj is Component c2 && c2 != null) id = c2.gameObject.name;
+                        if (string.IsNullOrEmpty(id)) id = c2.gameObject.name;
                         if (string.IsNullOrEmpty(sc)) sc = activeScene;
                         if (!string.IsNullOrEmpty(sc) && !string.IsNullOrEmpty(id))
                         {
@@ -408,14 +440,15 @@ namespace HKLiveMapTelemetry
             var zeroInts = new List<KeyValuePair<string, string>>();
             if (_piiType != null)
             {
-                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_piiType))
+                foreach (var obj in Resources.FindObjectsOfTypeAll(_piiType))
                 {
+                    if (!(obj is Component c3) || c3 == null || !c3.gameObject.scene.IsValid()) continue;
                     object d = GetMemberValue(obj, "persistentIntData");
                     if (d != null && ToInt(GetMemberValue(d, "value"), 1) <= 0)
                     {
                         string id = GetMemberValue(d, "id") as string;
                         string sc = GetMemberValue(d, "sceneName") as string;
-                        if (string.IsNullOrEmpty(id) && obj is Component c3 && c3 != null) id = c3.gameObject.name;
+                        if (string.IsNullOrEmpty(id)) id = c3.gameObject.name;
                         if (string.IsNullOrEmpty(sc)) sc = activeScene;
                         if (!string.IsNullOrEmpty(sc) && !string.IsNullOrEmpty(id))
                         {
@@ -489,6 +522,602 @@ namespace HKLiveMapTelemetry
                 finally
                 {
                     Interlocked.Exchange(ref _progressPushBusy, 0);
+                }
+            });
+        }
+
+        private bool IsMonsterOrDynamicActor(GameObject go)
+        {
+            if (go == null) return true;
+            int layer = go.layer;
+            // Layer 9=Player, 11=Enemies, 12=Projectiles, 13=Hero Detector, 15=Enemy Attack, 16=Hero Attack, 20=Hero Box, 22=Enemy Detector, 26=Corpse
+            if (layer == 5 || layer == 9 || layer == 11 || layer == 12 || layer == 13 || layer == 15 || layer == 16 || layer == 20 || layer == 22 || layer == 26)
+            {
+                return true;
+            }
+            string layerName = LayerMask.LayerToName(layer) ?? "";
+            if (layerName.IndexOf("Enem", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Player", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Hero", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Attack", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Project", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Corpse", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Orbit", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.IndexOf("Particle", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                layerName.Equals("UI", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            Transform tr = go.transform;
+            int depth = 0;
+            while (tr != null && depth < 8)
+            {
+                GameObject cur = tr.gameObject;
+                if (_healthMgrType != null && cur.GetComponent(_healthMgrType) != null) return true;
+                if (_hcType != null && cur.GetComponent(_hcType) != null) return true;
+                int cl = cur.layer;
+                if (cl == 9 || cl == 11 || cl == 12 || cl == 15 || cl == 16 || cl == 20 || cl == 26) return true;
+                string nm = cur.name ?? "";
+                if (nm.StartsWith("Knight", StringComparison.OrdinalIgnoreCase) ||
+                    nm.StartsWith("Hero", StringComparison.OrdinalIgnoreCase) ||
+                    nm.IndexOf("Hollow Shade", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Enemy", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Corpse", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Climber", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Crawler", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Buzzer", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Spitter", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Shot", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Glob", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    nm.IndexOf("Bullet", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+                tr = tr.parent;
+                depth++;
+            }
+            return false;
+        }
+
+        private static string GetHierarchyPathName(Transform tr)
+        {
+            if (tr == null) return "";
+            string s = tr.name ?? "";
+            if (tr.parent != null)
+            {
+                s = (tr.parent.name ?? "") + "/" + s;
+                if (tr.parent.parent != null)
+                {
+                    s = (tr.parent.parent.name ?? "") + "/" + s;
+                }
+            }
+            return s;
+        }
+
+        private static bool HasComponentInAncestors(GameObject go, Type compType)
+        {
+            if (go == null || compType == null) return false;
+            Transform tr = go.transform;
+            int depth = 0;
+            while (tr != null && depth < 5)
+            {
+                if (tr.gameObject.GetComponent(compType) != null) return true;
+                tr = tr.parent;
+                depth++;
+            }
+            return false;
+        }
+
+        private static void AppendPolyJson(StringBuilder sb, List<Vector2> pts, string kind, string label, bool isEdge, ref bool first)
+        {
+            if (pts == null || pts.Count < (isEdge ? 2 : 3)) return;
+            if (!first) sb.Append(',');
+            first = false;
+            sb.Append('{');
+            if (!string.IsNullOrEmpty(kind)) { AppendStr(sb, "k", kind); sb.Append(','); }
+            if (!string.IsNullOrEmpty(label)) { AppendStr(sb, "lbl", label); sb.Append(','); }
+            if (isEdge) { AppendBool(sb, "edge", true); sb.Append(','); }
+            sb.Append("\"pts\":[");
+            for (int i = 0; i < pts.Count; i++)
+            {
+                if (i > 0) sb.Append(',');
+                sb.Append('[')
+                  .Append(Math.Round(pts[i].x, 2).ToString(CultureInfo.InvariantCulture))
+                  .Append(',')
+                  .Append(Math.Round(pts[i].y, 2).ToString(CultureInfo.InvariantCulture))
+                  .Append(']');
+            }
+            sb.Append("]}");
+        }
+
+        private static void ExtractColliderShapes(Collider2D col, List<List<Vector2>> outPolys, out bool isEdge)
+        {
+            isEdge = false;
+            Transform tr = col.transform;
+            Vector2 off = col.offset;
+
+            if (col is BoxCollider2D box)
+            {
+                Vector2 half = box.size * 0.5f;
+                if (half.x < 0.04f || half.y < 0.04f) return;
+                var pts = new List<Vector2>(4)
+                {
+                    tr.TransformPoint(new Vector3(off.x - half.x, off.y - half.y, 0f)),
+                    tr.TransformPoint(new Vector3(off.x + half.x, off.y - half.y, 0f)),
+                    tr.TransformPoint(new Vector3(off.x + half.x, off.y + half.y, 0f)),
+                    tr.TransformPoint(new Vector3(off.x - half.x, off.y + half.y, 0f))
+                };
+                outPolys.Add(pts);
+                return;
+            }
+
+            if (col is PolygonCollider2D poly)
+            {
+                int pc = poly.pathCount;
+                for (int p = 0; p < pc; p++)
+                {
+                    Vector2[] raw = poly.GetPath(p);
+                    if (raw == null || raw.Length < 3) continue;
+                    var pts = new List<Vector2>(raw.Length);
+                    Vector2 prev = Vector2.zero;
+                    for (int i = 0; i < raw.Length; i++)
+                    {
+                        Vector3 wp3 = tr.TransformPoint(new Vector3(raw[i].x + off.x, raw[i].y + off.y, 0f));
+                        Vector2 wp = new Vector2(wp3.x, wp3.y);
+                        if (pts.Count == 0 || (wp - prev).sqrMagnitude >= 0.0064f || i == raw.Length - 1)
+                        {
+                            pts.Add(wp);
+                            prev = wp;
+                        }
+                    }
+                    if (pts.Count >= 3) outPolys.Add(pts);
+                }
+                return;
+            }
+
+            if (col is EdgeCollider2D edge)
+            {
+                Vector2[] raw = edge.points;
+                if (raw == null || raw.Length < 2) return;
+                isEdge = true;
+                var pts = new List<Vector2>(raw.Length);
+                Vector2 prev = Vector2.zero;
+                for (int i = 0; i < raw.Length; i++)
+                {
+                    Vector3 wp3 = tr.TransformPoint(new Vector3(raw[i].x + off.x, raw[i].y + off.y, 0f));
+                    Vector2 wp = new Vector2(wp3.x, wp3.y);
+                    if (pts.Count == 0 || (wp - prev).sqrMagnitude >= 0.0064f || i == raw.Length - 1)
+                    {
+                        pts.Add(wp);
+                        prev = wp;
+                    }
+                }
+                if (pts.Count >= 2) outPolys.Add(pts);
+                return;
+            }
+
+            if (col is CompositeCollider2D comp)
+            {
+                int pc = comp.pathCount;
+                for (int p = 0; p < pc; p++)
+                {
+                    int vc = comp.GetPathPointCount(p);
+                    if (vc < 3) continue;
+                    var buf = new Vector2[vc];
+                    comp.GetPath(p, buf);
+                    var pts = new List<Vector2>(vc);
+                    Vector2 prev = Vector2.zero;
+                    for (int i = 0; i < vc; i++)
+                    {
+                        Vector3 wp3 = tr.TransformPoint(new Vector3(buf[i].x, buf[i].y, 0f));
+                        Vector2 wp = new Vector2(wp3.x, wp3.y);
+                        if (pts.Count == 0 || (wp - prev).sqrMagnitude >= 0.0064f || i == vc - 1)
+                        {
+                            pts.Add(wp);
+                            prev = wp;
+                        }
+                    }
+                    if (pts.Count >= 3) outPolys.Add(pts);
+                }
+                return;
+            }
+
+            if (col is CircleCollider2D cir)
+            {
+                Vector3 c3 = tr.TransformPoint(new Vector3(off.x, off.y, 0f));
+                Vector3 lossy = tr.lossyScale;
+                float r = cir.radius * Mathf.Max(Mathf.Abs(lossy.x), Mathf.Abs(lossy.y));
+                if (r < 0.1f) return;
+                const int N = 12;
+                var pts = new List<Vector2>(N);
+                for (int i = 0; i < N; i++)
+                {
+                    float ang = (Mathf.PI * 2f * i) / N;
+                    pts.Add(new Vector2(c3.x + Mathf.Cos(ang) * r, c3.y + Mathf.Sin(ang) * r));
+                }
+                outPolys.Add(pts);
+                return;
+            }
+
+            Bounds b = col.bounds;
+            if (b.size.x >= 0.1f && b.size.y >= 0.1f)
+            {
+                outPolys.Add(new List<Vector2>(4)
+                {
+                    new Vector2(b.min.x, b.min.y),
+                    new Vector2(b.max.x, b.min.y),
+                    new Vector2(b.max.x, b.max.y),
+                    new Vector2(b.min.x, b.max.y)
+                });
+            }
+        }
+
+        private void TryExportRoomDetail(string activeScene, string mapZone, float sceneW, float sceneH)
+        {
+            var allCols = UnityEngine.Object.FindObjectsOfType<Collider2D>();
+            if (allCols == null) return;
+
+            // Compute fast structural signature so we only serialize & push when room or breakables/gates/items change
+            int sig = 23;
+            unchecked
+            {
+                sig = sig * 31 + activeScene.GetHashCode();
+                sig = sig * 31 + Mathf.RoundToInt(sceneW * 10f);
+                sig = sig * 31 + Mathf.RoundToInt(sceneH * 10f);
+                int validColCnt = 0;
+                for (int i = 0; i < allCols.Length; i++)
+                {
+                    Collider2D c = allCols[i];
+                    if (c == null || !c.enabled || !c.gameObject.activeInHierarchy) continue;
+                    Scene sc = c.gameObject.scene;
+                    if (!sc.IsValid() || sc.name == "DontDestroyOnLoad") continue;
+                    int l = c.gameObject.layer;
+                    if (l == 9 || l == 11 || l == 12 || l == 15 || l == 16 || l == 20 || l == 26) continue;
+                    validColCnt++;
+                    sig = sig * 31 + c.GetInstanceID();
+                }
+                sig = sig * 31 + validColCnt;
+            }
+
+            if (sig == _lastRoomDetailSig) return;
+            if (Interlocked.CompareExchange(ref _roomDetailPushBusy, 1, 0) != 0) return;
+            _lastRoomDetailSig = sig;
+
+            var sbTerrain = new StringBuilder(16384);
+            var sbPlatforms = new StringBuilder(2048);
+            var sbHazards = new StringBuilder(4096);
+            var sbSecrets = new StringBuilder(2048);
+            var sbGates = new StringBuilder(2048);
+            bool fTer = true, fPlat = true, fHaz = true, fSec = true, fGate = true;
+
+            float minX = 0f, minY = 0f;
+            float maxX = sceneW > 1f ? sceneW : 40f;
+            float maxY = sceneH > 1f ? sceneH : 30f;
+            bool hasAnyBounds = sceneW > 1f && sceneH > 1f;
+
+            var polyBuf = new List<List<Vector2>>(4);
+
+            for (int i = 0; i < allCols.Length; i++)
+            {
+                Collider2D col = allCols[i];
+                if (col == null || !col.enabled) continue;
+                GameObject go = col.gameObject;
+                if (!go.activeInHierarchy) continue;
+                Scene sc = go.scene;
+                if (!sc.IsValid() || sc.name == "DontDestroyOnLoad") continue;
+                if (col is CompositeCollider2D) { }
+                else if (col.usedByComposite) continue;
+
+                if (IsMonsterOrDynamicActor(go)) continue;
+
+                Bounds cb = col.bounds;
+                if (cb.size.x < 0.08f && cb.size.y < 0.08f) continue;
+                if (cb.size.x > 600f || cb.size.y > 600f) continue;
+
+                int layer = go.layer;
+                string layerName = LayerMask.LayerToName(layer) ?? "";
+                string hName = GetHierarchyPathName(go.transform);
+                bool isTerrainLayer = (layer == 8) ||
+                                      layerName.Equals("Terrain", StringComparison.OrdinalIgnoreCase) ||
+                                      layerName.Equals("Soft Terrain", StringComparison.OrdinalIgnoreCase);
+
+                bool isHazard = HasComponentInAncestors(go, _damageHeroType) ||
+                                layer == 17 ||
+                                layerName.IndexOf("Hazard", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Spike", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Thorn", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Acid", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("white_palace_saw", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Saw_Blade", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Sawblade", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Zap Bug", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Crusher", StringComparison.OrdinalIgnoreCase) >= 0;
+
+                if (isHazard)
+                {
+                    polyBuf.Clear();
+                    bool isEdge;
+                    ExtractColliderShapes(col, polyBuf, out isEdge);
+                    string hKind = "spike";
+                    if (hName.IndexOf("Acid", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        hName.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0) hKind = "acid";
+                    else if (hName.IndexOf("Saw", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             hName.IndexOf("Blade", StringComparison.OrdinalIgnoreCase) >= 0) hKind = "saw";
+                    for (int p = 0; p < polyBuf.Count; p++)
+                    {
+                        AppendPolyJson(sbHazards, polyBuf[p], hKind, null, isEdge, ref fHaz);
+                    }
+                    continue;
+                }
+
+                // Secret breakable walls, quake floors & hidden dark masks
+                bool hasBreakable = HasComponentInAncestors(go, _breakableType);
+                bool isQuakeFloor = hName.IndexOf("Quake Floor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    hName.IndexOf("Quake_Floor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    hName.IndexOf("Break Floor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    hName.IndexOf("Glass Floor", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                    hName.IndexOf("Collapse Floor", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool isBreakWall = hName.IndexOf("Breakable Wall", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   hName.IndexOf("Breakable_Wall", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   hName.IndexOf("Break Wall", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   hName.IndexOf("One Way Wall", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   hName.IndexOf("Fake Wall", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   (hasBreakable && isTerrainLayer && Mathf.Max(cb.size.x, cb.size.y) >= 1.4f);
+                bool isSecretCover = col.isTrigger &&
+                                     Mathf.Max(cb.size.x, cb.size.y) >= 1.5f &&
+                                     Mathf.Max(cb.size.x, cb.size.y) <= 55f &&
+                                     (hName.IndexOf("Secret Mask", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                      hName.IndexOf("Secret_Mask", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                      hName.IndexOf("Tut_msk", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                      hName.IndexOf("Walk_In_Cover", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                      hName.IndexOf("Hidden Mask", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                      hName.IndexOf("Darkness Region", StringComparison.OrdinalIgnoreCase) >= 0 && hName.IndexOf("Secret", StringComparison.OrdinalIgnoreCase) >= 0);
+
+                if (isQuakeFloor || isBreakWall || isSecretCover)
+                {
+                    polyBuf.Clear();
+                    bool isEdge;
+                    ExtractColliderShapes(col, polyBuf, out isEdge);
+                    string sKind = isQuakeFloor ? "quake_floor" : (isBreakWall ? "break_wall" : "secret_alcove");
+                    string sLbl = isQuakeFloor ? "下砸脆地板" : (isBreakWall ? "隐藏可破墙" : "隐藏暗道");
+                    for (int p = 0; p < polyBuf.Count; p++)
+                    {
+                        AppendPolyJson(sbSecrets, polyBuf[p], sKind, sLbl, isEdge, ref fSec);
+                    }
+                    continue;
+                }
+
+                // Gates, Shade Gates, Levers & Switches
+                bool isShadeGate = hName.IndexOf("Shadow Gate", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   hName.IndexOf("Shade Gate", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                   hName.IndexOf("Shadow_Gate", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool isLever = (hName.IndexOf("Gate Switch", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Toll Machine", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Lever", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Ruins Lever", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                hName.IndexOf("Switch", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                               cb.size.x <= 5f && cb.size.y <= 5f &&
+                               hName.IndexOf("Camera", StringComparison.OrdinalIgnoreCase) < 0 &&
+                               hName.IndexOf("Scene", StringComparison.OrdinalIgnoreCase) < 0;
+                bool isGate = !col.isTrigger &&
+                              (_transPointType == null || !HasComponentInAncestors(go, _transPointType)) &&
+                              (hName.IndexOf("Gate", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                               hName.IndexOf("Iron Door", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                               hName.IndexOf("Battle Door", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                               hName.IndexOf("Toll Door", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                              Mathf.Max(cb.size.x, cb.size.y) >= 1.2f &&
+                              Mathf.Max(cb.size.x, cb.size.y) <= 24f;
+
+                if (isShadeGate || isLever || isGate)
+                {
+                    polyBuf.Clear();
+                    bool isEdge;
+                    ExtractColliderShapes(col, polyBuf, out isEdge);
+                    string gKind = isShadeGate ? "shade_gate" : (isLever ? "lever" : "gate");
+                    string gLbl = isShadeGate ? "暗影黑门" : (isLever ? (hName.IndexOf("Toll", StringComparison.OrdinalIgnoreCase) >= 0 ? "收费机" : "机关开关") : "铁闸门");
+                    for (int p = 0; p < polyBuf.Count; p++)
+                    {
+                        AppendPolyJson(sbGates, polyBuf[p], gKind, gLbl, isEdge, ref fGate);
+                    }
+                    continue;
+                }
+
+                // Solid Terrain & One-Way Platforms
+                if (!col.isTrigger && isTerrainLayer)
+                {
+                    if (!hasAnyBounds)
+                    {
+                        minX = cb.min.x; maxX = cb.max.x; minY = cb.min.y; maxY = cb.max.y;
+                        hasAnyBounds = true;
+                    }
+                    else
+                    {
+                        if (cb.min.x < minX) minX = cb.min.x;
+                        if (cb.max.x > maxX) maxX = cb.max.x;
+                        if (cb.min.y < minY) minY = cb.min.y;
+                        if (cb.max.y > maxY) maxY = cb.max.y;
+                    }
+
+                    bool isOneWay = col.usedByEffector ||
+                                    go.GetComponent<PlatformEffector2D>() != null ||
+                                    hName.IndexOf("One Way", StringComparison.OrdinalIgnoreCase) >= 0;
+                    polyBuf.Clear();
+                    bool isEdge;
+                    ExtractColliderShapes(col, polyBuf, out isEdge);
+                    for (int p = 0; p < polyBuf.Count; p++)
+                    {
+                        if (isOneWay) AppendPolyJson(sbPlatforms, polyBuf[p], null, null, isEdge, ref fPlat);
+                        else AppendPolyJson(sbTerrain, polyBuf[p], null, null, isEdge, ref fTer);
+                    }
+                }
+            }
+
+            // Room Exits (TransitionPoint)
+            var sbExits = new StringBuilder(1024);
+            bool fExit = true;
+            if (_transPointType != null)
+            {
+                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_transPointType))
+                {
+                    if (!(obj is Component tp) || tp == null || !tp.gameObject.activeInHierarchy) continue;
+                    Scene sc = tp.gameObject.scene;
+                    if (!sc.IsValid() || sc.name == "DontDestroyOnLoad") continue;
+                    string targetSc = GetMemberValue(tp, "targetScene") as string ?? "";
+                    string entryPt = GetMemberValue(tp, "entryPoint") as string ?? "";
+                    if (string.IsNullOrEmpty(targetSc)) continue;
+                    Collider2D tc = tp.GetComponent<Collider2D>();
+                    Vector3 pos = tp.transform.position;
+                    float ex = pos.x, ey = pos.y, ew = 2.0f, eh = 3.0f;
+                    if (tc != null)
+                    {
+                        Bounds tb = tc.bounds;
+                        ex = tb.center.x; ey = tb.center.y;
+                        ew = Mathf.Max(1.0f, tb.size.x);
+                        eh = Mathf.Max(1.0f, tb.size.y);
+                    }
+                    if (!fExit) sbExits.Append(',');
+                    fExit = false;
+                    sbExits.Append('{');
+                    AppendStr(sbExits, "door", tp.gameObject.name ?? ""); sbExits.Append(',');
+                    AppendStr(sbExits, "target", targetSc); sbExits.Append(',');
+                    AppendStr(sbExits, "entry", entryPt); sbExits.Append(',');
+                    AppendFloat(sbExits, "x", ex); sbExits.Append(',');
+                    AppendFloat(sbExits, "y", ey); sbExits.Append(',');
+                    AppendFloat(sbExits, "w", ew); sbExits.Append(',');
+                    AppendFloat(sbExits, "h", eh);
+                    sbExits.Append('}');
+                }
+            }
+
+            // Live In-Room Items & Facilities (Benches, Unbroken GeoRocks, Shiny Items, Grubs, Roots, Totems, Tablets)
+            var sbItems = new StringBuilder(2048);
+            bool fItem = true;
+            var addedItemPos = new List<Vector2>();
+            Action<string, string, float, float> addLiveItem = (kind, lbl, ix, iy) =>
+            {
+                Vector2 pt = new Vector2(ix, iy);
+                for (int k = 0; k < addedItemPos.Count; k++)
+                {
+                    if ((addedItemPos[k] - pt).sqrMagnitude < 0.6f) return;
+                }
+                addedItemPos.Add(pt);
+                if (!fItem) sbItems.Append(',');
+                fItem = false;
+                sbItems.Append('{');
+                AppendStr(sbItems, "k", kind); sbItems.Append(',');
+                AppendStr(sbItems, "lbl", lbl); sbItems.Append(',');
+                AppendFloat(sbItems, "x", ix); sbItems.Append(',');
+                AppendFloat(sbItems, "y", iy);
+                sbItems.Append('}');
+            };
+
+            // 1) Benches
+            foreach (var rpGo in GameObject.FindGameObjectsWithTag("RespawnPoint"))
+            {
+                if (rpGo == null || !rpGo.activeInHierarchy || !rpGo.scene.IsValid() || rpGo.scene.name == "DontDestroyOnLoad") continue;
+                bool isBench = (_restBenchType != null && rpGo.GetComponent(_restBenchType) != null) ||
+                               rpGo.name.IndexOf("Bench", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isBench)
+                {
+                    Vector3 p = rpGo.transform.position;
+                    addLiveItem("bench", "长椅", p.x, p.y);
+                }
+            }
+
+            // 2) Active Unbroken GeoRocks
+            if (_geoRockType != null)
+            {
+                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_geoRockType))
+                {
+                    if (!(obj is Component c) || c == null || !c.gameObject.activeInHierarchy) continue;
+                    if (!c.gameObject.scene.IsValid() || c.gameObject.scene.name == "DontDestroyOnLoad") continue;
+                    object d = GetMemberValue(obj, "geoRockData");
+                    int hits = d != null ? ToInt(GetMemberValue(d, "hitsLeft"), 1) : 1;
+                    if (hits > 0)
+                    {
+                        Vector3 p = c.transform.position;
+                        addLiveItem("geo_rock", "吉欧矿石", p.x, p.y);
+                    }
+                }
+            }
+
+            // 3) Active uncollected PersistentBoolItem landmarks (Shiny items, Grubs, Soul Totems, Chests, Roots)
+            if (_pbiType != null)
+            {
+                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_pbiType))
+                {
+                    if (!(obj is Component c) || c == null || !c.gameObject.activeInHierarchy) continue;
+                    GameObject go = c.gameObject;
+                    if (!go.scene.IsValid() || go.scene.name == "DontDestroyOnLoad") continue;
+                    if (IsMonsterOrDynamicActor(go)) continue;
+                    object d = GetMemberValue(obj, "persistentBoolData");
+                    if (d != null && ToBool(GetMemberValue(d, "activated"), false)) continue;
+
+                    string nm = GetHierarchyPathName(go.transform);
+                    Vector3 p = go.transform.position;
+                    if (nm.IndexOf("Shiny Item", StringComparison.OrdinalIgnoreCase) >= 0)
+                        addLiveItem("shiny", "闪光收集品", p.x, p.y);
+                    else if (nm.IndexOf("Grub Bottle", StringComparison.OrdinalIgnoreCase) >= 0 || nm.IndexOf("Grub_Bottle", StringComparison.OrdinalIgnoreCase) >= 0)
+                        addLiveItem("grub", "幼虫瓶", p.x, p.y);
+                    else if (nm.IndexOf("Dream Plant", StringComparison.OrdinalIgnoreCase) >= 0)
+                        addLiveItem("root", "低语之根", p.x, p.y);
+                    else if (nm.IndexOf("Chest", StringComparison.OrdinalIgnoreCase) >= 0 && nm.IndexOf("Geo", StringComparison.OrdinalIgnoreCase) >= 0)
+                        addLiveItem("chest", "宝箱", p.x, p.y);
+                    else if (nm.IndexOf("Cocoon", StringComparison.OrdinalIgnoreCase) >= 0 || nm.IndexOf("Blue Health", StringComparison.OrdinalIgnoreCase) >= 0)
+                        addLiveItem("cocoon", "生命血茧", p.x, p.y);
+                }
+            }
+
+            // 4) Active Soul Totems (PersistentIntItem)
+            if (_piiType != null)
+            {
+                foreach (var obj in UnityEngine.Object.FindObjectsOfType(_piiType))
+                {
+                    if (!(obj is Component c) || c == null || !c.gameObject.activeInHierarchy) continue;
+                    GameObject go = c.gameObject;
+                    if (!go.scene.IsValid() || go.scene.name == "DontDestroyOnLoad") continue;
+                    object d = GetMemberValue(obj, "persistentIntData");
+                    if (d != null && ToInt(GetMemberValue(d, "value"), 1) <= 0) continue;
+                    string nm = GetHierarchyPathName(go.transform);
+                    if (nm.IndexOf("Soul Totem", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        Vector3 p = go.transform.position;
+                        addLiveItem("totem", "灵魂图腾", p.x, p.y);
+                    }
+                }
+            }
+
+            var sb = new StringBuilder(sbTerrain.Length + sbPlatforms.Length + sbHazards.Length + sbSecrets.Length + sbGates.Length + sbExits.Length + sbItems.Length + 512);
+            sb.Append('{');
+            AppendStr(sb, "game", _gameId); sb.Append(',');
+            AppendStr(sb, "scene", activeScene); sb.Append(',');
+            AppendStr(sb, "zone", mapZone); sb.Append(',');
+            AppendFloat(sb, "sceneW", sceneW); sb.Append(',');
+            AppendFloat(sb, "sceneH", sceneH); sb.Append(',');
+            AppendFloat(sb, "minX", minX); sb.Append(',');
+            AppendFloat(sb, "minY", minY); sb.Append(',');
+            AppendFloat(sb, "maxX", Mathf.Max(maxX, minX + 5f)); sb.Append(',');
+            AppendFloat(sb, "maxY", Mathf.Max(maxY, minY + 5f)); sb.Append(',');
+            AppendLong(sb, "ts", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); sb.Append(',');
+            sb.Append("\"terrain\":[").Append(sbTerrain).Append("],");
+            sb.Append("\"platforms\":[").Append(sbPlatforms).Append("],");
+            sb.Append("\"hazards\":[").Append(sbHazards).Append("],");
+            sb.Append("\"secrets\":[").Append(sbSecrets).Append("],");
+            sb.Append("\"gates\":[").Append(sbGates).Append("],");
+            sb.Append("\"exits\":[").Append(sbExits).Append("],");
+            sb.Append("\"items\":[").Append(sbItems).Append("]}");
+
+            string payload = sb.ToString();
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    PostHttpAsync("/api/room-detail", payload);
+                }
+                finally
+                {
+                    Interlocked.Exchange(ref _roomDetailPushBusy, 0);
                 }
             });
         }
